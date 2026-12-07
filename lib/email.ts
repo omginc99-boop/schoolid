@@ -14,7 +14,16 @@ export function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
 }
 
-async function sendEmail(to: string, subject: string, html: string): Promise<{ ok: boolean; error?: string }> {
+/** Replies go to a monitored inbox, not the sending address. */
+const REPLY_TO = process.env.EMAIL_REPLY_TO ?? 'info@agoditechnologies.com';
+
+async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  /** Overrides the default reply address — used so demo enquiries reply to the enquirer. */
+  replyTo: string = REPLY_TO,
+): Promise<{ ok: boolean; error?: string }> {
   if (!isEmailConfigured()) {
     return { ok: false, error: 'RESEND_API_KEY not configured' };
   }
@@ -27,6 +36,7 @@ async function sendEmail(to: string, subject: string, html: string): Promise<{ o
     body: JSON.stringify({
       from: process.env.EMAIL_FROM ?? 'SchoolID <onboarding@resend.dev>',
       to: [to],
+      reply_to: replyTo,
       subject,
       html,
     }),
@@ -116,6 +126,8 @@ export async function sendDemoRequestEmail(req: {
     SALES_INBOX,
     `SchoolID demo request — ${req.schoolName}`,
     shell(body, `${req.contactName} from ${req.schoolName} requested a SchoolID demonstration.`),
+    // Hitting reply on the notification writes straight back to the school.
+    req.email,
   );
 }
 
