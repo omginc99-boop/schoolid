@@ -288,7 +288,9 @@ export default async function LandingPage() {
                 className="shadow-2xl"
               />
             </Parallax>
-            <div className="lp-float absolute -bottom-8 -left-4 sm:-left-10 w-[62%] max-w-[18rem] hidden sm:block">
+            {/* Overlaps the photo on tablet and up; stacks beneath it on phones
+                so mobile visitors still see the real product. */}
+            <div className="lp-float mt-5 sm:mt-0 sm:absolute sm:-bottom-8 sm:-left-10 w-full sm:w-[62%] sm:max-w-[18rem]">
               <AttendancePreview />
             </div>
             <div
@@ -392,8 +394,8 @@ export default async function LandingPage() {
                         <SceneImage slot={a.slot} sizes="(max-width: 1024px) 100vw, 50vw" />
                       </Parallax>
                       <div
-                        className={`absolute -bottom-10 w-[66%] max-w-[17rem] hidden sm:block ${
-                          flip ? 'right-0 sm:-right-6' : 'left-0 sm:-left-6'
+                        className={`mt-5 sm:mt-0 sm:absolute sm:-bottom-10 w-full sm:w-[66%] sm:max-w-[17rem] ${
+                          flip ? 'sm:-right-6' : 'sm:-left-6'
                         }`}
                       >
                         {a.preview}

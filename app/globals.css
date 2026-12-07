@@ -289,7 +289,11 @@ body {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-14px); }
 }
-.lp-float { animation: lpFloat 7s ease-in-out infinite; }
+/* Only float where the preview overlaps the photo — on phones it sits in
+   normal flow below the image and must not drift. */
+@media (min-width: 640px) {
+  .lp-float { animation: lpFloat 7s ease-in-out infinite; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .lp-float { animation: none; }
