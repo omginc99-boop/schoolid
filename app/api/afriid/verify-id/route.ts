@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   }
   if (!isAfriIDConfigured()) {
     return NextResponse.json(
-      { error: 'Identity verification is not configured yet (AFRIID_URL or AFRIID_API_KEY missing).' },
+      { error: 'Identity verification is not configured yet (AFRIID_URL or AFRIID_API_SECRET missing).' },
       { status: 503 },
     );
   }

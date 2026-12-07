@@ -76,9 +76,14 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="space-y-5">
-      <Link href="/dashboard" className="text-sm font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--brand)' }}>
-        <ArrowLeft size={15} /> Back to dashboard
-      </Link>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <Link href="/dashboard" className="text-sm font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--brand)' }}>
+          <ArrowLeft size={15} /> Back to dashboard
+        </Link>
+        <Link href={`/dashboard/report-card/${id}`} className="btn btn-primary !py-2 !text-[13px]">
+          <FileText size={14} /> Report card
+        </Link>
+      </div>
 
       {/* Header */}
       <div className="card p-5 flex flex-wrap items-center gap-4">

@@ -72,6 +72,53 @@ function shell(bodyHtml: string, preheader: string): string {
 </html>`;
 }
 
+/** Where landing-page demo enquiries are sent. */
+const SALES_INBOX = 'info@agoditechnologies.com';
+
+/** Notifies the team of a "Book a demonstration" enquiry from the landing page. */
+export async function sendDemoRequestEmail(req: {
+  schoolName: string; contactName: string; email: string;
+  phone?: string; role?: string; country?: string;
+  studentCount?: string; message?: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  const row = (label: string, value?: string) =>
+    value
+      ? `<tr>
+           <td style="padding:7px 14px 7px 0;font-size:13px;color:${MUTED};white-space:nowrap;vertical-align:top;">${label}</td>
+           <td style="padding:7px 0;font-size:14px;color:${INK};font-weight:600;">${value}</td>
+         </tr>`
+      : '';
+
+  const body = `
+    <h1 style="margin:0 0 4px;font-size:21px;color:${INK};">New demonstration request</h1>
+    <p style="margin:0 0 20px;font-size:14px;color:${MUTED};">From the SchoolID landing page.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;">
+      ${row('School', req.schoolName)}
+      ${row('Contact', req.contactName)}
+      ${row('Email', `<a href="mailto:${req.email}" style="color:${BRAND};">${req.email}</a>`)}
+      ${row('Phone', req.phone)}
+      ${row('Role', req.role)}
+      ${row('Country', req.country)}
+      ${row('Students', req.studentCount)}
+    </table>
+    ${req.message
+      ? `<div style="margin-top:18px;padding:14px 18px;background:#eef0fe;border-radius:12px;">
+           <p style="margin:0;font-size:12px;color:${MUTED};text-transform:uppercase;letter-spacing:1px;">Message</p>
+           <p style="margin:6px 0 0;font-size:14px;color:${INK};line-height:1.6;white-space:pre-wrap;">${req.message}</p>
+         </div>`
+      : ''}
+    <p style="margin:22px 0 0;font-size:13px;color:${MUTED};">
+      Reply straight to this enquiry at
+      <a href="mailto:${req.email}" style="color:${BRAND};">${req.email}</a>.
+    </p>`;
+
+  return sendEmail(
+    SALES_INBOX,
+    `SchoolID demo request — ${req.schoolName}`,
+    shell(body, `${req.contactName} from ${req.schoolName} requested a SchoolID demonstration.`),
+  );
+}
+
 /** Role-specific opening line for the first-login welcome email. */
 export const WELCOME_EMAIL_INTRO: Record<UserRole, string> = {
   student: 'Your timetable, homework, results and digital ID are all waiting inside — and an AI tutor whenever you get stuck.',

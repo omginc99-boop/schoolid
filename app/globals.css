@@ -168,6 +168,152 @@ body {
 .rise-1 { animation-delay: .05s; } .rise-2 { animation-delay: .12s; }
 .rise-3 { animation-delay: .19s; } .rise-4 { animation-delay: .26s; }
 
+/* ============================================================
+   LANDING PAGE — Agodi orange + deep purple.
+   Scoped to .lp so the signed-in dashboards keep their own palette.
+   ============================================================ */
+.lp {
+  --lp-purple-950: #140826;
+  --lp-purple-900: #1F0B3D;
+  --lp-purple-800: #2E1065;
+  --lp-purple-700: #4C1D95;
+  --lp-purple-600: #6D28D9;
+  --lp-purple-400: #A78BFA;
+  --lp-orange-700: #C2410C;
+  --lp-orange-600: #EA580C;
+  --lp-orange-500: #F97316;
+  --lp-orange-400: #FB923C;
+  --lp-cream: #FFF7F0;
+  --lp-ink: #1A0B2E;
+  --lp-muted: #5B5470;
+  --lp-line: rgba(255, 255, 255, 0.14);
+
+  /* The shared LogoMark reads --brand/--gold; point them at the landing
+     palette so the mark is orange-on-purple here without touching the
+     signed-in dashboards. */
+  --brand: var(--lp-purple-700);
+  --gold: var(--lp-orange-500);
+
+  color: var(--lp-ink);
+  background: var(--lp-cream);
+}
+
+/* Dark sections sit on the deep purple end of the brand. */
+.lp-dark {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(249, 115, 22, 0.20), transparent 60%),
+    radial-gradient(900px 500px at 88% 10%, rgba(109, 40, 217, 0.40), transparent 62%),
+    linear-gradient(170deg, var(--lp-purple-950) 0%, var(--lp-purple-900) 48%, var(--lp-purple-800) 100%);
+  color: #fff;
+}
+.lp-dark h1, .lp-dark h2, .lp-dark h3 { color: #fff; }
+
+.lp-accent { color: var(--lp-orange-500); }
+
+/* Headline scale — tight, confident, fluid across breakpoints. */
+.lp-display {
+  font-size: clamp(2.35rem, 6.2vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.lp-h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+}
+.lp-lead {
+  font-size: clamp(1rem, 1.35vw, 1.175rem);
+  line-height: 1.65;
+}
+
+/* Buttons */
+.lp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-weight: 700; font-size: 15px; border-radius: 12px;
+  padding: 14px 26px; cursor: pointer; border: 1px solid transparent;
+  transition: transform .18s cubic-bezier(.22,.9,.3,1), box-shadow .18s ease, background .18s ease;
+  text-align: center;
+}
+.lp-btn:active { transform: translateY(1px) scale(.99); }
+.lp-btn-primary {
+  background: linear-gradient(135deg, var(--lp-orange-500), var(--lp-orange-600));
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(234, 88, 12, .65);
+}
+.lp-btn-primary:hover { box-shadow: 0 16px 40px -12px rgba(234, 88, 12, .8); transform: translateY(-2px); }
+.lp-btn-ghost {
+  background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.28);
+  backdrop-filter: blur(8px);
+}
+.lp-btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+.lp-btn-solid {
+  background: var(--lp-purple-800); color: #fff;
+}
+.lp-btn-solid:hover { background: var(--lp-purple-700); transform: translateY(-2px); }
+
+/* Surfaces */
+.lp-card {
+  background: #fff;
+  border: 1px solid rgba(26, 11, 46, .08);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(26,11,46,.04), 0 18px 40px -28px rgba(26,11,46,.35);
+}
+.lp-glass {
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--lp-line);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+}
+.lp-frame {
+  box-shadow: 0 30px 70px -30px rgba(20, 8, 38, .55), 0 0 0 1px rgba(26,11,46,.06);
+}
+
+.lp-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 15px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .01em;
+}
+
+/* Animation keyframes used by the dashboard previews */
+@keyframes lpPop {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes lpBlink {
+  0%, 60%, 100% { opacity: .25; }
+  30%           { opacity: 1; }
+}
+@keyframes lpFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.lp-float { animation: lpFloat 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-float { animation: none; }
+  .lp-btn:hover { transform: none; }
+}
+
+/* Report cards get printed and filed — strip the app chrome so the paper
+   copy is just the card itself, in ink-friendly colours. */
+@media print {
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f7;
+    --text: #000000; --muted: #444444; --border: #cccccc;
+  }
+  aside, nav, header button, .print\:hidden { display: none !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+  .table th { background: #f4f4f7 !important; }
+  a[href]::after { content: ''; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise, .rise-1, .rise-2, .rise-3, .rise-4 { animation: none; }
   html { scroll-behavior: auto; }
