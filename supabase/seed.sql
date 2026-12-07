@@ -103,14 +103,22 @@ insert into guardians (school_id, parent_profile_id, student_profile_id, relatio
   ('10000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000028','30000000-0000-4000-8000-000000000016','father');
 
 -- Academic structure ---------------------------------------------------------------
+-- The demo calendar is anchored on today, not on fixed dates, so the term
+-- marked "current" is always genuinely current and the attendance, exams and
+-- invoices below land inside it however long after seeding the demo is viewed.
+-- Third Term is the live one: it started ~6 weeks ago and runs ~6 weeks more.
 insert into academic_years (id, school_id, name, starts_on, ends_on, is_current)
-values ('40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','2026/2027','2026-09-07','2027-07-16', false),
-       ('40000000-0000-4000-8000-000000000000','10000000-0000-4000-8000-000000000001','2025/2026','2025-09-08','2026-07-17', true);
+values ('40000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001',
+        to_char(current_date + 100, 'YYYY') || '/' || to_char(current_date + 465, 'YYYY'),
+        current_date + 100, current_date + 400, false),
+       ('40000000-0000-4000-8000-000000000000','10000000-0000-4000-8000-000000000001',
+        to_char(current_date - 300, 'YYYY') || '/' || to_char(current_date + 45, 'YYYY'),
+        current_date - 300, current_date + 45, true);
 
 insert into terms (id, school_id, academic_year_id, name, starts_on, ends_on, is_current) values
-  ('41000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','First Term','2025-09-08','2025-12-12', false),
-  ('41000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','Second Term','2026-01-05','2026-04-02', false),
-  ('41000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','Third Term','2026-04-27','2026-07-17', true);
+  ('41000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','First Term', current_date - 295, current_date - 195, false),
+  ('41000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','Second Term', current_date - 160, current_date - 70, false),
+  ('41000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000000','Third Term', current_date - 42, current_date + 42, true);
 
 insert into departments (id, school_id, name) values
   ('42000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Sciences'),
@@ -203,18 +211,29 @@ from enrollments e where e.class_id = '60000000-0000-4000-8000-000000000001' and
 insert into exams (id, school_id, term_id, name, starts_on, ends_on)
 values ('71000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','41000000-0000-4000-8000-000000000003','Mid-Term Examination', current_date - 10, current_date - 6);
 
+-- Scores are drawn per row in a CTE. A `cross join lateral (select random())`
+-- with no reference to the outer row gets hoisted out of the loop by the
+-- planner and evaluated ONCE, which gave every pupil the identical mark.
+-- Grade bands here must match GRADE_BANDS in lib/grading.ts.
+with marks as (
+  select e.school_id, e.student_profile_id, s.id as subject_id,
+         round(42 + random() * 56) as score
+  from enrollments e
+  cross join subjects s
+  where s.school_id = e.school_id
+    and e.school_id = '10000000-0000-4000-8000-000000000001'
+)
 insert into exam_results (school_id, exam_id, term_id, student_profile_id, subject_id, score, grade_letter, remark, recorded_by)
-select e.school_id, '71000000-0000-4000-8000-000000000001', '41000000-0000-4000-8000-000000000003',
-       e.student_profile_id, s.id, sc.score,
-       case when sc.score >= 75 then 'A' when sc.score >= 65 then 'B'
-            when sc.score >= 55 then 'C' when sc.score >= 45 then 'D' else 'F' end,
-       case when sc.score >= 75 then 'Excellent' when sc.score >= 55 then 'Good effort' else 'Needs support' end,
+select m.school_id, '71000000-0000-4000-8000-000000000001', '41000000-0000-4000-8000-000000000003',
+       m.student_profile_id, m.subject_id, m.score,
+       case when m.score >= 75 then 'A' when m.score >= 65 then 'B'
+            when m.score >= 55 then 'C' when m.score >= 45 then 'D'
+            when m.score >= 40 then 'E' else 'F' end,
+       case when m.score >= 75 then 'Excellent' when m.score >= 65 then 'Very good'
+            when m.score >= 55 then 'Good' when m.score >= 45 then 'Fair — needs improvement'
+            when m.score >= 40 then 'Weak — needs support' else 'Did not meet the standard' end,
        '30000000-0000-4000-8000-000000000009'
-from enrollments e
-cross join subjects s
-cross join lateral (select round(42 + random() * 56) as score) sc
-where s.school_id = e.school_id
-  and e.school_id = '10000000-0000-4000-8000-000000000001';
+from marks m;
 
 -- Fees & invoices -----------------------------------------------------------------------
 insert into fee_structures (id, school_id, academic_year_id, term_id, name, amount) values

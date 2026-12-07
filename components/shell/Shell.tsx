@@ -11,7 +11,7 @@ import { roleMeta } from '@/lib/roles';
 import type { UserRole } from '@/lib/types';
 import {
   LayoutDashboard, QrCode, Sparkles, LogOut, ClipboardCheck, Users, Settings2,
-  MessageSquare, Megaphone,
+  MessageSquare, Megaphone, BookOpen,
 } from 'lucide-react';
 
 interface ShellProps {
@@ -33,10 +33,12 @@ export default function Shell({
 
   const canRegister = ['teacher', 'school_admin', 'principal'].includes(role);
   const canManage = ['school_admin', 'principal', 'registrar', 'teacher'].includes(role);
+  const canGrade = ['teacher', 'school_admin', 'principal', 'registrar'].includes(role);
 
   const nav = [
     { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
     ...(canRegister ? [{ href: '/dashboard/attendance', label: 'Attendance', icon: ClipboardCheck }] : []),
+    ...(canGrade ? [{ href: '/dashboard/gradebook', label: 'Gradebook', icon: BookOpen }] : []),
     ...(canManage ? [
       { href: '/dashboard/students', label: 'Students', icon: Users },
       { href: '/dashboard/setup', label: 'School setup', icon: Settings2 },
