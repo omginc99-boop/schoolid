@@ -229,9 +229,14 @@ select m.school_id, '71000000-0000-4000-8000-000000000001', '41000000-0000-4000-
        case when m.score >= 75 then 'A' when m.score >= 65 then 'B'
             when m.score >= 55 then 'C' when m.score >= 45 then 'D'
             when m.score >= 40 then 'E' else 'F' end,
+       -- chr(8212) is an em dash. Spelled out rather than written literally so
+       -- the text survives being pasted into a SQL editor through a clipboard
+       -- that guesses the wrong encoding.
        case when m.score >= 75 then 'Excellent' when m.score >= 65 then 'Very good'
-            when m.score >= 55 then 'Good' when m.score >= 45 then 'Fair — needs improvement'
-            when m.score >= 40 then 'Weak — needs support' else 'Did not meet the standard' end,
+            when m.score >= 55 then 'Good'
+            when m.score >= 45 then 'Fair ' || chr(8212) || ' needs improvement'
+            when m.score >= 40 then 'Weak ' || chr(8212) || ' needs support'
+            else 'Did not meet the standard' end,
        '30000000-0000-4000-8000-000000000009'
 from marks m;
 
