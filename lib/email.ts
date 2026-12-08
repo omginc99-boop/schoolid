@@ -250,3 +250,57 @@ export async function sendSchoolWelcomeEmail(opts: {
     shell(body, `${opts.schoolName} is now on SchoolID — here's how to get set up in your first week.`),
   );
 }
+
+const DANGER = '#dc2626';
+
+/** Escapes staff-written text so a notice body can never inject HTML. */
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+export function renderEmergencyAlertEmail(opts: {
+  schoolName: string; title: string; body: string;
+  authorName?: string | null; className?: string | null; appUrl: string;
+}): string {
+  const scope = opts.className ? `${opts.className} — ${opts.schoolName}` : opts.schoolName;
+  const html = `
+    <div style="background:#fdecec;border-left:4px solid ${DANGER};border-radius:10px;padding:14px 18px;margin:0 0 22px;">
+      <p style="margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${DANGER};">
+        ⚠ Emergency alert
+      </p>
+      <p style="margin:4px 0 0;font-size:13.5px;color:${MUTED};">${escapeHtml(scope)}</p>
+    </div>
+
+    <h1 style="margin:0 0 10px;font-size:23px;line-height:1.25;color:${INK};">${escapeHtml(opts.title)}</h1>
+    <p style="margin:0 0 24px;font-size:15.5px;color:${INK};line-height:1.7;white-space:pre-wrap;">${escapeHtml(opts.body)}</p>
+
+    <a href="${opts.appUrl}/dashboard/announcements" style="display:inline-block;background:${DANGER};color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:10px;">Open SchoolID →</a>
+
+    <p style="margin:26px 0 0;font-size:13px;color:${MUTED};line-height:1.65;">
+      ${opts.authorName ? `Sent by ${escapeHtml(opts.authorName)} at ` : 'Sent by '}<strong style="color:${INK};">${escapeHtml(opts.schoolName)}</strong>.
+      You are receiving this because the school marked it urgent for your role.
+      Routine school notices are not emailed — they appear in SchoolID.
+    </p>`;
+  return shell(html, `Emergency alert from ${opts.schoolName}: ${opts.title}`);
+}
+
+/**
+ * One emergency alert to one recipient. Replies go to the school's own contact
+ * address when there is one, so a worried parent reaches the school and not
+ * Agodi support.
+ */
+export async function sendEmergencyAlertEmail(opts: {
+  to: string;
+  schoolName: string; schoolEmail?: string | null;
+  title: string; body: string;
+  authorName?: string | null; className?: string | null; appUrl: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  return sendEmail(
+    opts.to,
+    `🚨 ${opts.schoolName}: ${opts.title}`,
+    renderEmergencyAlertEmail(opts),
+    opts.schoolEmail || undefined,
+  );
+}

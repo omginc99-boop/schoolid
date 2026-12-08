@@ -55,16 +55,54 @@ export default function Announcements({
     if (!title.trim() || !body.trim() || !audience.length) return;
     setBusy(true); setError(null); setOk(null);
     const supabase = createClient();
-    const { error } = await supabase.from('announcements').insert({
+    const wasEmergency = emergency;
+    const { data: created, error } = await supabase.from('announcements').insert({
       school_id: schoolId, title: title.trim(), body: body.trim(),
       audience_roles: audience, class_id: classId || null,
       is_emergency: emergency, author_profile_id: myProfileId,
-    });
-    if (error) setError(error.message);
-    else {
-      setOk(emergency ? 'Emergency alert published.' : 'Announcement published.');
-      setTitle(''); setBody(''); setEmergency(false); setClassId('');
-      await load();
+    }).select('id').single();
+
+    if (error) {
+      setError(error.message);
+      setBusy(false);
+      return;
+    }
+
+    setTitle(''); setBody(''); setEmergency(false); setClassId('');
+    await load();
+
+    if (!wasEmergency) {
+      setOk('Announcement published. It is now in the feed for everyone you addressed.');
+      setBusy(false);
+      return;
+    }
+
+    // Emergency alerts also go out by email, because nobody finds an urgent
+    // notice they have to open the app to see. The alert is already published
+    // either way — email trouble must not make it look like it failed.
+    setOk('Emergency alert published. Sending emails…');
+    try {
+      const res = await fetch('/api/announcements/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ announcementId: created.id }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) {
+        setOk('Emergency alert published and visible in the app.');
+        setError(`It was NOT emailed: ${out.error ?? `server returned ${res.status}`}`);
+      } else if (out.sent === 0) {
+        setOk('Emergency alert published and visible in the app.');
+        setError(out.note ?? 'Nobody addressed has an email address on file, so no email went out.');
+      } else {
+        setOk(
+          `Emergency alert published and emailed to ${out.sent} ${out.sent === 1 ? 'person' : 'people'}.`
+          + (out.failed ? ` ${out.failed} could not be delivered.` : ''),
+        );
+      }
+    } catch {
+      setOk('Emergency alert published and visible in the app.');
+      setError('It was NOT emailed — the alert service could not be reached.');
     }
     setBusy(false);
   }
@@ -124,6 +162,12 @@ export default function Announcements({
               </span>
             </label>
           </div>
+
+          <p className="text-[12.5px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+            {emergency
+              ? 'This will be emailed to everyone you addressed above, as well as appearing in the app.'
+              : 'Ordinary announcements appear in the app only. Tick Emergency alert to also email the people you addressed.'}
+          </p>
 
           {error ? <p className="text-[13px] rounded-xl p-3 flex gap-2" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}><AlertCircle size={15} className="shrink-0 mt-0.5" />{error}</p> : null}
           {ok ? <p className="text-[13px] rounded-xl p-3 flex gap-2" style={{ background: 'var(--success-soft)', color: 'var(--success)' }}><Check size={15} className="shrink-0 mt-0.5" />{ok}</p> : null}
