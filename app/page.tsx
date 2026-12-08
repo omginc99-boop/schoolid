@@ -11,6 +11,7 @@ import SceneImage from '@/components/landing/SceneImage';
 import { Reveal, Parallax, CountUp } from '@/components/landing/Motion';
 import DemoRequestForm from '@/components/landing/DemoRequestForm';
 import AppStoreBadge, { APP_STORE_URL } from '@/components/landing/AppStoreBadge';
+import InstallApp from '@/components/landing/InstallApp';
 import {
   AttendancePreview, AiTutorPreview, PrincipalPreview,
   IdentityPreview, ParentPreview,
@@ -281,9 +282,7 @@ export default async function LandingPage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <AppStoreBadge tone="light" />
-              <p className="text-[13px] text-white/50 max-w-[14rem] leading-snug">
-                Or use it in any browser — nothing to install.
-              </p>
+              <InstallApp />
             </div>
           </Reveal>
 
@@ -699,11 +698,41 @@ export default async function LandingPage() {
                 <CalendarCheck size={17} /> Book a free demonstration
               </a>
             </div>
-            <div className="mt-8 pt-8 flex flex-col items-center gap-3" style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
-              <p className="text-[13.5px] text-white/60">
-                SchoolID is on iPhone and iPad — free to download.
+            <div className="mt-10 pt-9" style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
+              <h3 className="text-[15px] font-bold tracking-tight">Get SchoolID on your device</h3>
+              <p className="text-[13.5px] text-white/55 mt-1.5">
+                One app for everyone in the school. Free to download, free for your first term.
               </p>
-              <AppStoreBadge tone="dark" />
+
+              <div className="mt-6 grid sm:grid-cols-3 gap-3 text-left">
+                <div className="lp-glass p-4">
+                  <p className="text-[13px] font-bold">iPhone &amp; iPad</p>
+                  <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
+                    From the App Store.
+                  </p>
+                  <div className="mt-3"><AppStoreBadge tone="dark" /></div>
+                </div>
+
+                <div className="lp-glass p-4">
+                  <p className="text-[13px] font-bold">Android, Windows &amp; Mac</p>
+                  <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
+                    Install straight from this page — no store, no download queue.
+                  </p>
+                  <div className="mt-3"><InstallApp /></div>
+                </div>
+
+                <div className="lp-glass p-4">
+                  <p className="text-[13px] font-bold">Any browser</p>
+                  <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
+                    Nothing to install. Sign in and it works.
+                  </p>
+                  <div className="mt-3">
+                    <Link href="/login" className="lp-btn lp-btn-ghost">
+                      Open SchoolID <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

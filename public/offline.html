@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SchoolID — no connection</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: grid; place-items: center; padding: 32px;
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #140826; color: #fff;
+      background-image:
+        radial-gradient(900px 480px at 15% -10%, rgba(249,115,22,.22), transparent 60%),
+        radial-gradient(700px 420px at 85% 8%, rgba(109,40,217,.42), transparent 62%);
+    }
+    .box { max-width: 30rem; text-align: center; }
+    h1 { font-size: 1.55rem; letter-spacing: -.02em; margin: 0 0 .6rem; }
+    p { color: rgba(255,255,255,.72); margin: 0 0 1.5rem; }
+    button {
+      font: inherit; font-weight: 650; color: #fff; cursor: pointer;
+      border: 0; border-radius: 12px; padding: 13px 28px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      box-shadow: 0 10px 30px -10px rgba(234,88,12,.65);
+    }
+    .mark {
+      width: 54px; height: 54px; margin: 0 auto 1.4rem;
+      border-radius: 15px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #F97316, #6D28D9);
+      font-weight: 800; font-size: 22px; letter-spacing: -.04em;
+    }
+    .hint { font-size: 13.5px; color: rgba(255,255,255,.55); margin-top: 1.4rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="mark">ID</div>
+    <h1>SchoolID can't reach the internet</h1>
+    <p>
+      Attendance, marks and fees live on your school's secure server, so
+      SchoolID needs a connection to open. Nothing you have already saved is
+      lost.
+    </p>
+    <button id="retry" type="button">Try again</button>
+    <p class="hint">
+      Still failing? Check your Wi-Fi or mobile data, then email
+      <strong>info@agoditechnologies.com</strong>.
+    </p>
+  </div>
+  <script>
+    document.getElementById('retry').addEventListener('click', function () {
+      location.reload();
+    });
+    window.addEventListener('online', function () { location.reload(); });
+  </script>
+</body>
+</html>
