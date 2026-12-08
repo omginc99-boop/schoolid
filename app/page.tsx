@@ -10,6 +10,7 @@ import {
 import SceneImage from '@/components/landing/SceneImage';
 import { Reveal, Parallax, CountUp } from '@/components/landing/Motion';
 import DemoRequestForm from '@/components/landing/DemoRequestForm';
+import AppStoreBadge, { APP_STORE_URL } from '@/components/landing/AppStoreBadge';
 import {
   AttendancePreview, AiTutorPreview, PrincipalPreview,
   IdentityPreview, ParentPreview,
@@ -191,6 +192,8 @@ export default async function LandingPage() {
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Web, iOS, Android',
         url: 'https://schools-id.com/',
+        downloadUrl: APP_STORE_URL,
+        installUrl: APP_STORE_URL,
         description:
           'The digital operating system for education: attendance, academics, fees, verified digital identity, AI and communication for schools from nursery to university.',
         offers: {
@@ -276,6 +279,12 @@ export default async function LandingPage() {
               <Check size={15} className="lp-accent" />
               Free for your first term · no card required
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <AppStoreBadge tone="light" />
+              <p className="text-[13px] text-white/50 max-w-[14rem] leading-snug">
+                Or use it in any browser — nothing to install.
+              </p>
+            </div>
           </Reveal>
 
           {/* Photo with the real product floating over it */}
@@ -690,6 +699,12 @@ export default async function LandingPage() {
                 <CalendarCheck size={17} /> Book a free demonstration
               </a>
             </div>
+            <div className="mt-8 pt-8 flex flex-col items-center gap-3" style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
+              <p className="text-[13.5px] text-white/60">
+                SchoolID is on iPhone and iPad — free to download.
+              </p>
+              <AppStoreBadge tone="dark" />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -705,6 +720,12 @@ export default async function LandingPage() {
             <Link href="/login" className="hover:text-white transition-colors">Sign in</Link>
             <Link href="/register" className="hover:text-white transition-colors">Register</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <a
+              href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              iOS app
+            </a>
             <a href="mailto:info@agoditechnologies.com" className="hover:text-white transition-colors">
               info@agoditechnologies.com
             </a>
