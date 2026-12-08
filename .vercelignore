@@ -1,0 +1,4 @@
+# The Electron desktop shell is not part of the web deployment. It is an
+# independent npm project with its own package.json, and shipping its source
+# to Vercel would only slow the upload down.
+desktop/

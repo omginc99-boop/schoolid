@@ -1,0 +1,93 @@
+{
+  "name": "schoolid-desktop",
+  "productName": "SchoolID",
+  "version": "1.0.0",
+  "description": "SchoolID — the digital operating system for education. Desktop app.",
+  "author": {
+    "name": "Agodi Technologies (Pty) Ltd",
+    "email": "info@agoditechnologies.com"
+  },
+  "homepage": "https://schools-id.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:local": "cross-env SCHOOLID_URL=http://localhost:3027 electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.agoditechnologies.schoolid",
+    "productName": "SchoolID",
+    "copyright": "Copyright © 2026 Agodi Technologies (Pty) Ltd",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "offline.html",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SchoolID",
+      "uninstallDisplayName": "SchoolID"
+    },
+    "portable": {
+      "artifactName": "SchoolID-${version}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "info@agoditechnologies.com"
+    }
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
