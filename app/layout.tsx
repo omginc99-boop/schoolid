@@ -41,6 +41,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Chrome fires beforeinstallprompt during page load, which is before React has
+// hydrated and attached any listener. The event cannot be replayed, so if it is
+// missed the install button never appears. Catch it here, in the head, and park
+// it on window for the Install button to pick up whenever it mounts.
+const installInit = `
+window.__schoolidInstall = { event: null };
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  window.__schoolidInstall.event = e;
+  window.dispatchEvent(new Event('schoolid:installable'));
+});
+window.addEventListener('appinstalled', function () {
+  window.__schoolidInstall.event = null;
+  window.dispatchEvent(new Event('schoolid:installed'));
+});
+`;
+
 const themeInit = `
 try {
   var t = localStorage.getItem('schoolid-theme');
@@ -63,6 +80,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: installInit }} />
       </head>
       <body className="min-h-full flex flex-col">
         {children}

@@ -4,6 +4,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'SchoolID — The Digital Operating System for Education',
     short_name: 'SchoolID',
+    // Stated explicitly so the installed app keeps one identity even if
+    // start_url ever changes. Must stay '/dashboard' -- that is what the id
+    // already defaults to, and changing it would orphan existing installs.
+    id: '/dashboard',
     description:
       'One platform. Every school. Every stage. Student records, learning, fees, verified identity, AI and communication in one app.',
     start_url: '/dashboard',
