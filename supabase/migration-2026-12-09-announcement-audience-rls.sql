@@ -20,6 +20,20 @@
 begin;
 
 -- ---------------------------------------------------------------------------
+-- Right database? Every Agodi product has its own Supabase project and the SQL
+-- editor remembers whichever one you opened last.
+-- ---------------------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.announcements') is null
+     or to_regclass('public.enrollments') is null
+     or to_regclass('public.class_subjects') is null then
+    raise exception
+      'WRONG PROJECT. This migration belongs to SchoolID (project kyyuogrmzxtdrknfqebd). Switch project and run it again.';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- Helpers. Both are security definer, like the existing ones, so a policy can
 -- consult profiles/enrollments without tripping RLS recursion.
 -- ---------------------------------------------------------------------------
@@ -79,6 +93,13 @@ using (
 -- a teacher should not be able to delete the principal's emergency alert.
 -- ---------------------------------------------------------------------------
 drop policy if exists announcements_staff_write on announcements;
+
+-- These three are dropped first too, so a second run cannot fail with
+-- "policy already exists". The header claims this is safe to re-run; without
+-- these drops it was not.
+drop policy if exists announcements_staff_insert on announcements;
+drop policy if exists announcements_staff_update on announcements;
+drop policy if exists announcements_staff_delete on announcements;
 
 create policy announcements_staff_insert on announcements for insert
   with check (public.is_staff(school_id));
