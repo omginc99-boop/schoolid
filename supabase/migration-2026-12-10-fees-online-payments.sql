@@ -12,6 +12,24 @@
 begin;
 
 -- ---------------------------------------------------------------------------
+-- 0. Are we even in the right database?
+--
+--    Every Agodi product has its own Supabase project and the SQL editor
+--    remembers whichever one you opened last. Running this against the wrong
+--    project otherwise fails with a bare "relation ... does not exist", which
+--    reads like a broken script rather than a wrong tab.
+-- ---------------------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.payments') is null
+     or to_regclass('public.invoices') is null
+     or to_regclass('public.schools') is null then
+    raise exception
+      'WRONG PROJECT. This migration belongs to SchoolID (project kyyuogrmzxtdrknfqebd). The current database has no payments/invoices/schools tables, so you are in a different Agodi project. Switch project and run it again.';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- 1. Payment lifecycle
 -- ---------------------------------------------------------------------------
 do $$ begin
