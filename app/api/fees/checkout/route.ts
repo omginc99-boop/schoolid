@@ -79,8 +79,18 @@ export async function POST(req: Request) {
 
   const { data: school } = await admin
     .from('schools')
-    .select('name, allow_partial_payments, min_partial_payment')
+    .select('name, allow_partial_payments, min_partial_payment, payments_enabled')
     .eq('id', invoice.school_id).maybeSingle();
+
+  // Demo and training tenants must never reach a real card form. Checked here
+  // rather than only in the UI, because the UI is not what stops someone
+  // POSTing an invoice id straight at this route.
+  if (school && school.payments_enabled === false) {
+    return NextResponse.json({
+      ok: false,
+      error: 'This is a demonstration school, so online payment is switched off. No card will be charged.',
+    }, { status: 403 });
+  }
 
   let amount = outstanding;
   if (requestedAmount !== undefined && Math.abs(requestedAmount - outstanding) > 0.009) {

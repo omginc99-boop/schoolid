@@ -97,14 +97,17 @@ export default async function FeesPage() {
 
   const { data: school } = await supabase
     .from('schools')
-    .select('allow_partial_payments, min_partial_payment, pass_payment_fee_to_payer')
+    .select('allow_partial_payments, min_partial_payment, pass_payment_fee_to_payer, payments_enabled')
     .eq('id', ctx.profile.school_id!).maybeSingle();
 
   const confirmedFor = (invoiceId: string) => payments
     .filter(p => p.invoice_id === invoiceId && p.status === 'confirmed')
     .reduce((n, p) => n + Number(p.amount), 0);
 
-  const paymentsOnline = isConfigured();
+  // Both have to be true: the server must have provider keys, AND this
+  // particular school must be allowed to take money. The demo tenant is not.
+  const schoolMayCharge = school?.payments_enabled !== false;
+  const paymentsOnline = isConfigured() && schoolMayCharge;
 
   return (
     <Wrap>
@@ -112,8 +115,18 @@ export default async function FeesPage() {
         <p className="text-[13px] rounded-xl p-3.5 flex gap-2.5"
           style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
           <AlertCircle size={16} className="shrink-0 mt-0.5" />
-          Online payment is not switched on for this school yet, so statements are
-          read-only. Fees can still be paid at the bursary and recorded by the finance office.
+          {!schoolMayCharge ? (
+            <span>
+              This is a demonstration school, so online payment is switched off and no
+              card can be charged here. Everything else on this page works exactly as it
+              does for a real school.
+            </span>
+          ) : (
+            <span>
+              Online payment is not switched on for this school yet, so statements are
+              read-only. Fees can still be paid at the bursary and recorded by the finance office.
+            </span>
+          )}
         </p>
       ) : null}
 
