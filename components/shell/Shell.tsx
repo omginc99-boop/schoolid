@@ -11,7 +11,7 @@ import { roleMeta } from '@/lib/roles';
 import type { UserRole } from '@/lib/types';
 import {
   LayoutDashboard, QrCode, Sparkles, LogOut, ClipboardCheck, Users, Settings2,
-  MessageSquare, Megaphone, BookOpen,
+  MessageSquare, Megaphone, BookOpen, Wallet,
 } from 'lucide-react';
 
 interface ShellProps {
@@ -43,6 +43,10 @@ export default function Shell({
       { href: '/dashboard/students', label: 'Students', icon: Users },
       { href: '/dashboard/setup', label: 'School setup', icon: Settings2 },
     ] : []),
+    // Everyone with a fee account: guardians and students see their own
+    // statement, finance and leadership see the school's.
+    ...(['parent', 'student', 'finance', 'school_admin', 'principal'].includes(role)
+      ? [{ href: '/dashboard/fees', label: 'School fees', icon: Wallet }] : []),
     { href: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
     { href: '/dashboard/announcements', label: 'Announcements', icon: Megaphone },
     { href: '/dashboard/id', label: 'My SchoolID', icon: QrCode },
