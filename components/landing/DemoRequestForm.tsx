@@ -3,15 +3,13 @@
 // "Book a free demonstration" — posts to /api/demo-request, which stores the
 // enquiry in Postgres and emails the team. Real pipeline, not a mailto.
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Loader2, Check, AlertCircle, CalendarCheck } from 'lucide-react';
 
-const ROLES = [
-  'Proprietor / Owner', 'Principal / Head', 'Administrator',
-  'ICT / Technology lead', 'Bursar / Finance', 'Teacher', 'Other',
-];
-const SIZES = ['Under 100', '100–300', '300–600', '600–1,000', 'Over 1,000'];
-
 export default function DemoRequestForm() {
+  const t = useTranslations('landing.demoRequestForm');
+  const ROLES = t.raw('roles') as string[];
+  const SIZES = t.raw('sizes') as string[];
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,10 +36,10 @@ export default function DemoRequestForm() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error ?? 'Something went wrong. Please try again.');
+      if (!res.ok) throw new Error(data.error ?? t('genericError'));
       setSent(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(err instanceof Error ? err.message : t('genericError'));
     }
     setBusy(false);
   }
@@ -56,14 +54,16 @@ export default function DemoRequestForm() {
           <Check size={26} />
         </span>
         <h3 className="text-xl font-extrabold" style={{ color: 'var(--lp-ink)' }}>
-          Request received
+          {t('doneTitle')}
         </h3>
         <p className="mt-2 text-[15px] leading-relaxed" style={{ color: 'var(--lp-muted)' }}>
-          Thank you. Our team will contact you to arrange your demonstration.
-          If it&apos;s urgent, email{' '}
-          <a href="mailto:info@agoditechnologies.com" className="font-semibold underline">
-            info@agoditechnologies.com
-          </a>.
+          {t.rich('doneBody', {
+            email: () => (
+              <a href="mailto:info@agoditechnologies.com" className="font-semibold underline">
+                info@agoditechnologies.com
+              </a>
+            ),
+          })}
         </p>
       </div>
     );
@@ -72,10 +72,10 @@ export default function DemoRequestForm() {
   return (
     <form onSubmit={submit} className="lp-card p-6 md:p-8">
       <h3 className="text-xl font-extrabold" style={{ color: 'var(--lp-ink)' }}>
-        Book a free demonstration
+        {t('title')}
       </h3>
       <p className="mt-1.5 text-[14px]" style={{ color: 'var(--lp-muted)' }}>
-        A walkthrough of SchoolID with your school in mind. No cost, no obligation.
+        {t('lede')}
       </p>
 
       {/* Honeypot — hidden from people, catches bots. */}
@@ -85,20 +85,20 @@ export default function DemoRequestForm() {
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4 mt-6">
-        <Field id="schoolName" label="School name" required placeholder="e.g. Sunrise International College" />
-        <Field id="contactName" label="Your name" required placeholder="e.g. Adaeze Nwosu" />
-        <Field id="email" label="Email" type="email" required placeholder="you@school.edu" />
-        <Field id="phone" label="Phone / WhatsApp" placeholder="+234…" />
-        <Select id="role" label="Your role" options={ROLES} />
-        <Select id="studentCount" label="Number of students" options={SIZES} />
-        <Field id="country" label="Country" placeholder="e.g. Nigeria" className="sm:col-span-2" />
+        <Field id="schoolName" label={t('schoolName')} required placeholder={t('schoolNamePlaceholder')} />
+        <Field id="contactName" label={t('yourName')} required placeholder={t('yourNamePlaceholder')} />
+        <Field id="email" label={t('email')} type="email" required placeholder="you@school.edu" />
+        <Field id="phone" label={t('phone')} placeholder="+234…" />
+        <Select id="role" label={t('yourRole')} options={ROLES} placeholder={t('select')} />
+        <Select id="studentCount" label={t('studentCount')} options={SIZES} placeholder={t('select')} />
+        <Field id="country" label={t('country')} placeholder={t('countryPlaceholder')} className="sm:col-span-2" />
         <div className="sm:col-span-2">
           <label htmlFor="message" className="block text-[13px] font-semibold mb-1.5" style={{ color: 'var(--lp-ink)' }}>
-            Anything we should know? <span style={{ color: 'var(--lp-muted)' }}>(optional)</span>
+            {t('messageLabel')} <span style={{ color: 'var(--lp-muted)' }}>{t('optional')}</span>
           </label>
           <textarea
             id="message" name="message" rows={3} maxLength={2000}
-            placeholder="What would you most like to see?"
+            placeholder={t('messagePlaceholder')}
             className="w-full rounded-xl px-3.5 py-2.5 text-[14px] outline-none"
             style={{ border: '1px solid rgba(26,11,46,.16)', background: '#fff' }}
           />
@@ -117,10 +117,10 @@ export default function DemoRequestForm() {
 
       <button type="submit" disabled={busy} className="lp-btn lp-btn-primary w-full mt-5">
         {busy ? <Loader2 size={17} className="animate-spin" /> : <CalendarCheck size={17} />}
-        {busy ? 'Sending…' : 'Request my demonstration'}
+        {busy ? t('sending') : t('submit')}
       </button>
       <p className="mt-3 text-[12px] text-center" style={{ color: 'var(--lp-muted)' }}>
-        We use your details only to contact you about SchoolID.
+        {t('privacyNote')}
       </p>
     </form>
   );
@@ -146,7 +146,7 @@ function Field({
   );
 }
 
-function Select({ id, label, options }: { id: string; label: string; options: string[] }) {
+function Select({ id, label, options, placeholder }: { id: string; label: string; options: string[]; placeholder: string }) {
   return (
     <div>
       <label htmlFor={id} className="block text-[13px] font-semibold mb-1.5" style={{ color: 'var(--lp-ink)' }}>
@@ -157,7 +157,7 @@ function Select({ id, label, options }: { id: string; label: string; options: st
         className="w-full rounded-xl px-3.5 py-2.5 text-[14px] outline-none"
         style={{ border: '1px solid rgba(26,11,46,.16)', background: '#fff' }}
       >
-        <option value="">Select…</option>
+        <option value="">{placeholder}</option>
         {options.map(o => <option key={o} value={o}>{o}</option>)}
       </select>
     </div>

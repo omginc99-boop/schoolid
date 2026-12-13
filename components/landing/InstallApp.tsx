@@ -12,6 +12,7 @@
 // Share -> Add to Home Screen instructions instead of a button that would do
 // nothing.
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Download, Share, Check, Plus } from 'lucide-react';
 
 interface InstallPromptEvent extends Event {
@@ -28,6 +29,7 @@ declare global {
 type Mode = 'checking' | 'installable' | 'ios' | 'installed' | 'unsupported';
 
 export default function InstallApp() {
+  const t = useTranslations('landing.installApp');
   const [mode, setMode] = useState<Mode>('checking');
 
   useEffect(() => {
@@ -80,7 +82,7 @@ export default function InstallApp() {
     return (
       <p className="text-[13.5px] flex items-center gap-2 text-white/60">
         <Check size={15} className="lp-accent" />
-        SchoolID is installed on this device.
+        {t('installed')}
       </p>
     );
   }
@@ -89,11 +91,11 @@ export default function InstallApp() {
     return (
       <p className="text-[13.5px] leading-relaxed text-white/60 max-w-sm">
         <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-          <Share size={14} /> Add to Home Screen
+          <Share size={14} /> {t('addToHomeScreen')}
         </span>
         <br />
-        In Safari, tap Share, then <strong className="text-white/85">Add to Home Screen</strong> —
-        SchoolID opens like any other app. Or get it from the App Store.
+        {t('iosInstructionsPrefix')} <strong className="text-white/85">{t('addToHomeScreen')}</strong>{' '}
+        {t('iosInstructionsSuffix')}
       </p>
     );
   }
@@ -101,17 +103,17 @@ export default function InstallApp() {
   if (mode === 'unsupported') {
     return (
       <p className="text-[13.5px] leading-relaxed text-white/60 max-w-sm">
-        To install SchoolID on this device, open schools-id.com in{' '}
-        <strong className="text-white/85">Chrome</strong> or{' '}
-        <strong className="text-white/85">Edge</strong> and choose <strong className="text-white/85">Install</strong>{' '}
-        from the address bar. It works in any browser without installing.
+        {t('unsupportedPrefix')}{' '}
+        <strong className="text-white/85">Chrome</strong> {t('unsupportedOr')}{' '}
+        <strong className="text-white/85">Edge</strong> {t('unsupportedAnd')} <strong className="text-white/85">Install</strong>{' '}
+        {t('unsupportedSuffix')}
       </p>
     );
   }
 
   return (
     <button type="button" onClick={install} className="lp-btn lp-btn-ghost">
-      <Download size={17} /> Install the app
+      <Download size={17} /> {t('install')}
       <Plus size={13} className="opacity-60" />
     </button>
   );

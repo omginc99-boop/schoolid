@@ -5,7 +5,8 @@
 // a different pre-computed figure, so there's no spinner and no FX call
 // from the browser.
 import { useState } from 'react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { Check, Globe2 } from 'lucide-react';
 import { CURRENCY_MAP } from '@/lib/currencies';
 import { Reveal } from './Motion';
@@ -32,22 +33,23 @@ export default function Pricing({
   initialCurrency: string;
   ratesUpdated: string | null;
 }) {
+  const t = useTranslations('landing.pricing');
   const [currency, setCurrency] = useState(initialCurrency);
   const anyConverted = currency !== 'USD' && tiers.some(t => t.convertible);
 
   return (
     <div className="max-w-7xl mx-auto px-5">
       <Reveal className="text-center max-w-xl mx-auto">
-        <h2 className="lp-h2">Simple, per-student pricing</h2>
+        <h2 className="lp-h2">{t('title')}</h2>
         <p className="lp-lead mt-4 text-white/70">
-          Start free. Pay as you grow. Cancel any term.
+          {t('lede')}
         </p>
 
         {/* Currency switcher */}
         <div className="mt-7 inline-flex items-center gap-2.5 rounded-full px-2 py-2"
           style={{ background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.16)' }}>
           <Globe2 size={16} className="ml-2 lp-accent shrink-0" aria-hidden />
-          <label htmlFor="lp-currency" className="sr-only">Show prices in</label>
+          <label htmlFor="lp-currency" className="sr-only">{t('showPricesIn')}</label>
           <select
             id="lp-currency"
             value={currency}
@@ -75,7 +77,7 @@ export default function Pricing({
             >
               {tier.highlight ? (
                 <span className="lp-pill w-fit mb-4" style={{ background: '#FFE9D9', color: 'var(--lp-orange-700)' }}>
-                  Most popular
+                  {t('mostPopular')}
                 </span>
               ) : null}
               <h3 className="font-extrabold text-lg" style={{ color: tier.highlight ? 'var(--lp-ink)' : '#fff' }}>
@@ -119,9 +121,9 @@ export default function Pricing({
 
       {anyConverted ? (
         <p className="mt-7 text-center text-[12.5px] text-white/50 max-w-xl mx-auto">
-          Prices are set in US dollars and shown here converted at today&apos;s exchange
-          rate{ratesUpdated ? `, updated ${ratesUpdated}` : ''} — a guide, not a quote.
-          We confirm the exact amount and currency with you before anything is charged.
+          {t('convertedNote', {
+            updated: ratesUpdated ? t('updatedSuffix', { date: ratesUpdated }) : '',
+          })}
         </p>
       ) : null}
     </div>

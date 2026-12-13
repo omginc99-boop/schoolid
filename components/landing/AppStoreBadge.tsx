@@ -1,3 +1,5 @@
+'use client';
+
 // "Download on the App Store" link for the live iOS app.
 //
 // Apple publishes official badge artwork with its own brand guidelines. If you
@@ -5,6 +7,7 @@
 // will not change — swap the <span> block below for next/image at that point.
 // Until then this is a plain styled link, which is what Apple's guidelines
 // permit when the official lockup isn't used.
+import { useTranslations } from 'next-intl';
 
 export const APP_STORE_URL = 'https://apps.apple.com/za/app/schoolid/id6833261151';
 
@@ -23,13 +26,14 @@ function AppleGlyph({ size = 19 }: { size?: number }) {
 export default function AppStoreBadge({
   tone = 'dark', className = '',
 }: { tone?: 'dark' | 'light'; className?: string }) {
+  const t = useTranslations('landing.appStoreBadge');
   const dark = tone === 'dark';
   return (
     <a
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Download SchoolID on the App Store"
+      aria-label={t('downloadOnThe') + ' ' + t('appStore')}
       className={`inline-flex items-center gap-3 rounded-xl px-4 py-2.5 transition-transform hover:-translate-y-0.5 ${className}`}
       style={
         dark
@@ -40,9 +44,9 @@ export default function AppStoreBadge({
       <AppleGlyph size={21} />
       <span className="text-left leading-tight">
         <span className="block text-[10px] uppercase tracking-[.09em] opacity-70">
-          Download on the
+          {t('downloadOnThe')}
         </span>
-        <span className="block text-[15px] font-semibold -mt-px">App Store</span>
+        <span className="block text-[15px] font-semibold -mt-px">{t('appStore')}</span>
       </span>
     </a>
   );

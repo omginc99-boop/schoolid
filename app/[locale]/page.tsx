@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import Link from 'next/link';
+import { getTranslations, getLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { LogoMark } from '@/components/ui/Logo';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import Pricing, { type PricedTier } from '@/components/landing/Pricing';
 import { getUsdRates } from '@/lib/fx';
 import {
@@ -24,53 +26,40 @@ import {
   Landmark, Settings2, CalendarCheck, Zap, Globe2, FileWarning,
 } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'SchoolID — The Digital Operating System for Education',
-  description:
-    'One platform for every school: attendance, academics, fees, verified digital identity, AI tutoring and parent communication. From nursery to university. Free for your first term.',
-  alternates: { canonical: 'https://schools-id.com/' },
-  openGraph: {
-    type: 'website',
-    url: 'https://schools-id.com/',
-    siteName: 'SchoolID',
+export async function generateMetadata(): Promise<Metadata> {
+  return {
     title: 'SchoolID — The Digital Operating System for Education',
     description:
-      'Attendance, academics, fees, verified digital identity and AI — one platform for every school, from nursery to university.',
-    images: [{ url: '/images/hero-classroom.webp', width: 1920, height: 1080, alt: 'Pupils learning with a teacher in a modern classroom' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'SchoolID — The Digital Operating System for Education',
-    description: 'One platform. Every school. Every stage.',
-    images: ['/images/hero-classroom.webp'],
-  },
-};
+      'One platform for every school: attendance, academics, fees, verified digital identity, AI tutoring and parent communication. From nursery to university. Free for your first term.',
+    alternates: { canonical: 'https://schools-id.com/' },
+    openGraph: {
+      type: 'website',
+      url: 'https://schools-id.com/',
+      siteName: 'SchoolID',
+      title: 'SchoolID — The Digital Operating System for Education',
+      description:
+        'Attendance, academics, fees, verified digital identity and AI — one platform for every school, from nursery to university.',
+      images: [{ url: '/images/hero-classroom.webp', width: 1920, height: 1080, alt: 'Pupils learning with a teacher in a modern classroom' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'SchoolID — The Digital Operating System for Education',
+      description: 'One platform. Every school. Every stage.',
+      images: ['/images/hero-classroom.webp'],
+    },
+  };
+}
 
-const STAGES = [
-  'Nursery', 'Primary', 'Secondary', 'Colleges', 'Universities',
-  'Nursing Schools', 'Law Schools', 'Technical Colleges', 'Vocational', 'Corporate Academies',
-];
-
-const MODULES = [
-  { icon: ClipboardCheck, name: 'Attendance', desc: 'One-tap registers, instant parent visibility' },
-  { icon: BookOpen, name: 'Academics & Exams', desc: 'Gradebook, assignments, results, report cards' },
-  { icon: Wallet, name: 'Fees & Payments', desc: 'Invoices, installments, receipts, arrears' },
-  { icon: CalendarDays, name: 'Timetable & Calendar', desc: 'Scheduling, events, terms' },
-  { icon: QrCode, name: 'Digital Identity', desc: 'Verified QR ID cards for every person' },
-  { icon: MessageSquare, name: 'Communication', desc: 'Announcements, messages, emergency alerts' },
-  { icon: Library, name: 'Library', desc: 'Catalogue, lending, returns, fines' },
-  { icon: Bus, name: 'Transport', desc: 'Routes, stops, pickup manifests' },
-  { icon: ShieldCheck, name: 'Security', desc: 'Visitor log, QR gate verification' },
-  { icon: Award, name: 'Certificates & Alumni', desc: 'Verifiable awards and lifelong records' },
-  { icon: BarChart3, name: 'Analytics', desc: 'Enrollment, performance, collection' },
-  { icon: Sparkles, name: 'AI Everywhere', desc: 'Tutoring, lesson plans, reports, early warnings' },
+const MODULE_ICONS = [
+  ClipboardCheck, BookOpen, Wallet, CalendarDays, QrCode, MessageSquare,
+  Library, Bus, ShieldCheck, Award, BarChart3, Sparkles,
 ];
 
 /**
  * Builds the pricing table with every offered currency pre-computed on the
  * server, so the switcher is instant and the browser makes no FX call.
  */
-async function buildTiers(): Promise<{
+async function buildTiers(t: Awaited<ReturnType<typeof getTranslations>>): Promise<{
   tiers: PricedTier[]; currencies: string[]; initial: string; updated: string | null;
 }> {
   const h = await headers();
@@ -92,27 +81,27 @@ async function buildTiers(): Promise<{
 
   const tiers: PricedTier[] = [
     {
-      name: 'Starter',
-      priceByCurrency: everywhere('Free'),
-      period: 'first term',
-      features: ['Up to 200 students', 'Attendance & academics', 'Digital ID cards', 'Parent portal', 'Community support'],
-      cta: 'Start free', ctaHref: '/register', highlight: false, convertible: false,
+      name: t('starter.name'),
+      priceByCurrency: everywhere(t('starter.price')),
+      period: t('starter.period'),
+      features: t.raw('starter.features') as string[],
+      cta: t('starter.cta'), ctaHref: '/register', highlight: false, convertible: false,
     },
     {
-      name: 'Growth',
+      name: t('growth.name'),
       priceByCurrency: Object.fromEntries(
         currencies.map(c => [c, growthPrice(c, rates).text]),
       ),
-      period: 'per student / term',
-      features: ['Unlimited students', 'All modules incl. fees & payments', 'AI features included', 'WhatsApp & SMS add-ons', 'Priority support'],
-      cta: 'Choose Growth', ctaHref: '/register', highlight: true, convertible: true,
+      period: t('growth.period'),
+      features: t.raw('growth.features') as string[],
+      cta: t('growth.cta'), ctaHref: '/register', highlight: true, convertible: true,
     },
     {
-      name: 'Enterprise',
-      priceByCurrency: everywhere('Custom'),
-      period: 'universities & groups',
-      features: ['Custom domain & branding', 'Database isolation options', 'SSO & advanced compliance', 'Onboarding & SLA', 'Dedicated manager'],
-      cta: 'Talk to us', ctaHref: '#demo', highlight: false, convertible: false,
+      name: t('enterprise.name'),
+      priceByCurrency: everywhere(t('enterprise.price')),
+      period: t('enterprise.period'),
+      features: t.raw('enterprise.features') as string[],
+      cta: t('enterprise.cta'), ctaHref: '#demo', highlight: false, convertible: false,
     },
   ];
 
@@ -123,61 +112,44 @@ async function buildTiers(): Promise<{
   return { tiers, currencies, initial, updated };
 }
 
-/** Each audience: who they are, what changes for them, and the screen that proves it. */
-const AUDIENCES = [
-  {
-    id: 'students',
-    slot: 'student' as const,
-    icon: GraduationCap,
-    kicker: 'For students',
-    title: 'A tutor that never loses patience',
-    body: 'Their timetable, homework, results and digital ID live in one app — and when they get stuck at 9pm, the AI tutor teaches them through it instead of handing over the answer.',
-    points: ['Timetable, homework and results', 'AI tutor that explains, never just answers', 'Digital ID card with QR verification'],
-    preview: <AiTutorPreview />,
-  },
-  {
-    id: 'teachers',
-    slot: 'teacher' as const,
-    icon: BookOpen,
-    kicker: 'For teachers',
-    title: 'The register in thirty seconds',
-    body: 'Everyone starts marked present — tap only the exceptions and save. Then let AI draft the lesson plan, the exam paper and the report-card comments you would otherwise write after dinner.',
-    points: ['One-tap attendance register', 'Gradebook and report cards', 'AI lesson planner, exam generator, report writer'],
-    preview: <AttendancePreview />,
-  },
-  {
-    id: 'parents',
-    slot: 'parent' as const,
-    icon: Users,
-    kicker: 'For parents',
-    title: 'Every child, in one place',
-    body: 'Attendance the moment it is marked. Results when they are published. Fees, balances and school news — and a direct line to the teacher, without a WhatsApp group.',
-    points: ['All your children in one account', 'Attendance, results and fee balance', 'Message teachers directly'],
-    preview: <ParentPreview />,
-  },
-  {
-    id: 'principals',
-    slot: 'principal' as const,
-    icon: Landmark,
-    kicker: 'For principals',
-    title: 'The whole school, at a glance',
-    body: 'Enrollment, attendance trends and fee collection on one screen — plus the pupils whose attendance has slipped, surfaced before the term is lost.',
-    points: ['Attendance and collection trends', 'Pupils flagged before they fall behind', 'Ask AI questions about your own school'],
-    preview: <PrincipalPreview />,
-  },
+const AUDIENCE_META = [
+  { id: 'students', slot: 'student' as const, icon: GraduationCap, preview: <AiTutorPreview /> },
+  { id: 'teachers', slot: 'teacher' as const, icon: BookOpen, preview: <AttendancePreview /> },
+  { id: 'parents', slot: 'parent' as const, icon: Users, preview: <ParentPreview /> },
+  { id: 'principals', slot: 'principal' as const, icon: Landmark, preview: <PrincipalPreview /> },
 ];
 
-const AI_FEATURES = [
-  ['AI Tutor', 'Teaches step by step — never just hands over answers'],
-  ['AI Lesson Planner', 'A full, level-appropriate lesson plan from one sentence'],
-  ['AI Exam Generator', 'Question papers with sections, marks and marking schemes'],
-  ['AI Report Writer', 'Rough notes and grades become polished report comments'],
-  ['AI Risk Detection', 'Attendance and grade dips flagged early'],
-  ['AI School Analytics', 'Ask your school a question in plain language'],
-];
+const IDENTITY_FEATURE_ICONS = [QrCode, ShieldCheck, Award];
+const MODULE_BADGE_ICONS = [Globe2, ShieldCheck, Building2, Settings2];
 
 export default async function LandingPage() {
-  const pricing = await buildTiers();
+  const t = await getTranslations('landing');
+  const locale = await getLocale();
+  const pricingTiersT = await getTranslations({ locale, namespace: 'landing.pricing.tiers' });
+  const pricing = await buildTiers(pricingTiersT);
+
+  const STAGES = t.raw('stages') as string[];
+  const MODULES = (t.raw('modules.items') as { name: string; desc: string }[]).map((m, i) => ({
+    ...m, icon: MODULE_ICONS[i],
+  }));
+  const MODULE_BADGES = (t.raw('modules.badges') as string[]).map((text, i) => ({
+    text, icon: MODULE_BADGE_ICONS[i],
+  }));
+  const AI_FEATURES = t.raw('ai.features') as [string, string][];
+  const PROBLEM_POINTS = t.raw('problem.points') as string[];
+  const DEMO_POINTS = t.raw('demo.points') as string[];
+  const IDENTITY_FEATURES = (t.raw('identity.features') as { t: string; d: string }[]).map((f, i) => ({
+    ...f, icon: IDENTITY_FEATURE_ICONS[i],
+  }));
+  const INITIATIVE_STATS = t.raw('initiative.stats') as { s: string; l: string }[];
+  const AUDIENCES = AUDIENCE_META.map(meta => ({
+    ...meta,
+    kicker: t(`who.audiences.${meta.id}.kicker`),
+    title: t(`who.audiences.${meta.id}.title`),
+    body: t(`who.audiences.${meta.id}.body`),
+    points: t.raw(`who.audiences.${meta.id}.points`) as string[],
+  }));
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -231,22 +203,25 @@ export default async function LandingPage() {
             </span>
           </Link>
           <nav className="hidden lg:flex items-center gap-7 text-[14px] font-semibold text-white/70">
-            <a href="#who" className="hover:text-white transition-colors">Who it&apos;s for</a>
-            <a href="#ai" className="hover:text-white transition-colors">AI</a>
-            <a href="#identity" className="hover:text-white transition-colors">Identity</a>
-            <a href="#initiative" className="hover:text-white transition-colors">100 Schools</a>
-            <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+            <a href="#who" className="hover:text-white transition-colors">{t('nav.who')}</a>
+            <a href="#ai" className="hover:text-white transition-colors">{t('nav.ai')}</a>
+            <a href="#identity" className="hover:text-white transition-colors">{t('nav.identity')}</a>
+            <a href="#initiative" className="hover:text-white transition-colors">{t('nav.initiative')}</a>
+            <a href="#pricing" className="hover:text-white transition-colors">{t('nav.pricing')}</a>
           </nav>
           <div className="flex items-center gap-2">
+            <div className="max-md:!hidden">
+              <LanguageSwitcher />
+            </div>
             <Link href="/login" className="lp-btn lp-btn-ghost !py-2.5 !px-4 !text-[14px] max-md:!hidden">
-              Sign in
+              {t('nav.signIn')}
             </Link>
             <a href="#demo" className="lp-btn lp-btn-ghost !py-2.5 !px-4 !text-[14px] max-lg:!hidden">
-              Book a demo
+              {t('nav.bookDemo')}
             </a>
             <Link href="/register" className="lp-btn lp-btn-primary !py-2.5 !px-4 !text-[14px] whitespace-nowrap">
-              <span className="sm:hidden">Register</span>
-              <span className="hidden sm:inline">Register your school</span>
+              <span className="sm:hidden">{t('nav.registerShort')}</span>
+              <span className="hidden sm:inline">{t('nav.registerLong')}</span>
             </Link>
           </div>
         </div>
@@ -257,28 +232,27 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5 pt-14 pb-20 md:pt-20 md:pb-28 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
           <Reveal>
             <p className="lp-pill" style={{ background: 'rgba(249,115,22,.16)', color: 'var(--lp-orange-400)' }}>
-              <Sparkles size={13} /> The Digital Operating System for Education
+              <Sparkles size={13} /> {t('hero.pill')}
             </p>
             <h1 className="lp-display mt-6 text-white">
-              One Platform.<br />
-              Every School.<br />
-              <span className="lp-accent">Every Stage.</span>
+              {t('hero.titleLine1')}<br />
+              {t('hero.titleLine2')}<br />
+              <span className="lp-accent">{t('hero.titleLine3')}</span>
             </h1>
             <p className="lp-lead mt-6 max-w-xl text-white/75">
-              Attendance, academics, fees, verified identity, AI and parent communication —
-              unified in a single app for everyone in your school. From nursery to university.
+              {t('hero.lede')}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/register" className="lp-btn lp-btn-primary">
-                Register your school <ArrowRight size={17} />
+                {t('hero.registerCta')} <ArrowRight size={17} />
               </Link>
               <a href="#demo" className="lp-btn lp-btn-ghost">
-                <CalendarCheck size={17} /> Book a free demonstration
+                <CalendarCheck size={17} /> {t('hero.demoCta')}
               </a>
             </div>
             <p className="mt-5 text-[13.5px] text-white/55 flex items-center gap-2">
               <Check size={15} className="lp-accent" />
-              Free for your first term · no card required
+              {t('hero.freeNote')}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <AppStoreBadge tone="light" />
@@ -313,7 +287,7 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5 pb-14">
           <Reveal>
             <p className="text-[11.5px] font-bold tracking-[0.18em] text-white/40 uppercase mb-4">
-              Built for every stage of education
+              {t('hero.stagesLabel')}
             </p>
             <div className="flex flex-wrap gap-2">
               {STAGES.map(s => (
@@ -344,30 +318,20 @@ export default async function LandingPage() {
           </Reveal>
           <Reveal delay={100}>
             <p className="lp-pill" style={{ background: '#FFE9D9', color: 'var(--lp-orange-700)' }}>
-              <FileWarning size={13} /> The way most schools still run
+              <FileWarning size={13} /> {t('problem.pill')}
             </p>
-            <h2 className="lp-h2 mt-5" style={{ color: 'var(--lp-ink)' }}>
-              Registers in one book. Fees in another.<br />Parents in the dark.
-            </h2>
+            <h2 className="lp-h2 mt-5" style={{ color: 'var(--lp-ink)' }} dangerouslySetInnerHTML={{ __html: t.raw('problem.title') }} />
             <p className="lp-lead mt-5" style={{ color: 'var(--lp-muted)' }}>
-              Most schools run on five to ten disconnected tools — a student register here, fee
-              spreadsheets there, a WhatsApp group for parents, paper files for everything else.
-              Nothing reconciles. Teachers lose evenings to admin. And behind all of it, no record
-              can actually be verified.
+              {t('problem.body')}
             </p>
             <ul className="mt-7 space-y-3">
-              {[
-                'Attendance that parents only hear about weeks later',
-                'Fees chased by hand, receipts written in books',
-                'Certificates and records nobody can verify',
-                'A child’s history lost the day they change school',
-              ].map(t => (
-                <li key={t} className="flex gap-3 items-start text-[15px]" style={{ color: 'var(--lp-ink)' }}>
+              {PROBLEM_POINTS.map(pt => (
+                <li key={pt} className="flex gap-3 items-start text-[15px]" style={{ color: 'var(--lp-ink)' }}>
                   <span
                     className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
                     style={{ background: 'var(--lp-orange-500)' }}
                   />
-                  {t}
+                  {pt}
                 </li>
               ))}
             </ul>
@@ -380,12 +344,11 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5">
           <Reveal className="max-w-2xl">
             <p className="lp-pill" style={{ background: 'rgba(249,115,22,.16)', color: 'var(--lp-orange-400)' }}>
-              <Users size={13} /> One app, twelve roles
+              <Users size={13} /> {t('who.pill')}
             </p>
-            <h2 className="lp-h2 mt-5">Everyone opens the same app — and sees a different school.</h2>
+            <h2 className="lp-h2 mt-5">{t('who.title')}</h2>
             <p className="lp-lead mt-4 text-white/70">
-              SchoolID recognises who you are at sign-in and opens the dashboard built for your job.
-              No separate apps, no separate logins, no training day.
+              {t('who.body')}
             </p>
           </Reveal>
 
@@ -433,16 +396,16 @@ export default async function LandingPage() {
           {/* All twelve roles */}
           <Reveal className="mt-24">
             <p className="text-[11.5px] font-bold tracking-[0.18em] text-white/40 uppercase mb-5">
-              And every other role in the school
+              {t('who.otherRolesLabel')}
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              {ROLE_LIST.map(({ role, label, icon: Icon }) => (
+              {ROLE_LIST.map(({ role, icon: Icon }) => (
                 <div
                   key={role}
                   className="lp-glass p-4 text-center transition-transform hover:-translate-y-1"
                 >
                   <Icon size={19} className="mx-auto lp-accent" />
-                  <p className="text-[12.5px] font-semibold mt-2 text-white/90">{label}</p>
+                  <p className="text-[12.5px] font-semibold mt-2 text-white/90">{t(`who.roles.${role}`)}</p>
                 </div>
               ))}
             </div>
@@ -455,15 +418,13 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
             <p className="lp-pill" style={{ background: '#F3E8FF', color: 'var(--lp-purple-700)' }}>
-              <Sparkles size={13} /> Powered by Claude
+              <Sparkles size={13} /> {t('ai.pill')}
             </p>
             <h2 className="lp-h2 mt-5" style={{ color: 'var(--lp-ink)' }}>
-              AI woven into the school day — not bolted on the side.
+              {t('ai.title')}
             </h2>
             <p className="lp-lead mt-5" style={{ color: 'var(--lp-muted)' }}>
-              Every role gets AI built for its actual job. Tutoring that teaches instead of
-              answering. Lesson plans in seconds. Report comments that sound like the teacher wrote
-              them. And early warnings before a pupil slips through the cracks.
+              {t('ai.body')}
             </p>
             <ul className="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-4">
               {AI_FEATURES.map(([name, desc]) => (
@@ -475,8 +436,7 @@ export default async function LandingPage() {
             </ul>
             <p className="mt-7 text-[13px] flex items-start gap-2" style={{ color: 'var(--lp-muted)' }}>
               <ShieldCheck size={15} className="mt-0.5 shrink-0" style={{ color: 'var(--lp-purple-600)' }} />
-              AI only ever sees data the person asking is already allowed to see, and every
-              AI-written draft is labelled as such.
+              {t('ai.privacyNote')}
             </p>
           </Reveal>
           <Reveal delay={120} className="max-w-md w-full mx-auto">
@@ -491,27 +451,20 @@ export default async function LandingPage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal className="order-2 lg:order-1">
               <p className="lp-pill" style={{ background: 'rgba(249,115,22,.16)', color: 'var(--lp-orange-400)' }}>
-                <Fingerprint size={13} /> The identity layer
+                <Fingerprint size={13} /> {t('identity.pill')}
               </p>
-              <h2 className="lp-h2 mt-5">A verified SchoolID for every single person.</h2>
+              <h2 className="lp-h2 mt-5">{t('identity.title')}</h2>
               <p className="lp-lead mt-5 text-white/70">
-                Students, parents, teachers, drivers, security officers — everyone receives a unique,
-                QR-verifiable digital identity. Gates scan it. Certificates carry it. Records follow it.
+                {t('identity.body1')}
               </p>
               <p className="lp-lead mt-4 text-white/70">
-                And it is built to last a lifetime: on graduation a SchoolID can carry forward into a
-                Citizen ID, with the person&apos;s own consent deciding exactly what travels with them.
-                Nobody starts from zero again.
+                {t('identity.body2')}
               </p>
               <div className="mt-7 grid sm:grid-cols-3 gap-3">
-                {[
-                  { icon: QrCode, t: 'Scan to verify', d: 'Any phone camera, no login needed' },
-                  { icon: ShieldCheck, t: 'Gate security', d: 'Entry and exit logged in real time' },
-                  { icon: Award, t: 'Verifiable records', d: 'Certificates tied to a real identity' },
-                ].map(({ icon: Icon, t, d }) => (
-                  <div key={t} className="lp-glass p-4">
+                {IDENTITY_FEATURES.map(({ icon: Icon, t: title, d }) => (
+                  <div key={title} className="lp-glass p-4">
                     <Icon size={18} className="lp-accent" />
-                    <p className="text-[13.5px] font-bold mt-2 text-white">{t}</p>
+                    <p className="text-[13.5px] font-bold mt-2 text-white">{title}</p>
                     <p className="text-[12px] mt-1 text-white/60 leading-relaxed">{d}</p>
                   </div>
                 ))}
@@ -539,41 +492,34 @@ export default async function LandingPage() {
         <div className="relative max-w-7xl mx-auto px-5 py-20 md:py-28">
           <Reveal className="max-w-2xl">
             <p className="lp-pill" style={{ background: 'var(--lp-orange-500)', color: '#fff' }}>
-              <Zap size={13} /> Our 2027 commitment
+              <Zap size={13} /> {t('initiative.pill')}
             </p>
             <h2 className="lp-h2 mt-5 text-white">
-              The 100 Digital Schools Initiative
+              {t('initiative.title')}
             </h2>
             <p className="lp-lead mt-5 text-white/80">
-              We are opening <strong className="text-white">100 places</strong> for schools to come
-              onto SchoolID through 2027 — each one starting with a free first term, hands-on
-              onboarding, and every pupil, teacher and parent issued a verified digital identity.
+              {t('initiative.body1Prefix')} <strong className="text-white">{t('initiative.body1Bold')}</strong> {t('initiative.body1Suffix')}
             </p>
             <p className="lp-lead mt-4 text-white/70">
-              The goal is simple: prove that a school anywhere — not only a well-funded one — can run
-              on the same standard of technology as the best-resourced institutions in the world.
+              {t('initiative.body2')}
             </p>
 
             <div className="mt-9 grid grid-cols-3 gap-4 max-w-lg">
-              {[
-                { n: 100, s: '', l: 'Places open' },
-                { n: 12, s: '', l: 'Roles supported' },
-                { n: 1, s: 'st term free', l: 'For every school' },
-              ].map(stat => (
-                <div key={stat.l} className="lp-glass p-4">
+              {[100, 12, 1].map((n, i) => (
+                <div key={INITIATIVE_STATS[i].l} className="lp-glass p-4">
                   <p className="text-[28px] font-extrabold leading-none text-white">
-                    <CountUp to={stat.n} suffix={stat.s} />
+                    <CountUp to={n} suffix={INITIATIVE_STATS[i].s} />
                   </p>
-                  <p className="text-[12px] mt-1.5 text-white/65 leading-snug">{stat.l}</p>
+                  <p className="text-[12px] mt-1.5 text-white/65 leading-snug">{INITIATIVE_STATS[i].l}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#demo" className="lp-btn lp-btn-primary">
-                Apply for a place <ArrowRight size={17} />
+                {t('initiative.applyCta')} <ArrowRight size={17} />
               </a>
-              <Link href="/register" className="lp-btn lp-btn-ghost">Register your school now</Link>
+              <Link href="/register" className="lp-btn lp-btn-ghost">{t('initiative.registerCta')}</Link>
             </div>
           </Reveal>
         </div>
@@ -583,11 +529,9 @@ export default async function LandingPage() {
       <section className="py-20 md:py-28" style={{ background: 'var(--lp-cream)' }}>
         <div className="max-w-7xl mx-auto px-5">
           <Reveal className="text-center max-w-2xl mx-auto">
-            <h2 className="lp-h2" style={{ color: 'var(--lp-ink)' }}>Everything a school runs on</h2>
+            <h2 className="lp-h2" style={{ color: 'var(--lp-ink)' }}>{t('modules.title')}</h2>
             <p className="lp-lead mt-4" style={{ color: 'var(--lp-muted)' }}>
-              Student records, learning, finance, identity and communication in one system.
-              Every module switches on or off per school — start with attendance, grow into the whole
-              operating system.
+              {t('modules.body')}
             </p>
           </Reveal>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -614,14 +558,9 @@ export default async function LandingPage() {
               className="lp-card p-6 md:p-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-center"
               style={{ background: '#fff' }}
             >
-              {[
-                { icon: Globe2, t: 'Bills in 154 currencies' },
-                { icon: ShieldCheck, t: 'Security enforced in the database' },
-                { icon: Building2, t: 'Unlimited schools, fully isolated' },
-                { icon: Settings2, t: 'Works on any phone' },
-              ].map(({ icon: Icon, t }) => (
-                <span key={t} className="inline-flex items-center gap-2.5 text-[14px] font-semibold" style={{ color: 'var(--lp-ink)' }}>
-                  <Icon size={17} style={{ color: 'var(--lp-orange-500)' }} /> {t}
+              {MODULE_BADGES.map(({ icon: Icon, text }) => (
+                <span key={text} className="inline-flex items-center gap-2.5 text-[14px] font-semibold" style={{ color: 'var(--lp-ink)' }}>
+                  <Icon size={17} style={{ color: 'var(--lp-orange-500)' }} /> {text}
                 </span>
               ))}
             </div>
@@ -644,29 +583,23 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
           <Reveal>
             <p className="lp-pill" style={{ background: '#F3E8FF', color: 'var(--lp-purple-700)' }}>
-              <CalendarCheck size={13} /> See it on your own school
+              <CalendarCheck size={13} /> {t('demo.pill')}
             </p>
             <h2 className="lp-h2 mt-5" style={{ color: 'var(--lp-ink)' }}>
-              Book a free demonstration
+              {t('demo.title')}
             </h2>
             <p className="lp-lead mt-5" style={{ color: 'var(--lp-muted)' }}>
-              We will walk you through SchoolID with your school in mind — your classes, your fee
-              structure, your reporting. Then you decide, with a free first term either way.
+              {t('demo.body')}
             </p>
             <ul className="mt-7 space-y-3">
-              {[
-                'A live walkthrough, not a slide deck',
-                'Straight answers on what is built and what is coming',
-                'Help bringing your existing student list across',
-                'No cost and no obligation',
-              ].map(t => (
-                <li key={t} className="flex gap-3 items-start text-[15px]" style={{ color: 'var(--lp-ink)' }}>
-                  <Check size={17} className="mt-0.5 shrink-0" style={{ color: 'var(--lp-orange-500)' }} /> {t}
+              {DEMO_POINTS.map(pt => (
+                <li key={pt} className="flex gap-3 items-start text-[15px]" style={{ color: 'var(--lp-ink)' }}>
+                  <Check size={17} className="mt-0.5 shrink-0" style={{ color: 'var(--lp-orange-500)' }} /> {pt}
                 </li>
               ))}
             </ul>
             <p className="mt-7 text-[14px]" style={{ color: 'var(--lp-muted)' }}>
-              Prefer email?{' '}
+              {t('demo.preferEmail')}{' '}
               <a href="mailto:info@agoditechnologies.com" className="font-semibold underline" style={{ color: 'var(--lp-purple-700)' }}>
                 info@agoditechnologies.com
               </a>
@@ -684,51 +617,50 @@ export default async function LandingPage() {
           <Reveal>
             <LogoMark size={44} />
             <h2 className="lp-h2 mt-6">
-              Bring your school onto SchoolID
+              {t('finalCta.title')}
             </h2>
             <p className="lp-lead mt-4 text-white/70">
-              Register in minutes. Enrol your first class this week. Issue every pupil a verified
-              identity the same day.
+              {t('finalCta.body')}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/register" className="lp-btn lp-btn-primary">
-                Register your school <ArrowRight size={17} />
+                {t('hero.registerCta')} <ArrowRight size={17} />
               </Link>
               <a href="#demo" className="lp-btn lp-btn-ghost">
-                <CalendarCheck size={17} /> Book a free demonstration
+                <CalendarCheck size={17} /> {t('hero.demoCta')}
               </a>
             </div>
             <div className="mt-10 pt-9" style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
-              <h3 className="text-[15px] font-bold tracking-tight">Get SchoolID on your device</h3>
+              <h3 className="text-[15px] font-bold tracking-tight">{t('finalCta.deviceTitle')}</h3>
               <p className="text-[13.5px] text-white/55 mt-1.5">
-                One app for everyone in the school. Free to download, free for your first term.
+                {t('finalCta.deviceBody')}
               </p>
 
               <div className="mt-6 grid sm:grid-cols-3 gap-3 text-left">
                 <div className="lp-glass p-4">
-                  <p className="text-[13px] font-bold">iPhone &amp; iPad</p>
+                  <p className="text-[13px] font-bold">{t('finalCta.ios.title')}</p>
                   <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
-                    From the App Store.
+                    {t('finalCta.ios.body')}
                   </p>
                   <div className="mt-3"><AppStoreBadge tone="dark" /></div>
                 </div>
 
                 <div className="lp-glass p-4">
-                  <p className="text-[13px] font-bold">Android, Windows &amp; Mac</p>
+                  <p className="text-[13px] font-bold">{t('finalCta.other.title')}</p>
                   <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
-                    Install straight from this page — no store, no download queue.
+                    {t('finalCta.other.body')}
                   </p>
                   <div className="mt-3"><InstallApp /></div>
                 </div>
 
                 <div className="lp-glass p-4">
-                  <p className="text-[13px] font-bold">Any browser</p>
+                  <p className="text-[13px] font-bold">{t('finalCta.browser.title')}</p>
                   <p className="text-[12.5px] text-white/55 mt-1 leading-snug">
-                    Nothing to install. Sign in and it works.
+                    {t('finalCta.browser.body')}
                   </p>
                   <div className="mt-3">
                     <Link href="/login" className="lp-btn lp-btn-ghost">
-                      Open SchoolID <ArrowRight size={16} />
+                      {t('finalCta.browser.cta')} <ArrowRight size={16} />
                     </Link>
                   </div>
                 </div>
@@ -743,17 +675,18 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-5 text-[13.5px]">
           <div className="flex items-center gap-2.5 text-white/70">
             <LogoMark size={24} />
-            <span>SchoolID — an <span className="font-semibold text-white">Agodi Technologies</span> product</span>
+            <span>SchoolID — {t('footer.tagline')}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/60">
-            <Link href="/login" className="hover:text-white transition-colors">Sign in</Link>
-            <Link href="/register" className="hover:text-white transition-colors">Register</Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <LanguageSwitcher />
+            <Link href="/login" className="hover:text-white transition-colors">{t('footer.signIn')}</Link>
+            <Link href="/register" className="hover:text-white transition-colors">{t('footer.register')}</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
             <a
               href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"
               className="hover:text-white transition-colors"
             >
-              iOS app
+              {t('footer.iosApp')}
             </a>
             <a href="mailto:info@agoditechnologies.com" className="hover:text-white transition-colors">
               info@agoditechnologies.com

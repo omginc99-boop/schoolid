@@ -1,0 +1,456 @@
+{
+  "metadata": {
+    "title": "SchoolID — El sistema operativo digital para la educación",
+    "description": "Una plataforma. Cada escuela. Cada etapa. Asistencia, aprendizaje, cuotas, identidad, IA y comunicación — desde la guardería hasta la universidad. Por Agodi Technologies."
+  },
+  "languageSwitcher": {
+    "label": "Idioma"
+  },
+  "landing": {
+    "nav": {
+      "who": "Para quién es",
+      "ai": "IA",
+      "identity": "Identidad",
+      "initiative": "100 escuelas",
+      "pricing": "Precios",
+      "signIn": "Iniciar sesión",
+      "bookDemo": "Reservar una demo",
+      "registerShort": "Registrarse",
+      "registerLong": "Registra tu escuela"
+    },
+    "hero": {
+      "pill": "El sistema operativo digital para la educación",
+      "titleLine1": "Una plataforma.",
+      "titleLine2": "Cada escuela.",
+      "titleLine3": "Cada etapa.",
+      "lede": "Asistencia, rendimiento académico, cuotas, identidad verificada, IA y comunicación con los padres — unificados en una sola app para todos en tu escuela. Desde la guardería hasta la universidad.",
+      "registerCta": "Registra tu escuela",
+      "demoCta": "Reserva una demostración gratuita",
+      "freeNote": "Gratis durante tu primer trimestre · sin tarjeta",
+      "stagesLabel": "Hecho para cada etapa educativa"
+    },
+    "stages": [
+      "Guardería", "Primaria", "Secundaria", "Institutos", "Universidades",
+      "Escuelas de enfermería", "Facultades de derecho", "Institutos técnicos", "Formación profesional", "Academias corporativas"
+    ],
+    "problem": {
+      "pill": "Cómo siguen funcionando la mayoría de las escuelas",
+      "title": "El registro en un cuaderno. Las cuotas en otro.<br/>Y los padres a oscuras.",
+      "body": "La mayoría de las escuelas usan entre cinco y diez herramientas desconectadas — un registro de asistencia aquí, hojas de cálculo de cuotas allá, un grupo de WhatsApp para los padres, archivos en papel para todo lo demás. Nada se concilia. Los profesores pierden sus tardes en tareas administrativas. Y detrás de todo esto, ningún registro puede verificarse realmente.",
+      "points": [
+        "Asistencia de la que los padres se enteran semanas después",
+        "Cuotas cobradas a mano, recibos escritos en cuadernos",
+        "Certificados y registros que nadie puede verificar",
+        "El historial de un niño se pierde el día que cambia de escuela"
+      ]
+    },
+    "who": {
+      "pill": "Una app, doce roles",
+      "title": "Todos abren la misma app — y ven una escuela diferente.",
+      "body": "SchoolID reconoce quién eres al iniciar sesión y abre el panel diseñado para tu función. Sin apps separadas, sin inicios de sesión separados, sin día de capacitación.",
+      "audiences": {
+        "students": {
+          "kicker": "Para estudiantes",
+          "title": "Un tutor que nunca pierde la paciencia",
+          "body": "Su horario, tareas, resultados e identificación digital viven en una sola app — y cuando se atascan a las 9 de la noche, el tutor de IA les enseña en lugar de darles la respuesta.",
+          "points": ["Horario, tareas y resultados", "Tutor de IA que explica, nunca solo responde", "Tarjeta de identidad digital con verificación por código QR"]
+        },
+        "teachers": {
+          "kicker": "Para profesores",
+          "title": "El registro de asistencia en treinta segundos",
+          "body": "Todos comienzan marcados como presentes — toca solo las excepciones y guarda. Luego deja que la IA redacte el plan de clase, el examen y los comentarios de las boletas que de otro modo escribirías después de cenar.",
+          "points": ["Registro de asistencia con un solo toque", "Libro de calificaciones y boletas de notas", "Planificador de clases, generador de exámenes y redactor de informes con IA"]
+        },
+        "parents": {
+          "kicker": "Para padres",
+          "title": "Cada hijo, en un solo lugar",
+          "body": "La asistencia en el momento en que se registra. Los resultados cuando se publican. Cuotas, saldos y noticias de la escuela — y una línea directa con el profesor, sin grupo de WhatsApp.",
+          "points": ["Todos tus hijos en una sola cuenta", "Asistencia, resultados y saldo de cuotas", "Mensajea directamente a los profesores"]
+        },
+        "principals": {
+          "kicker": "Para directores",
+          "title": "Toda la escuela, de un vistazo",
+          "body": "Matrícula, tendencias de asistencia y cobro de cuotas en una sola pantalla — además de los alumnos cuya asistencia ha bajado, detectados antes de perder el trimestre.",
+          "points": ["Tendencias de asistencia y cobro", "Alumnos señalados antes de que se rezaguen", "Haz preguntas a la IA sobre tu propia escuela"]
+        }
+      },
+      "otherRolesLabel": "Y todos los demás roles de la escuela",
+      "roles": {
+        "student": "Estudiante",
+        "parent": "Padre/madre",
+        "teacher": "Profesor",
+        "principal": "Director",
+        "school_admin": "Administrador",
+        "finance": "Responsable financiero",
+        "librarian": "Bibliotecario",
+        "transport": "Transporte",
+        "security": "Oficial de seguridad",
+        "counselor": "Orientador",
+        "registrar": "Secretaría académica",
+        "super_admin": "Super administrador"
+      }
+    },
+    "ai": {
+      "pill": "Impulsado por Claude",
+      "title": "IA integrada en el día escolar — no añadida aparte.",
+      "body": "Cada rol recibe una IA diseñada para su trabajo real. Tutorías que enseñan en lugar de responder. Planes de clase en segundos. Comentarios de boletas que suenan como si los hubiera escrito el profesor. Y alertas tempranas antes de que un alumno se quede atrás.",
+      "features": [
+        ["Tutor de IA", "Enseña paso a paso — nunca da la respuesta directamente"],
+        ["Planificador de clases con IA", "Un plan de clase completo y adecuado al nivel a partir de una sola frase"],
+        ["Generador de exámenes con IA", "Exámenes con secciones, puntajes y esquemas de calificación"],
+        ["Redactor de informes con IA", "Notas y calificaciones informales se convierten en comentarios de boletas pulidos"],
+        ["Detección de riesgo con IA", "Caídas en la asistencia y las notas detectadas temprano"],
+        ["Analítica escolar con IA", "Haz una pregunta a tu escuela en lenguaje sencillo"]
+      ],
+      "privacyNote": "La IA solo ve datos que la persona que pregunta ya está autorizada a ver, y cada borrador escrito por IA se etiqueta como tal."
+    },
+    "identity": {
+      "pill": "La capa de identidad",
+      "title": "Un SchoolID verificado para cada persona.",
+      "body1": "Estudiantes, padres, profesores, conductores, oficiales de seguridad — todos reciben una identidad digital única, verificable por código QR. Las puertas la escanean. Los certificados la llevan. Los registros la siguen.",
+      "body2": "Y está construida para durar toda la vida: al graduarse, un SchoolID puede convertirse en una identificación de ciudadano, con el propio consentimiento de la persona decidiendo exactamente qué datos la acompañan. Nadie vuelve a empezar de cero.",
+      "features": [
+        { "t": "Escanea para verificar", "d": "Con cualquier cámara de teléfono, sin inicio de sesión" },
+        { "t": "Seguridad en las puertas", "d": "Entradas y salidas registradas en tiempo real" },
+        { "t": "Registros verificables", "d": "Certificados vinculados a una identidad real" }
+      ]
+    },
+    "initiative": {
+      "pill": "Nuestro compromiso para 2027",
+      "title": "La iniciativa de las 100 escuelas digitales",
+      "body1Prefix": "Estamos abriendo",
+      "body1Bold": "100 plazas",
+      "body1Suffix": "para que las escuelas se incorporen a SchoolID durante 2027 — cada una comenzando con un primer trimestre gratuito, incorporación práctica, y una identidad digital verificada para cada alumno, profesor y padre.",
+      "body2": "El objetivo es simple: demostrar que una escuela en cualquier lugar — no solo una bien financiada — puede funcionar con el mismo estándar tecnológico que las instituciones mejor dotadas del mundo.",
+      "stats": [
+        { "s": "", "l": "Plazas disponibles" },
+        { "s": "", "l": "Roles compatibles" },
+        { "s": "er trimestre gratis", "l": "Para cada escuela" }
+      ],
+      "applyCta": "Solicita una plaza",
+      "registerCta": "Registra tu escuela ahora"
+    },
+    "modules": {
+      "title": "Todo con lo que funciona una escuela",
+      "body": "Registros de estudiantes, aprendizaje, finanzas, identidad y comunicación en un solo sistema. Cada módulo se activa o desactiva según la escuela — comienza con asistencia y crece hasta todo el sistema operativo.",
+      "items": [
+        { "name": "Asistencia", "desc": "Registros con un toque, visibilidad instantánea para los padres" },
+        { "name": "Académico y exámenes", "desc": "Libro de calificaciones, tareas, resultados, boletas de notas" },
+        { "name": "Cuotas y pagos", "desc": "Facturas, cuotas en plazos, recibos, atrasos" },
+        { "name": "Horario y calendario", "desc": "Programación, eventos, trimestres" },
+        { "name": "Identidad digital", "desc": "Tarjetas de identidad QR verificadas para cada persona" },
+        { "name": "Comunicación", "desc": "Anuncios, mensajes, alertas de emergencia" },
+        { "name": "Biblioteca", "desc": "Catálogo, préstamos, devoluciones, multas" },
+        { "name": "Transporte", "desc": "Rutas, paradas, listas de recogida" },
+        { "name": "Seguridad", "desc": "Registro de visitantes, verificación de puerta por QR" },
+        { "name": "Certificados y exalumnos", "desc": "Premios verificables y registros de por vida" },
+        { "name": "Analítica", "desc": "Matrícula, rendimiento, cobro" },
+        { "name": "IA en todas partes", "desc": "Tutorías, planes de clase, informes, alertas tempranas" }
+      ],
+      "badges": [
+        "Facturación en 154 monedas",
+        "Seguridad aplicada en la base de datos",
+        "Escuelas ilimitadas, totalmente aisladas",
+        "Funciona en cualquier teléfono"
+      ]
+    },
+    "demo": {
+      "pill": "Velo en tu propia escuela",
+      "title": "Reserva una demostración gratuita",
+      "body": "Te guiaremos por SchoolID pensando en tu escuela — tus clases, tu estructura de cuotas, tus informes. Luego decides, con un primer trimestre gratuito en cualquier caso.",
+      "points": [
+        "Una demostración en vivo, no una presentación de diapositivas",
+        "Respuestas claras sobre lo que ya está construido y lo que viene",
+        "Ayuda para trasladar tu lista de alumnos existente",
+        "Sin costo y sin compromiso"
+      ],
+      "preferEmail": "¿Prefieres el correo electrónico?"
+    },
+    "finalCta": {
+      "title": "Lleva tu escuela a SchoolID",
+      "body": "Regístrate en minutos. Inscribe tu primera clase esta semana. Emite a cada alumno una identidad verificada el mismo día.",
+      "deviceTitle": "Obtén SchoolID en tu dispositivo",
+      "deviceBody": "Una app para todos en la escuela. Gratis para descargar, gratis para tu primer trimestre.",
+      "ios": { "title": "iPhone y iPad", "body": "Desde la App Store." },
+      "other": { "title": "Android, Windows y Mac", "body": "Instálala directamente desde esta página — sin tienda, sin cola de descarga." },
+      "browser": { "title": "Cualquier navegador", "body": "Nada que instalar. Inicia sesión y funciona.", "cta": "Abrir SchoolID" }
+    },
+    "footer": {
+      "tagline": "un producto de Agodi Technologies",
+      "signIn": "Iniciar sesión",
+      "register": "Registrarse",
+      "privacy": "Política de privacidad",
+      "iosApp": "App de iOS"
+    },
+    "dashboardPreview": {
+      "attendanceFrameTitle": "SchoolID · Asistencia — JSS 1A",
+      "todaysRegister": "Registro de hoy",
+      "marked": "marcados",
+      "present": "Presente",
+      "late": "Tarde",
+      "absent": "Ausente",
+      "aiFrameTitle": "SchoolID · Tutor de IA",
+      "aiTyping": "La IA está escribiendo",
+      "chat": [
+        "No entiendo las fracciones 😩",
+        "No hay problema — ¡usemos palitos de brocheta! 🍢 Si compras 8 y los compartes en partes iguales con un amigo, cada uno recibe 4. Eso es la mitad de 8.\n\nAhora inténtalo tú: ¿cuánto es la mitad de 10?",
+        "¡5!",
+        "¡Exactamente! 🎉 Acabas de hacer fracciones. ¿Listo para ⅓?"
+      ],
+      "principalFrameTitle": "SchoolID · Panorama del director",
+      "students": "Estudiantes",
+      "attendance": "Asistencia",
+      "collected": "Cobrado",
+      "attendanceTrendUp": "La asistencia va en aumento este trimestre",
+      "demoAcademy": "Academia Demo",
+      "studentIdCard": "TARJETA DE IDENTIDAD DEL ESTUDIANTE",
+      "studentOfClass": "Estudiante de JSS 1A",
+      "verified": "VERIFICADO",
+      "parentFrameTitle": "SchoolID · Padres",
+      "yourChildren": "Tus hijos",
+      "feesClear": "Cuotas al día",
+      "due": "pendiente",
+      "attendanceThisTerm": "de asistencia este trimestre"
+    },
+    "installApp": {
+      "installed": "SchoolID está instalado en este dispositivo.",
+      "addToHomeScreen": "Añadir a pantalla de inicio",
+      "iosInstructionsPrefix": "En Safari, toca Compartir y luego",
+      "iosInstructionsSuffix": "— SchoolID se abre como cualquier otra app. O consíguelo en la App Store.",
+      "unsupportedPrefix": "Para instalar SchoolID en este dispositivo, abre schools-id.com en",
+      "unsupportedOr": "o",
+      "unsupportedAnd": "y elige",
+      "unsupportedSuffix": "desde la barra de direcciones. Funciona en cualquier navegador sin necesidad de instalación.",
+      "install": "Instalar la app"
+    },
+    "pricing": {
+      "title": "Precios simples, por estudiante",
+      "lede": "Empieza gratis. Paga a medida que creces. Cancela cualquier trimestre.",
+      "showPricesIn": "Mostrar precios en",
+      "mostPopular": "Más popular",
+      "convertedNote": "Los precios están fijados en dólares estadounidenses y se muestran aquí convertidos al tipo de cambio actual{updated} — una guía, no una cotización. Confirmamos contigo el monto y la moneda exactos antes de cobrar nada.",
+      "updatedSuffix": ", actualizado el {date}",
+      "tiers": {
+        "starter": {
+          "name": "Inicial",
+          "price": "Gratis",
+          "period": "primer trimestre",
+          "features": ["Hasta 200 estudiantes", "Asistencia y académico", "Tarjetas de identidad digital", "Portal para padres", "Soporte comunitario"],
+          "cta": "Empezar gratis"
+        },
+        "growth": {
+          "name": "Crecimiento",
+          "period": "por estudiante / trimestre",
+          "features": ["Estudiantes ilimitados", "Todos los módulos, incl. cuotas y pagos", "Funciones de IA incluidas", "Complementos de WhatsApp y SMS", "Soporte prioritario"],
+          "cta": "Elegir Crecimiento"
+        },
+        "enterprise": {
+          "name": "Empresarial",
+          "price": "Personalizado",
+          "period": "universidades y grupos",
+          "features": ["Dominio y marca personalizados", "Opciones de aislamiento de base de datos", "SSO y cumplimiento avanzado", "Incorporación y SLA", "Gestor dedicado"],
+          "cta": "Hablemos"
+        }
+      }
+    },
+    "demoRequestForm": {
+      "title": "Reserva una demostración gratuita",
+      "lede": "Una demostración de SchoolID pensando en tu escuela. Sin costo, sin compromiso.",
+      "schoolName": "Nombre de la escuela",
+      "schoolNamePlaceholder": "ej. Colegio Internacional Sunrise",
+      "yourName": "Tu nombre",
+      "yourNamePlaceholder": "ej. Adaeze Nwosu",
+      "email": "Correo electrónico",
+      "phone": "Teléfono / WhatsApp",
+      "yourRole": "Tu función",
+      "studentCount": "Número de estudiantes",
+      "country": "País",
+      "countryPlaceholder": "ej. Nigeria",
+      "messageLabel": "¿Algo que debamos saber?",
+      "optional": "(opcional)",
+      "messagePlaceholder": "¿Qué te gustaría ver más?",
+      "select": "Selecciona…",
+      "roles": ["Propietario / Dueño", "Director / Jefe de estudios", "Administrador", "Responsable de TI / Tecnología", "Tesorero / Finanzas", "Profesor", "Otro"],
+      "sizes": ["Menos de 100", "100–300", "300–600", "600–1.000", "Más de 1.000"],
+      "sending": "Enviando…",
+      "submit": "Solicitar mi demostración",
+      "privacyNote": "Usamos tus datos solo para contactarte sobre SchoolID.",
+      "genericError": "Algo salió mal. Por favor, inténtalo de nuevo.",
+      "doneTitle": "Solicitud recibida",
+      "doneBody": "Gracias. Nuestro equipo se pondrá en contacto contigo para coordinar tu demostración. Si es urgente, escribe a {email}."
+    },
+    "appStoreBadge": {
+      "downloadOnThe": "Descárgalo en",
+      "appStore": "App Store"
+    }
+  },
+  "auth": {
+    "setupNotice": {
+      "title": "Base de datos aún no conectada",
+      "body": "SchoolID necesita un proyecto de Supabase antes de que alguien pueda iniciar sesión. Tres pasos:",
+      "step1": "Crea un proyecto en supabase.com, luego ejecuta <schema>supabase/schema.sql</schema> y <seed>seed.sql</seed> en el Editor SQL.",
+      "step2": "Añade <url>NEXT_PUBLIC_SUPABASE_URL</url> y <key>NEXT_PUBLIC_SUPABASE_ANON_KEY</key> a <envFile>.env.local</envFile> (y a Vercel).",
+      "step3": "Reinicia la app. Regístrate con un correo ya incluido (p. ej. <email>principal@demo.schoolid.africa</email>) para explorar Academia Demo."
+    },
+    "login": {
+      "unlinkedNotice": "Tu cuenta aún no está vinculada a ningún perfil de escuela. Pide al administrador de tu escuela que te añada (con este correo), o registra una nueva escuela.",
+      "welcomeBack": "Bienvenido de nuevo",
+      "joinSchool": "Une tu escuela a SchoolID",
+      "signinLede": "Un inicio de sesión para cada rol — SchoolID abre el panel correcto para ti.",
+      "signupLede": "Usa la dirección de correo que tu escuela tiene registrada para ti. Tu perfil se vincula solo, y tu panel — estudiante, padre, profesor o personal — se abre automáticamente.",
+      "registerCta": "Registra tu escuela →",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "signIn": "Iniciar sesión",
+      "createAccount": "Crear cuenta",
+      "newHere": "¿Nuevo aquí?",
+      "createAnAccount": "Crear una cuenta",
+      "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+      "runningASchool": "¿Diriges una escuela?",
+      "registerItOnSchoolId": "Regístrala en SchoolID",
+      "confirmationSent": "Cuenta creada. Enviamos un enlace de confirmación a tu correo — ábrelo y luego vuelve a iniciar sesión. Si no llega en unos minutos, revisa tu carpeta de spam o pide a tu escuela que confirme tu cuenta."
+    },
+    "register": {
+      "title": "Registra tu escuela",
+      "lede": "Te convertirás en el administrador de la escuela — luego inscribe estudiantes, invita al personal y emite a todos un SchoolID verificado.",
+      "notConfigured": "Base de datos aún no conectada — consulta los pasos de configuración en la página de inicio de sesión.",
+      "adminAccountLegend": "Tu cuenta de administrador",
+      "alreadySignedIn": "Ya tienes la sesión iniciada{email} — esta escuela se creará bajo esa cuenta, así que solo necesitas los detalles de abajo.",
+      "asEmail": " como {email}",
+      "fullName": "Tu nombre completo",
+      "fullNamePlaceholder": "ej. Adaeze Nwosu",
+      "defaultAdminName": "Administrador de la escuela",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Mín. 8 caracteres",
+      "schoolName": "Nombre de la escuela",
+      "schoolNamePlaceholder": "ej. Colegio Internacional Sunrise",
+      "schoolUrlName": "Nombre de URL de la escuela",
+      "schoolUrlHint": "Letras minúsculas, números y guiones. Se usa en los enlaces de tu escuela.",
+      "type": "Tipo",
+      "country": "País",
+      "city": "Ciudad",
+      "cityPlaceholder": "ej. Lagos",
+      "billingCurrency": "Moneda de facturación",
+      "currencyHint": "Coincide automáticamente con tu país — cada cuota, factura y panel usa esta moneda.",
+      "submit": "Crear mi escuela",
+      "alreadyOnSchoolId": "¿Ya estás en SchoolID?",
+      "signIn": "Iniciar sesión",
+      "emailConfirmRequired": "Cuenta creada, pero tu proyecto requiere confirmación por correo electrónico. Confirma tu correo, inicia sesión y vuelve a esta página para terminar de registrar tu escuela.",
+      "genericError": "Algo salió mal.",
+      "rpcFailed": "El registro de la escuela falló — por favor, inténtalo de nuevo.",
+      "schoolTypes": {
+        "nursery": "Guardería",
+        "primary": "Escuela primaria",
+        "secondary": "Escuela secundaria",
+        "college": "Instituto",
+        "university": "Universidad",
+        "nursing_school": "Escuela de enfermería",
+        "law_school": "Facultad de derecho",
+        "technical_college": "Instituto técnico",
+        "vocational": "Institución de formación profesional",
+        "corporate_academy": "Academia corporativa"
+      }
+    }
+  },
+  "privacy": {
+    "backToSchoolId": "Volver a SchoolID",
+    "eyebrow": "Privacidad",
+    "title": "Política de privacidad",
+    "effectiveDate": "Vigente desde el 11 de noviembre de 2026 · Se aplica a schools-id.com y a las apps de SchoolID en web, iOS y Android (en conjunto, la \"Plataforma\")",
+    "shortVersionTitle": "La versión corta",
+    "shortVersion": [
+      "Tu escuela controla los registros de estudiantes, personal y padres. SchoolID procesa esos datos en nombre de la escuela — nosotros no decidimos qué se recopila ni por qué.",
+      "Nunca vendemos información personal, y no gestionamos publicidad ni creamos perfiles publicitarios de estudiantes.",
+      "Las verificaciones de identidad gubernamental y biométrica solo ocurren a través de nuestros socios de verificación, y solo cuando se consiente por separado.",
+      "Los registros de bienestar y orientación están restringidos a nivel de base de datos a los orientadores y al director — nadie más en la escuela puede leerlos.",
+      "Tú, o tu padre/tutor, pueden pedir a tu escuela — o a nosotros directamente — acceder, corregir o eliminar tu información."
+    ],
+    "intro": "SchoolID está desarrollado por Agodi Technologies (\"Agodi Technologies\", \"nosotros\"), que opera a través de sus entidades sudafricana y nigeriana, como un sistema operativo digital para escuelas, institutos y universidades. Esta política explica qué información personal procesamos, por qué, y las opciones que tienen tú y tu escuela al respecto.",
+    "sections": {
+      "s1": {
+        "title": "1. Quién es responsable de tus datos",
+        "p1": "Las escuelas se registran en SchoolID, inscriben a sus propios estudiantes y personal, y deciden qué registros conservar. En términos de protección de datos, <b>tu escuela es el responsable del tratamiento</b> de la información de estudiantes, padres y personal: determina qué se recopila y con qué propósito, de acuerdo con sus propios procesos de inscripción y consentimiento. Agodi Technologies actúa como <b>encargado del tratamiento / proveedor de servicios</b>. Operamos la Plataforma según las instrucciones de la escuela y no usamos los datos de estudiantes o personal para fines propios independientes.",
+        "p2": "Cuando corresponde, nos basamos en el fundamento de proveedor de servicios institucional reconocido para las escuelas (comparable a la excepción de \"funcionario escolar\" de FERPA en EE. UU.), en la Ley de Protección de la Información Personal de Sudáfrica (POPIA), y en la Ley de Protección de Datos / NDPR de Nigeria, según dónde opere una escuela."
+      },
+      "s2": {
+        "title": "2. Quién usa SchoolID",
+        "p1": "Cada cuenta en la Plataforma — estudiante, padre/tutor, profesor, administrador, orientador, finanzas, biblioteca, transporte, seguridad o director — es creada y gestionada por la escuela, no autorregistrada desde internet público. Los estudiantes no se inscriben por sí mismos; su escuela emite su cuenta como parte de la inscripción."
+      },
+      "s3": {
+        "title": "3. Información que recopilamos",
+        "identity": { "h": "Identidad e información de contacto", "p": "Nombre completo, fecha de nacimiento, género, nacionalidad, foto, dirección de correo electrónico y número de teléfono, según los introduzca la escuela." },
+        "govId": { "h": "Identificación gubernamental e identidad verificada", "p": "Algunas escuelas eligen verificar la identificación gubernamental de una persona (identificación nacional, pasaporte) o una coincidencia de selfie biométrica como parte de la inscripción o la verificación del personal. Esto lo realizan nuestros socios de verificación de identidad, <b>AfriID</b> e <b>IDVero</b>, y solo procede cuando el registro lleva una marca de consentimiento explícita y rastreada por separado. No realizamos verificaciones de identidad o biométricas de forma silenciosa en segundo plano." },
+        "schoolId": { "h": "Identificación digital emitida por la escuela", "p": "Un número de SchoolID único y un token QR usados para la verificación de asistencia, biblioteca, transporte y acceso en el campus." },
+        "academic": { "h": "Registros académicos", "p": "Asistencia, tareas, resultados de exámenes, horario e historial de clases/inscripción." },
+        "financial": { "h": "Registros financieros", "p": "Estructuras de cuotas, facturas y registros de pago registrados por el personal de finanzas de la escuela. Cuando una escuela habilita el pago de cuotas en línea, los datos de tarjeta y pago los gestiona directamente un procesador de pagos autorizado — SchoolID no almacena números de tarjeta completos." },
+        "library": { "h": "Registros de biblioteca y transporte", "p": "Préstamos y devoluciones de libros; rutas de autobús, paradas y listas de recogida." },
+        "security": { "h": "Registros de seguridad y del campus", "p": "Registros de visitantes y de entrada/salida en puertas registrados por el personal de seguridad del campus." },
+        "incident": { "h": "Informes de incidentes y registros de bienestar", "p": "Informes disciplinarios/de incidentes, y — la categoría más sensible de la Plataforma — notas de casos de bienestar y orientación. Estas llevan el control de acceso más estricto de cualquier tipo de registro: solo las cuentas de orientador y director de una escuela pueden leerlas, aplicado a nivel de base de datos, no solo en la interfaz de la app." },
+        "comms": { "h": "Comunicaciones y uso del asistente de IA", "p": "Mensajes y anuncios dentro de la app enviados a través de la Plataforma. Si un usuario conversa con alguna de las funciones de IA de SchoolID (tutorías, planificación de clases, redacción de informes y similares), el contenido de su mensaje, su rol y el nombre de su escuela se envían a nuestro proveedor de IA, Anthropic, para generar una respuesta. Según los términos estándar de la API de Anthropic, estos datos no se usan para entrenar sus modelos." },
+        "technical": { "h": "Datos técnicos", "p": "Registros estándar de servidor (dirección IP, tipo de dispositivo/navegador, marcas de tiempo) y un registro de auditoría interno de acciones de cuenta, conservado por seguridad y resolución de problemas." }
+      },
+      "s4": {
+        "title": "4. Cómo usamos la información",
+        "p1": "Para operar la Plataforma y las funciones de cada rol; para proteger las cuentas e investigar usos indebidos (mediante el registro de auditoría); para enviar correos transaccionales (correos de cuenta, factura y notificación, a través de nuestro proveedor Resend — no enviamos correo de marketing sin consentimiento); para generar respuestas de IA cuando un usuario elige usar una función de IA; para mejorar el producto usando patrones de uso agregados y desidentificados; y para cumplir con obligaciones legales."
+      },
+      "s5": {
+        "title": "5. Datos de menores y cuentas de estudiantes",
+        "p1": "Muchas personas en SchoolID son menores de edad. Las cuentas de estudiantes son aprovisionadas por la escuela como parte de la inscripción, bajo el acuerdo de consentimiento e inscripción que la escuela ya tiene con los padres/tutores — los estudiantes no se registran de forma independiente desde internet abierto, y no recopilamos información de menores fuera del proceso de inscripción de la escuela.",
+        "p2": "No realizamos publicidad conductual, no creamos perfiles publicitarios de estudiantes, ni vendemos ningún dato de estudiantes, a nadie, nunca. Un padre o tutor puede pedir a su escuela — o contactarnos directamente — para revisar, corregir o solicitar la eliminación de la información de su hijo en cualquier momento."
+      },
+      "s6": {
+        "title": "6. Con quién compartimos información",
+        "intro": "Usamos un pequeño número de proveedores de servicios para operar la Plataforma, cada uno solo para el propósito descrito:",
+        "providers": [
+          { "name": "Supabase", "desc": "alojamiento de base de datos e infraestructura de autenticación." },
+          { "name": "Resend", "desc": "entrega de correo transaccional (correos de bienvenida, notificaciones)." },
+          { "name": "AfriID e IDVero", "desc": "verificación de identidad gubernamental y biométrica, solo para registros que una escuela elija verificar." },
+          { "name": "Anthropic", "desc": "genera respuestas para las funciones de IA de SchoolID, solo cuando un usuario las usa activamente." }
+        ],
+        "outro": "No vendemos información personal, ni la compartimos con anunciantes o corredores de datos. Podemos divulgar información si lo exige la ley, o para proteger la seguridad de un estudiante, miembro del personal o del público."
+      },
+      "s7": {
+        "title": "7. Seguridad de los datos",
+        "p1": "El acceso a cada registro se rige por políticas de base de datos a nivel de fila, limitadas al rol y la escuela de una persona — un profesor no puede leer los registros de otra escuela, y los registros de bienestar/orientación están restringidos solo a orientadores y director. Las acciones sensibles se escriben en un registro de auditoría de solo adición. Los datos se cifran en tránsito (HTTPS/TLS) y en reposo."
+      },
+      "s8": {
+        "title": "8. Retención de datos",
+        "p1": "Las escuelas controlan cuánto tiempo se conservan los registros académicos y administrativos, de acuerdo con sus propias políticas y cualquier ley de conservación de registros aplicable. Cuando una escuela cierra una cuenta o solicita la eliminación, eliminamos los datos dentro de un período razonable a menos que la ley nos exija conservarlos más tiempo."
+      },
+      "s9": {
+        "title": "9. Tus derechos",
+        "p1": "Dependiendo de dónde te encuentres tú o tu escuela, puedes tener derechos para acceder, corregir, eliminar o recibir una copia de tu información personal, para oponerte o restringir ciertos tratamientos, y para presentar una queja ante tu autoridad local de protección de datos (por ejemplo, el Regulador de la Información en Sudáfrica, o la Comisión de Protección de Datos de Nigeria). Empieza por el administrador de tu escuela, ya que controla los registros de inscripción — también puede involucrarnos directamente, o puedes escribirnos a la dirección de abajo."
+      },
+      "s10": {
+        "title": "10. Cookies",
+        "p1": "Usamos únicamente cookies esenciales de sesión y autenticación necesarias para mantenerte conectado. No usamos cookies publicitarias ni analíticas de terceros."
+      },
+      "s11": {
+        "title": "11. Transferencias internacionales de datos",
+        "p1": "Agodi Technologies opera en toda África, y los proveedores de infraestructura mencionados anteriormente pueden procesar datos fuera del país donde se encuentra tu escuela. Los datos solo se comparten con los proveedores enumerados en esta política, bajo sus propios compromisos de seguridad y confidencialidad."
+      },
+      "s12": {
+        "title": "12. Cambios a esta política",
+        "p1": "Actualizaremos la fecha de vigencia anterior cuando esta política cambie, y notificaremos directamente a los administradores de las escuelas sobre cualquier cambio sustancial."
+      },
+      "s13": {
+        "title": "13. Contáctanos",
+        "p1": "Preguntas, o una solicitud para acceder, corregir o eliminar información personal: <email>info@agoditechnologies.com</email>."
+      }
+    },
+    "footerTagline": "un producto de Agodi Technologies"
+  },
+  "verify": {
+    "unavailableTitle": "Verificación no disponible",
+    "unavailableBody": "Esta instancia de SchoolID aún no está conectada a su base de datos.",
+    "identityVerified": "Identidad verificada",
+    "identityStatus": "Identidad: {status}",
+    "fullyVerified": "Totalmente verificada",
+    "schoolVerified": "Verificada por la escuela",
+    "unverified": "No verificada",
+    "verifiedNote": "Verificado en vivo contra la red de identidad de SchoolID. Esta página no muestra registros académicos, financieros ni de contacto.",
+    "notValidTitle": "No es un SchoolID válido",
+    "notValidBody": "Este código no coincide con ninguna identidad. La tarjeta puede ser falsa, estar caducada, o el token QR puede haberse renovado."
+  }
+}

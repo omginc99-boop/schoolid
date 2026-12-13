@@ -1,6 +1,7 @@
 // PUBLIC identity verification — what a QR scan opens. Backed by the
 // security-definer verify_identity() function: reveals only name, photo,
 // role, school and status. No login required, no sensitive data exposed.
+import { getTranslations } from 'next-intl/server';
 import Logo from '@/components/ui/Logo';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { Avatar } from '@/components/ui/primitives';
@@ -17,6 +18,7 @@ export default async function VerifyPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
+  const t = await getTranslations('verify');
 
   let identity: VerifiedIdentity | null = null;
   let configured = isSupabaseConfigured();
@@ -40,9 +42,9 @@ export default async function VerifyPage({
           {!configured ? (
             <div className="card p-8 text-center">
               <ShieldAlert size={40} className="mx-auto" style={{ color: 'var(--warning)' }} />
-              <h1 className="text-xl font-bold mt-4">Verification unavailable</h1>
+              <h1 className="text-xl font-bold mt-4">{t('unavailableTitle')}</h1>
               <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>
-                This SchoolID instance is not connected to its database yet.
+                {t('unavailableBody')}
               </p>
             </div>
           ) : identity ? (
@@ -57,7 +59,7 @@ export default async function VerifyPage({
                   <ShieldX size={40} className="mx-auto text-white" />
                 )}
                 <p className="text-white font-bold text-lg mt-2">
-                  {active ? 'Identity verified' : `Identity ${identity.status}`}
+                  {active ? t('identityVerified') : t('identityStatus', { status: identity.status })}
                 </p>
               </div>
               <div className="p-6 flex flex-col items-center text-center">
@@ -69,22 +71,20 @@ export default async function VerifyPage({
                 <p className="font-mono text-sm mt-3">{identity.schoolid_number}</p>
                 <span className={`badge mt-3 ${identity.verification_status !== 'unverified' ? 'badge-gold' : 'badge-muted'}`}>
                   <ShieldCheck size={12} />
-                  {identity.verification_status === 'document_verified' ? 'Fully verified'
-                    : identity.verification_status === 'school_verified' ? 'School verified' : 'Unverified'}
+                  {identity.verification_status === 'document_verified' ? t('fullyVerified')
+                    : identity.verification_status === 'school_verified' ? t('schoolVerified') : t('unverified')}
                 </span>
                 <p className="text-[11px] mt-5" style={{ color: 'var(--muted)' }}>
-                  Verified live against the SchoolID identity network.
-                  This page shows no academic, financial or contact records.
+                  {t('verifiedNote')}
                 </p>
               </div>
             </div>
           ) : (
             <div className="card p-8 text-center">
               <ShieldX size={40} className="mx-auto" style={{ color: 'var(--danger)' }} />
-              <h1 className="text-xl font-bold mt-4">Not a valid SchoolID</h1>
+              <h1 className="text-xl font-bold mt-4">{t('notValidTitle')}</h1>
               <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>
-                This code doesn&apos;t match any identity. The card may be fake, expired,
-                or the QR token may have been rotated.
+                {t('notValidBody')}
               </p>
             </div>
           )}

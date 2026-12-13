@@ -4,6 +4,7 @@
 // mirrors what the product actually does — the attendance register, the AI
 // tutor, the principal's overview, the digital ID. Nothing is invented.
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Check, Clock, UserX, ShieldCheck, QrCode, TrendingUp, Users,
   ClipboardCheck, Wallet,
@@ -53,13 +54,15 @@ const REGISTER = [
   { name: 'Emeka Nwachukwu', status: 'absent' },
 ] as const;
 
-const STATUS_STYLE = {
-  present: { label: 'Present', icon: Check, color: '#0E9F6E', bg: '#E6F6F0' },
-  late: { label: 'Late', icon: Clock, color: '#C2410C', bg: '#FFF1E6' },
-  absent: { label: 'Absent', icon: UserX, color: '#DC2626', bg: '#FDECEC' },
+const STATUS_ICON = { present: Check, late: Clock, absent: UserX } as const;
+const STATUS_COLOR = {
+  present: { color: '#0E9F6E', bg: '#E6F6F0' },
+  late: { color: '#C2410C', bg: '#FFF1E6' },
+  absent: { color: '#DC2626', bg: '#FDECEC' },
 } as const;
 
 export function AttendancePreview() {
+  const t = useTranslations('landing.dashboardPreview');
   const { ref, inView } = useInView<HTMLDivElement>();
   const [marked, setMarked] = useState(0);
 
@@ -75,31 +78,33 @@ export function AttendancePreview() {
     return () => clearInterval(t);
   }, [inView]);
 
+  const statusLabel = { present: t('present'), late: t('late'), absent: t('absent') };
+
   return (
     <div ref={ref}>
-      <Frame title="SchoolID · Attendance — JSS 1A">
+      <Frame title={t('attendanceFrameTitle')}>
         <div className="flex items-center justify-between mb-3">
           <p className="text-[12px] font-semibold" style={{ color: '#1A0B2E' }}>
-            Today&apos;s register
+            {t('todaysRegister')}
           </p>
           <span
             className="text-[10px] font-bold px-2 py-1 rounded-full"
             style={{ background: '#F0ECFF', color: '#5B21B6' }}
           >
-            {marked}/{REGISTER.length} marked
+            {marked}/{REGISTER.length} {t('marked')}
           </span>
         </div>
         <ul className="space-y-1.5">
           {REGISTER.map((s, i) => {
             const done = i < marked;
-            const st = STATUS_STYLE[s.status];
-            const Icon = st.icon;
+            const sc = STATUS_COLOR[s.status];
+            const Icon = STATUS_ICON[s.status];
             return (
               <li
                 key={s.name}
                 className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg"
                 style={{
-                  background: done ? st.bg : '#F7F6FB',
+                  background: done ? sc.bg : '#F7F6FB',
                   transition: 'background 400ms ease, opacity 400ms ease',
                   opacity: done ? 1 : 0.55,
                 }}
@@ -116,9 +121,9 @@ export function AttendancePreview() {
                 {done ? (
                   <span
                     className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                    style={{ color: st.color, background: '#fff' }}
+                    style={{ color: sc.color, background: '#fff' }}
                   >
-                    <Icon size={10} /> {st.label}
+                    <Icon size={10} /> {statusLabel[s.status]}
                   </span>
                 ) : (
                   <span className="text-[10px]" style={{ color: '#A9A4C0' }}>—</span>
@@ -134,14 +139,11 @@ export function AttendancePreview() {
 
 /* ---------------- AI tutor ---------------- */
 
-const CHAT = [
-  { from: 'student', text: 'I don’t understand fractions 😩' },
-  { from: 'ai', text: 'No wahala — let’s use suya sticks! 🍢 If you buy 8 and share them equally with a friend, you each get 4. That’s ½ of 8.\n\nNow you try: what is ½ of 10?' },
-  { from: 'student', text: '5!' },
-  { from: 'ai', text: 'Exactly right! 🎉 You just did fractions. Ready for ⅓?' },
-] as const;
+const CHAT_FROM = ['student', 'ai', 'student', 'ai'] as const;
 
 export function AiTutorPreview() {
+  const t = useTranslations('landing.dashboardPreview');
+  const CHAT = (t.raw('chat') as string[]).map((text, i) => ({ from: CHAT_FROM[i], text }));
   const { ref, inView } = useInView<HTMLDivElement>();
   const [shown, setShown] = useState(0);
 
@@ -157,7 +159,7 @@ export function AiTutorPreview() {
 
   return (
     <div ref={ref}>
-      <Frame title="SchoolID · AI Tutor">
+      <Frame title={t('aiFrameTitle')}>
         <div className="space-y-2 min-h-[16rem]">
           {CHAT.slice(0, shown).map((m, i) => (
             <div
@@ -178,7 +180,7 @@ export function AiTutorPreview() {
             <div
               className="mr-auto rounded-2xl rounded-bl-sm px-3 py-2.5 inline-flex gap-1"
               style={{ background: '#F3F1FA' }}
-              aria-label="AI is typing"
+              aria-label={t('aiTyping')}
             >
               {[0, 1, 2].map(d => (
                 <span
@@ -198,17 +200,18 @@ export function AiTutorPreview() {
 /* ---------------- Principal overview ---------------- */
 
 export function PrincipalPreview() {
+  const t = useTranslations('landing.dashboardPreview');
   const { ref, inView } = useInView<HTMLDivElement>();
   const bars = [62, 74, 69, 83, 78, 91, 88];
 
   return (
     <div ref={ref}>
-      <Frame title="SchoolID · Principal overview">
+      <Frame title={t('principalFrameTitle')}>
         <div className="grid grid-cols-3 gap-2 mb-3">
           {[
-            { icon: Users, label: 'Students', value: '412' },
-            { icon: ClipboardCheck, label: 'Attendance', value: '91%' },
-            { icon: Wallet, label: 'Collected', value: '78%' },
+            { icon: Users, label: t('students'), value: '412' },
+            { icon: ClipboardCheck, label: t('attendance'), value: '91%' },
+            { icon: Wallet, label: t('collected'), value: '78%' },
           ].map(s => {
             const Icon = s.icon;
             return (
@@ -232,7 +235,7 @@ export function PrincipalPreview() {
           ))}
         </div>
         <p className="text-[10px] mt-2 flex items-center gap-1" style={{ color: '#0E9F6E' }}>
-          <TrendingUp size={11} /> Attendance trending up this term
+          <TrendingUp size={11} /> {t('attendanceTrendUp')}
         </p>
       </Frame>
     </div>
@@ -242,6 +245,7 @@ export function PrincipalPreview() {
 /* ---------------- Digital identity card ---------------- */
 
 export function IdentityPreview() {
+  const t = useTranslations('landing.dashboardPreview');
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <div ref={ref}>
@@ -261,8 +265,8 @@ export function IdentityPreview() {
             <ShieldCheck size={14} color="#fff" />
           </span>
           <div className="text-white leading-tight">
-            <p className="text-[12px] font-bold">Demo Academy</p>
-            <p className="text-[9px] text-white/70 tracking-wider">STUDENT IDENTITY CARD</p>
+            <p className="text-[12px] font-bold">{t('demoAcademy')}</p>
+            <p className="text-[9px] text-white/70 tracking-wider">{t('studentIdCard')}</p>
           </div>
         </div>
         <div className="p-4 flex gap-3 items-center">
@@ -272,13 +276,13 @@ export function IdentityPreview() {
           >CO</div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-bold" style={{ color: '#1A0B2E' }}>Chidera Okafor</p>
-            <p className="text-[10.5px]" style={{ color: '#6B6785' }}>JSS 1A Student</p>
+            <p className="text-[10.5px]" style={{ color: '#6B6785' }}>{t('studentOfClass')}</p>
             <p className="text-[11px] font-mono font-semibold mt-1" style={{ color: '#1A0B2E' }}>SID-DEM-00013</p>
             <span
               className="inline-flex items-center gap-1 text-[9.5px] font-bold px-2 py-0.5 rounded-full mt-1.5"
               style={{ background: '#FFF1E6', color: '#C2410C' }}
             >
-              <ShieldCheck size={9} /> VERIFIED
+              <ShieldCheck size={9} /> {t('verified')}
             </span>
           </div>
           <div
@@ -296,6 +300,7 @@ export function IdentityPreview() {
 /* ---------------- Parent view ---------------- */
 
 export function ParentPreview() {
+  const t = useTranslations('landing.dashboardPreview');
   const { ref, inView } = useInView<HTMLDivElement>();
   const children = [
     { name: 'Chidera Okafor', cls: 'JSS 1A', att: 94, due: '₦0' },
@@ -303,8 +308,8 @@ export function ParentPreview() {
   ];
   return (
     <div ref={ref}>
-      <Frame title="SchoolID · Parent">
-        <p className="text-[12px] font-semibold mb-2.5" style={{ color: '#1A0B2E' }}>Your children</p>
+      <Frame title={t('parentFrameTitle')}>
+        <p className="text-[12px] font-semibold mb-2.5" style={{ color: '#1A0B2E' }}>{t('yourChildren')}</p>
         <div className="space-y-2">
           {children.map((c, i) => (
             <div key={c.name} className="rounded-xl p-3" style={{ background: '#F7F6FB' }}>
@@ -318,7 +323,7 @@ export function ParentPreview() {
                   <p className="text-[9.5px]" style={{ color: '#6B6785' }}>{c.cls}</p>
                 </div>
                 <span className="text-[10px] font-bold" style={{ color: c.due === '₦0' ? '#0E9F6E' : '#C2410C' }}>
-                  {c.due === '₦0' ? 'Fees clear' : `${c.due} due`}
+                  {c.due === '₦0' ? t('feesClear') : `${c.due} ${t('due')}`}
                 </span>
               </div>
               <div className="mt-2 h-1.5 rounded-full overflow-hidden" style={{ background: '#E6E3F2' }}>
@@ -330,7 +335,7 @@ export function ParentPreview() {
                   transition: `width 1000ms cubic-bezier(.22,.8,.3,1) ${i * 150}ms`,
                 }} />
               </div>
-              <p className="text-[9.5px] mt-1" style={{ color: '#6B6785' }}>{c.att}% attendance this term</p>
+              <p className="text-[9.5px] mt-1" style={{ color: '#6B6785' }}>{c.att}% {t('attendanceThisTerm')}</p>
             </div>
           ))}
         </div>
