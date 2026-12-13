@@ -41,6 +41,11 @@
       "Formation professionnelle",
       "Académies d'entreprise"
     ],
+    "journey": {
+      "pill": "Une identité, à chaque étape",
+      "title": "Du premier jour au jour de la remise des diplômes",
+      "body": "Chaque élève conserve une identité vérifiée tout au long de son parcours. Présence, notes, frais de scolarité et identifiant numérique restent sur le même dossier, à chaque classe, à chaque trimestre et à chaque étape."
+    },
     "problem": {
       "pill": "Comme fonctionnent encore la plupart des écoles",
       "title": "Les présences dans un cahier. Les frais dans un autre.<br/>Et les parents dans le noir.",

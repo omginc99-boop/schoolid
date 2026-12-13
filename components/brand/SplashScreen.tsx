@@ -7,20 +7,59 @@
 // a server render is, and a bar that invents a number is a lie told to the
 // one person who cannot check it.
 //
-// Also rendered to static PNGs by scripts/make-store-assets.mjs for the iOS
-// launch screen, so keep it self-contained: no imports, no client JS, no
-// webfont dependency beyond the system stack.
+// Keep it cheap: no client JavaScript at all. Everything here is CSS, so the
+// splash costs nothing to start and, critically, nothing to stop -- Next
+// swaps it for the real route the instant the server render resolves. The
+// animation never holds startup back, because nothing waits on it.
+import { availableScenes } from '@/lib/splash-scenes';
+
+/** Seconds for one full pass through every scene. */
+const CYCLE = 21;
 
 export default function SplashScreen({
   message = 'Preparing your school',
 }: { message?: string }) {
+  const scenes = availableScenes();
+
+  // Which scene leads. Picked on the server, per request, so a cold launch
+  // opens on a different photograph each time. Expressed as a negative
+  // animation delay, which starts the shared crossfade cycle part-way
+  // through -- no JavaScript, and nothing to re-run on the client.
+  //
+  // Caveat worth knowing: on a STATICALLY prerendered route this is chosen
+  // once at build time and then fixed. It varies per launch on dynamic
+  // routes -- which includes /dashboard, the installed app's start_url, so
+  // the case the randomisation exists for behaves correctly.
+  const lead = scenes.length ? Math.floor(Math.random() * scenes.length) : 0;
+
   return (
     <div className="sid-splash" role="status" aria-live="polite">
       <style>{CSS}</style>
 
+      {scenes.length ? (
+        <div className="sid-scenes" aria-hidden="true">
+          {scenes.map((src, i) => (
+            <span
+              key={src}
+              className="sid-scene"
+              style={{
+                backgroundImage: `url(${src})`,
+                // Stagger each layer across the cycle, then rotate the whole
+                // sequence so the lead scene is the one chosen above.
+                animationDelay:
+                  `-${(((i - lead + scenes.length) % scenes.length) * (CYCLE / scenes.length)).toFixed(2)}s`,
+                animationDuration: `${CYCLE}s`,
+              }}
+            />
+          ))}
+          <span className="sid-scene-wash" />
+        </div>
+      ) : null}
+
       {/* Aurora field. Four blobs, long offset cycles, so the colour never
-          repeats in a way the eye can latch on to. */}
-      <div className="sid-aurora" aria-hidden="true">
+          repeats in a way the eye can latch on to. Also the backdrop in its
+          own right until the photography is supplied. */}
+      <div className={`sid-aurora${scenes.length ? ' sid-aurora-behind' : ''}`} aria-hidden="true">
         <span className="sid-blob sid-blob-1" />
         <span className="sid-blob sid-blob-2" />
         <span className="sid-blob sid-blob-3" />
@@ -66,6 +105,30 @@ const CSS = `
 .sid-splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
   align-items:center;justify-content:center;overflow:hidden;background:#06071a;
   font-family:var(--font-geist-sans),system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* Photographic scenes. Each layer crossfades and drifts in slowly; the wash
+   is what makes white text safe over any photograph, and carries the
+   purple-to-black grade. */
+.sid-scenes{position:absolute;inset:0;overflow:hidden}
+.sid-scene{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;will-change:opacity,transform;
+  animation-name:sid-scene-cycle;animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite}
+@keyframes sid-scene-cycle{
+  0%{opacity:0;transform:scale(1.02)}
+  4%{opacity:1}
+  29%{opacity:1}
+  33%{opacity:0;transform:scale(1.12)}
+  100%{opacity:0;transform:scale(1.02)}}
+
+.sid-scene-wash{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(10,4,28,.78) 0%,rgba(10,4,28,.34) 34%,
+      rgba(6,3,18,.72) 72%,rgba(3,2,10,.95) 100%),
+    radial-gradient(ellipse 70% 48% at 50% 44%,rgba(124,58,237,.34),transparent 72%)}
+
+/* With photography behind it the aurora becomes a tint, not the backdrop. */
+.sid-aurora-behind{opacity:.3;mix-blend-mode:screen}
 
 .sid-aurora{position:absolute;inset:-22%;filter:blur(82px);opacity:.92}
 .sid-blob{position:absolute;width:50%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen}
@@ -153,5 +216,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){
   .sid-blob,.sid-ring,.sid-glyph,.sid-bar span,.sid-stars{animation:none}
   .sid-bar span{width:100%;transform:none}
+  /* Hold the lead scene still rather than crossfading and zooming. */
+  .sid-scene{animation:none;opacity:0}
+  .sid-scene:first-of-type{opacity:1}
 }
 `;

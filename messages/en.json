@@ -41,6 +41,11 @@
       "Vocational",
       "Corporate Academies"
     ],
+    "journey": {
+      "pill": "One identity, every stage",
+      "title": "From the first day to graduation day",
+      "body": "A pupil keeps one verified identity the whole way through. Attendance, marks, fees and their digital ID stay on the same record, through every class, every term and every stage."
+    },
     "problem": {
       "pill": "The way most schools still run",
       "title": "Registers in one book. Fees in another.<br/>Parents in the dark.",

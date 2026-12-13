@@ -41,6 +41,11 @@
       "Formación profesional",
       "Academias corporativas"
     ],
+    "journey": {
+      "pill": "Una identidad, cada etapa",
+      "title": "Del primer día al día de la graduación",
+      "body": "Cada alumno conserva una identidad verificada durante todo el recorrido. Asistencia, notas, pagos y su identificación digital permanecen en el mismo registro, clase tras clase, trimestre tras trimestre y etapa tras etapa."
+    },
     "problem": {
       "pill": "Cómo siguen funcionando la mayoría de las escuelas",
       "title": "El registro en un cuaderno. Las cuotas en otro.<br/>Y los padres a oscuras.",

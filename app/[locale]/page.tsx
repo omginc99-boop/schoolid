@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { headers } from 'next/headers';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -300,6 +301,39 @@ export default async function LandingPage() {
                 </span>
               ))}
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───────── Campaign poster ─────────
+          The artwork carries the SchoolID lockup and the tagline already, so
+          the copy beside it says something else rather than repeating them. */}
+      <section className="py-16 md:py-24" style={{ background: 'var(--lp-purple-900)' }}>
+        <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
+          <Reveal>
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -inset-5 rounded-[32px] blur-2xl opacity-60"
+                style={{ background: 'radial-gradient(60% 60% at 50% 45%, var(--lp-orange-700), transparent 70%)' }}
+              />
+              <Image
+                src="/images/brand-journey.webp"
+                alt="SchoolID campaign poster: pupils and their teacher gathered around a tablet outside a school, above three panels showing primary pupils, a secondary classroom and graduates"
+                width={1086}
+                height={1257}
+                sizes="(max-width: 1024px) 92vw, 540px"
+                className="relative w-full h-auto rounded-2xl lp-frame"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <p className="lp-pill" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', border: '1px solid rgba(255,255,255,.16)' }}>
+              <GraduationCap size={13} /> {t('journey.pill')}
+            </p>
+            <h2 className="lp-h2 mt-5 text-white">{t('journey.title')}</h2>
+            <p className="lp-lead mt-5 text-white/70">{t('journey.body')}</p>
           </Reveal>
         </div>
       </section>
