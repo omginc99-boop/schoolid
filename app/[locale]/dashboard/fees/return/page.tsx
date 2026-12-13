@@ -3,7 +3,8 @@
 // This page confirms through the same idempotent path the webhook uses, so
 // whichever arrives first wins and the other is a no-op. It never trusts the
 // query string for anything but the reference to look up.
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/auth';
 import { confirmPayment } from '@/lib/fees';
 import { createClient } from '@/lib/supabase/server';
@@ -15,30 +16,31 @@ export const dynamic = 'force-dynamic';
 export default async function PaymentReturnPage({
   searchParams,
 }: { searchParams: Promise<{ reference?: string; trxref?: string }> }) {
+  const t = await getTranslations('dashboard.feesReturnPage');
   await requireSession();
   const params = await searchParams;
   const reference = params.reference ?? params.trxref ?? null;
 
   if (!reference) {
-    return <Outcome tone="bad" title="No payment reference"
-      message="We could not tell which payment you were making. Nothing has been charged twice — check Payment history before trying again." />;
+    return <Outcome t={t} tone="bad" title={t('noReferenceTitle')}
+      message={t('noReferenceMessage')} />;
   }
 
   const result = await confirmPayment(reference);
 
   if (!result.ok) {
-    return <Outcome tone="bad" title="We could not confirm that payment"
+    return <Outcome t={t} tone="bad" title={t('couldNotConfirmTitle')}
       message={result.error} />;
   }
 
   if (result.state === 'pending') {
-    return <Outcome tone="warn" title="Payment still processing"
-      message="Your bank has not finished confirming this payment. It will appear in Payment history as soon as it clears — you do not need to pay again." />;
+    return <Outcome t={t} tone="warn" title={t('stillProcessingTitle')}
+      message={t('stillProcessingMessage')} />;
   }
 
   if (result.state === 'failed') {
-    return <Outcome tone="bad" title="Payment did not go through"
-      message="Nothing was charged and the balance is unchanged. You can try again from the fees page." />;
+    return <Outcome t={t} tone="bad" title={t('failedTitle')}
+      message={t('failedMessage')} />;
   }
 
   // Confirmed, now or by the webhook a moment ago. Show what it settled.
@@ -56,29 +58,29 @@ export default async function PaymentReturnPage({
     <div className="max-w-xl mx-auto">
       <div className="card p-7 text-center">
         <CheckCircle2 size={44} className="mx-auto" style={{ color: 'var(--success)' }} />
-        <h1 className="text-2xl font-bold tracking-tight mt-4">Payment received</h1>
+        <h1 className="text-2xl font-bold tracking-tight mt-4">{t('paymentReceivedTitle')}</h1>
         <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>
           {result.state === 'already_confirmed'
-            ? 'This payment was already confirmed — you have not been charged twice.'
-            : 'Thank you. The balance has been updated.'}
+            ? t('alreadyConfirmed')
+            : t('thanksBalanceUpdated')}
         </p>
 
         <dl className="mt-6 text-left text-sm rounded-xl overflow-hidden"
           style={{ border: '1px solid var(--border)' }}>
-          <Row label="Amount" value={payment ? `${payment.currency} ${Number(payment.amount).toLocaleString()}` : '—'} />
-          <Row label="Invoice" value={invoice?.number ?? '—'} />
-          <Row label="Student" value={invoice?.profiles?.people?.full_name ?? '—'} />
-          <Row label="Receipt number" value={payment?.receipt_number ?? 'being issued'} mono />
+          <Row label={t('amount')} value={payment ? `${payment.currency} ${Number(payment.amount).toLocaleString()}` : '—'} />
+          <Row label={t('invoice')} value={invoice?.number ?? '—'} />
+          <Row label={t('student')} value={invoice?.profiles?.people?.full_name ?? '—'} />
+          <Row label={t('receiptNumber')} value={payment?.receipt_number ?? t('beingIssued')} mono />
         </dl>
 
         <div className="flex flex-wrap gap-2.5 justify-center mt-6">
           {payment?.receipt_number ? (
             <a href={`/api/receipts/${result.paymentId}`} className="btn btn-primary">
-              <Receipt size={16} /> Download receipt
+              <Receipt size={16} /> {t('downloadReceipt')}
             </a>
           ) : null}
           <Link href="/dashboard/fees" className="btn btn-outline">
-            <ArrowLeft size={16} /> Back to fees
+            <ArrowLeft size={16} /> {t('backToFees')}
           </Link>
         </div>
       </div>
@@ -96,8 +98,8 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
   );
 }
 
-function Outcome({ tone, title, message }: {
-  tone: 'bad' | 'warn'; title: string; message: string;
+function Outcome({ t, tone, title, message }: {
+  t: Awaited<ReturnType<typeof getTranslations>>; tone: 'bad' | 'warn'; title: string; message: string;
 }) {
   const Icon = tone === 'bad' ? XCircle : Clock;
   const colour = tone === 'bad' ? 'var(--danger)' : 'var(--warning)';
@@ -108,7 +110,7 @@ function Outcome({ tone, title, message }: {
         <h1 className="text-2xl font-bold tracking-tight mt-4">{title}</h1>
         <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--muted)' }}>{message}</p>
         <Link href="/dashboard/fees" className="btn btn-outline mt-6">
-          <ArrowLeft size={16} /> Back to fees
+          <ArrowLeft size={16} /> {t('backToFees')}
         </Link>
       </div>
     </div>

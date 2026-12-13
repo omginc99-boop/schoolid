@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react';
+import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/auth';
-import { roleMeta } from '@/lib/roles';
 import IdCard from '@/components/identity/IdCard';
 import VerifyIdentity from '@/components/identity/VerifyIdentity';
 import { PanelCard } from '@/components/ui/primitives';
@@ -15,15 +16,19 @@ const COUNTRY_CODES: Record<string, string> = {
 export const metadata = { title: 'My SchoolID' };
 
 export default async function IdPage() {
+  const t = await getTranslations('dashboard.idPage');
+  const tRoles = await getTranslations('dashboard.roles');
   const ctx = await requireSession();
   const { profile, school } = ctx;
+
+  const bold = (chunks: ReactNode) => <span className="font-semibold" style={{ color: 'var(--text)' }}>{chunks}</span>;
 
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">My SchoolID</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Your verified digital identity. Show it at the gate, the library, anywhere.
+          {t('subtitle')}
         </p>
       </div>
 
@@ -31,8 +36,8 @@ export default async function IdPage() {
         schoolName={school?.name ?? 'SchoolID Platform'}
         schoolMotto={school?.motto}
         primaryColor={school?.primary_color ?? '#4f46e5'}
-        personName={profile.people?.full_name ?? 'User'}
-        roleLabel={roleMeta(profile.role).label}
+        personName={profile.people?.full_name ?? t('fallbackUserName')}
+        roleLabel={tRoles(profile.role)}
         title={profile.title}
         schoolidNumber={profile.schoolid_number ?? '—'}
         qrToken={profile.qr_token ?? ''}
@@ -41,10 +46,9 @@ export default async function IdPage() {
       />
 
       {profile.verification_status !== 'document_verified' ? (
-        <PanelCard title="Upgrade to full verification">
+        <PanelCard title={t('upgradeToFullVerification')}>
           <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>
-            Verify a government-issued document to earn the highest trust level on your
-            SchoolID — it shows on every scan of your card.
+            {t('verifyDocumentBlurb')}
           </p>
           <VerifyIdentity
             hasPending={Boolean(profile.idvero_ref)}
@@ -53,39 +57,30 @@ export default async function IdPage() {
         </PanelCard>
       ) : null}
 
-      <PanelCard title="How your SchoolID works">
+      <PanelCard title={t('howItWorks')}>
         <ul className="space-y-4">
           <li className="flex gap-3">
             <QrCode size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--brand)' }} />
             <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              <span className="font-semibold" style={{ color: 'var(--text)' }}>Anyone can verify, no one can impersonate.</span>{' '}
-              The QR opens a public page showing only your name, photo, role and verification status —
-              never your records. Security officers scan it at the gate.
+              {t.rich('point1', { bold })}
             </p>
           </li>
           <li className="flex gap-3">
             <Fingerprint size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--brand)' }} />
             <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              <span className="font-semibold" style={{ color: 'var(--text)' }}>Your number is yours for life.</span>{' '}
-              {profile.schoolid_number} is never reissued. Move schools, graduate, come back as
-              a teacher — your identity and history stay with you.
+              {t.rich('point2', { bold, schoolidNumber: profile.schoolid_number ?? '—' })}
             </p>
           </li>
           <li className="flex gap-3">
             <ArrowRightLeft size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--gold)' }} />
             <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              <span className="font-semibold" style={{ color: 'var(--text)' }}>Built to become your Citizen ID.</span>{' '}
-              After graduation your SchoolID can migrate into a lifelong Citizen ID — and{' '}
-              <span className="font-semibold" style={{ color: 'var(--text)' }}>only with your explicit consent</span>,
-              controlling exactly which information carries over.
+              {t.rich('point3', { bold })}
             </p>
           </li>
           <li className="flex gap-3">
             <Lock size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--success)' }} />
             <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              <span className="font-semibold" style={{ color: 'var(--text)' }}>If your card leaks, rotate it.</span>{' '}
-              The QR token can be regenerated by your school administrator without changing
-              your SchoolID number.
+              {t.rich('point4', { bold })}
             </p>
           </li>
         </ul>

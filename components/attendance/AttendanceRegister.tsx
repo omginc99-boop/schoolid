@@ -4,6 +4,7 @@
 // and saves. Writes go straight to Postgres — RLS decides whether this person
 // is allowed to mark this school's register, not the UI.
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Avatar, EmptyState } from '@/components/ui/primitives';
 import type { AttendanceStatus } from '@/lib/types';
@@ -12,11 +13,11 @@ import { Check, Clock, Loader2, Save, UserX, FileText, ClipboardCheck } from 'lu
 interface ClassOption { id: string; name: string; level: string | null }
 interface StudentRow { profileId: string; name: string; schoolidNumber: string | null }
 
-const STATUSES: { value: AttendanceStatus; label: string; icon: typeof Check; tone: string }[] = [
-  { value: 'present', label: 'Present', icon: Check, tone: 'ok' },
-  { value: 'late', label: 'Late', icon: Clock, tone: 'warn' },
-  { value: 'absent', label: 'Absent', icon: UserX, tone: 'bad' },
-  { value: 'excused', label: 'Excused', icon: FileText, tone: 'brand' },
+const STATUS_META: { value: AttendanceStatus; icon: typeof Check; tone: string }[] = [
+  { value: 'present', icon: Check, tone: 'ok' },
+  { value: 'late', icon: Clock, tone: 'warn' },
+  { value: 'absent', icon: UserX, tone: 'bad' },
+  { value: 'excused', icon: FileText, tone: 'brand' },
 ];
 
 const TONE_BG: Record<string, string> = {
@@ -31,6 +32,8 @@ function todayIso(): string {
 export default function AttendanceRegister({
   classes, schoolId, myProfileId,
 }: { classes: ClassOption[]; schoolId: string; myProfileId: string }) {
+  const t = useTranslations('dashboard.attendanceRegister');
+  const STATUSES = STATUS_META.map(s => ({ ...s, label: t(`status.${s.value}`) }));
   const [classId, setClassId] = useState(classes[0]?.id ?? '');
   const [date, setDate] = useState(todayIso());
   const [students, setStudents] = useState<StudentRow[]>([]);
@@ -70,7 +73,7 @@ export default function AttendanceRegister({
       const p = r.profiles as { schoolid_number?: string; people?: { full_name?: string } } | null;
       return {
         profileId: r.student_profile_id,
-        name: p?.people?.full_name ?? 'Student',
+        name: p?.people?.full_name ?? t('defaultStudentName'),
         schoolidNumber: p?.schoolid_number ?? null,
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
@@ -83,10 +86,10 @@ export default function AttendanceRegister({
     setStudents(rows);
     setMarks(prefill);
     if ((existing ?? []).length) {
-      setMessage(`Register already taken for this date — showing what was saved. Change anything and save again.`);
+      setMessage(t('alreadyTakenNotice'));
     }
     setLoading(false);
-  }, [classId, date]);
+  }, [classId, date, t]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -111,7 +114,7 @@ export default function AttendanceRegister({
       .from('attendance')
       .upsert(rows, { onConflict: 'student_profile_id,class_id,date' });
     if (error) setError(error.message);
-    else setMessage(`Register saved — ${rows.length} students marked for ${date}.`);
+    else setMessage(t('savedNotice', { count: rows.length, date }));
     setSaving(false);
   }
 
@@ -123,8 +126,8 @@ export default function AttendanceRegister({
   if (!classes.length) {
     return (
       <div className="card">
-        <EmptyState icon={ClipboardCheck} message="No classes assigned to you"
-          hint="Ask your administrator to assign you to a class before taking a register." />
+        <EmptyState icon={ClipboardCheck} message={t('noClassesMessage')}
+          hint={t('noClassesHint')} />
       </div>
     );
   }
@@ -134,19 +137,19 @@ export default function AttendanceRegister({
       {/* Controls */}
       <div className="card p-4 grid sm:grid-cols-[1fr_auto_auto] gap-3 items-end">
         <div>
-          <label htmlFor="cls" className="text-sm font-medium">Class</label>
+          <label htmlFor="cls" className="text-sm font-medium">{t('classLabel')}</label>
           <select id="cls" className="input mt-1.5" value={classId}
             onChange={e => setClassId(e.target.value)} disabled={loading || saving}>
             {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="dt" className="text-sm font-medium">Date</label>
+          <label htmlFor="dt" className="text-sm font-medium">{t('dateLabel')}</label>
           <input id="dt" type="date" className="input mt-1.5" value={date} max={todayIso()}
             onChange={e => setDate(e.target.value)} disabled={loading || saving} />
         </div>
         <button onClick={save} className="btn btn-primary !py-2.5" disabled={loading || saving || !students.length}>
-          {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save register
+          {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} {t('saveRegister')}
         </button>
       </div>
 
@@ -164,9 +167,9 @@ export default function AttendanceRegister({
             {c.label}: {c.n}
           </span>
         ))}
-        <span className="ml-auto text-[13px]" style={{ color: 'var(--muted)' }}>Mark all:</span>
-        <button className="btn btn-outline !py-1.5 !px-3 !text-xs" onClick={() => setAll('present')} disabled={loading}>Present</button>
-        <button className="btn btn-outline !py-1.5 !px-3 !text-xs" onClick={() => setAll('absent')} disabled={loading}>Absent</button>
+        <span className="ml-auto text-[13px]" style={{ color: 'var(--muted)' }}>{t('markAll')}</span>
+        <button className="btn btn-outline !py-1.5 !px-3 !text-xs" onClick={() => setAll('present')} disabled={loading}>{t('status.present')}</button>
+        <button className="btn btn-outline !py-1.5 !px-3 !text-xs" onClick={() => setAll('absent')} disabled={loading}>{t('status.absent')}</button>
       </div>
 
       {/* Register */}
@@ -194,7 +197,7 @@ export default function AttendanceRegister({
                         <button key={st.value}
                           onClick={() => setMarks(m => ({ ...m, [s.profileId]: st.value }))}
                           aria-pressed={active}
-                          aria-label={`${st.label} — ${s.name}`}
+                          aria-label={t('statusForStudent', { status: st.label, name: s.name })}
                           className="btn !py-1.5 !px-3 !text-xs"
                           style={active
                             ? { background: TONE_BG[st.tone], color: '#fff', borderColor: 'transparent' }
@@ -209,8 +212,8 @@ export default function AttendanceRegister({
             })}
           </ul>
         ) : (
-          <EmptyState icon={ClipboardCheck} message="No students enrolled in this class"
-            hint="Enroll students first, then their names will appear here." />
+          <EmptyState icon={ClipboardCheck} message={t('noStudentsMessage')}
+            hint={t('noStudentsHint')} />
         )}
       </div>
     </div>

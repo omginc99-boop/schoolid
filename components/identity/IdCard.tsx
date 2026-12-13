@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { QRCodeSVG } from 'qrcode.react';
 import { LogoMark } from '@/components/ui/Logo';
 import { ShieldCheck, ShieldAlert } from 'lucide-react';
@@ -24,6 +25,7 @@ export default function IdCard({
   schoolName, schoolMotto, primaryColor = '#4f46e5', personName, roleLabel,
   title, schoolidNumber, qrToken, verificationStatus, photoUrl,
 }: IdCardProps) {
+  const t = useTranslations('dashboard.idCard');
   const [verifyUrl, setVerifyUrl] = useState(`/verify/${qrToken}`);
   useEffect(() => {
     setVerifyUrl(`${window.location.origin}/verify/${qrToken}`);
@@ -39,7 +41,7 @@ export default function IdCard({
         <LogoMark size={32} />
         <div className="text-white min-w-0">
           <p className="font-bold leading-tight truncate">{schoolName}</p>
-          <p className="text-xs opacity-80 truncate">{schoolMotto || `${roleLabel} Identity Card`}</p>
+          <p className="text-xs opacity-80 truncate">{schoolMotto || t('identityCard', { roleLabel })}</p>
         </div>
       </div>
 
@@ -61,8 +63,8 @@ export default function IdCard({
           <p className="font-mono text-sm mt-2 tracking-tight">{schoolidNumber}</p>
           <span className={`badge mt-2 ${verified ? 'badge-gold' : 'badge-muted'}`}>
             {verified ? <ShieldCheck size={12} /> : <ShieldAlert size={12} />}
-            {verificationStatus === 'document_verified' ? 'Fully verified'
-              : verificationStatus === 'school_verified' ? 'Verified' : 'Unverified'}
+            {verificationStatus === 'document_verified' ? t('fullyVerified')
+              : verificationStatus === 'school_verified' ? t('verified') : t('unverified')}
           </span>
         </div>
 
@@ -73,7 +75,7 @@ export default function IdCard({
       </div>
 
       <div className="px-5 pb-4 flex items-center justify-between text-[11px]" style={{ color: 'var(--muted)' }}>
-        <span>Scan QR to verify identity</span>
+        <span>{t('scanQrToVerify')}</span>
         <span className="font-mono">{qrToken.slice(0, 12)}</span>
       </div>
     </div>

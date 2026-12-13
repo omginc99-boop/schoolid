@@ -4,7 +4,8 @@
 // school. All three read the SAME invoice and payment rows — there is no
 // separate parent-facing copy of the ledger to drift out of step. RLS decides
 // who sees what; this page only decides what to ask for.
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { PanelCard, EmptyState } from '@/components/ui/primitives';
@@ -30,6 +31,7 @@ function money(n: number, currency: string) {
 }
 
 export default async function FeesPage() {
+  const t = await getTranslations('dashboard.feesPage');
   const ctx = await requireSession();
   const supabase = await createClient();
   const role = ctx.profile.role;
@@ -57,10 +59,10 @@ export default async function FeesPage() {
 
   if (!financeView && !studentIds.length) {
     return (
-      <Wrap>
-        <PanelCard title="School fees">
-          <EmptyState icon={Wallet} message="No fee account to show"
-            hint="Fees appear here once your child is linked to your account. Ask the school office to link you." />
+      <Wrap t={t}>
+        <PanelCard title={t('title')}>
+          <EmptyState icon={Wallet} message={t('noFeeAccount')}
+            hint={t('noFeeAccountHint')} />
         </PanelCard>
       </Wrap>
     );
@@ -110,22 +112,15 @@ export default async function FeesPage() {
   const paymentsOnline = isConfigured() && schoolMayCharge;
 
   return (
-    <Wrap>
+    <Wrap t={t}>
       {!paymentsOnline ? (
         <p className="text-[13px] rounded-xl p-3.5 flex gap-2.5"
           style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
           <AlertCircle size={16} className="shrink-0 mt-0.5" />
           {!schoolMayCharge ? (
-            <span>
-              This is a demonstration school, so online payment is switched off and no
-              card can be charged here. Everything else on this page works exactly as it
-              does for a real school.
-            </span>
+            <span>{t('demoSchoolNotice')}</span>
           ) : (
-            <span>
-              Online payment is not switched on for this school yet, so statements are
-              read-only. Fees can still be paid at the bursary and recorded by the finance office.
-            </span>
+            <span>{t('offlineNotice')}</span>
           )}
         </p>
       ) : null}
@@ -148,26 +143,26 @@ export default async function FeesPage() {
             <div className="card p-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-lg font-bold tracking-tight">{names.get(sid) ?? 'Student'}</h2>
+                  <h2 className="text-lg font-bold tracking-tight">{names.get(sid) ?? t('defaultStudentName')}</h2>
                   <p className="text-sm mt-0.5" style={{ color: 'var(--muted)' }}>
-                    {mine.length} invoice{mine.length === 1 ? '' : 's'} on this account
+                    {t('invoiceCount', { count: mine.length })}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="stat-label">Outstanding</p>
+                  <p className="stat-label">{t('outstanding')}</p>
                   <p className="stat-value" style={{ color: outstanding > 0 ? 'var(--warning)' : 'var(--success)' }}>
                     {money(outstanding, currency)}
                   </p>
                   {overdue.length ? (
                     <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--danger)' }}>
-                      {overdue.length} overdue
+                      {t('overdueCount', { count: overdue.length })}
                     </p>
                   ) : null}
                 </div>
               </div>
             </div>
 
-            <PanelCard title="Statement">
+            <PanelCard title={t('statement')}>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {mine.map(inv => {
                   const paid = confirmedFor(inv.id);
@@ -185,29 +180,28 @@ export default async function FeesPage() {
                             <span className={`badge ${
                               due <= 0 ? 'badge-ok' : isOverdue ? 'badge-bad' : 'badge-muted'
                             }`}>
-                              {due <= 0 ? 'Paid' : isOverdue ? 'Overdue' : inv.status}
+                              {due <= 0 ? t('paid') : isOverdue ? t('overdue') : t(`statusLabels.${inv.status}`)}
                             </span>
                           </p>
                           <p className="text-[13px] mt-1" style={{ color: 'var(--muted)' }}>
-                            Issued {inv.issued_on} · due {inv.due_on}
+                            {t('issuedDue', { issued: inv.issued_on, due: inv.due_on })}
                           </p>
                           {paid > 0 && due > 0 ? (
                             <p className="text-[13px] mt-0.5" style={{ color: 'var(--muted)' }}>
-                              {money(paid, inv.currency)} paid so far
+                              {t('paidSoFar', { amount: money(paid, inv.currency) })}
                             </p>
                           ) : null}
                           {pendingHere ? (
                             <p className="text-[12.5px] mt-1.5 flex items-center gap-1.5"
                               style={{ color: 'var(--warning)' }}>
-                              <Clock size={13} /> A payment on this invoice is awaiting
-                              confirmation — the balance updates once it clears.
+                              <Clock size={13} /> {t('pendingConfirmation')}
                             </p>
                           ) : null}
                         </div>
                         <div className="text-right shrink-0">
                           <p className="font-bold">{money(due, inv.currency)}</p>
                           <p className="text-[12px]" style={{ color: 'var(--muted)' }}>
-                            of {money(Number(inv.total), inv.currency)}
+                            {t('ofTotal', { total: money(Number(inv.total), inv.currency) })}
                           </p>
                         </div>
                       </div>
@@ -232,14 +226,14 @@ export default async function FeesPage() {
         );
       })}
 
-      <PanelCard title="Payment history">
+      <PanelCard title={t('paymentHistory')}>
         {payments.length ? (
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
-                  <th>Date</th><th>Student</th><th>Amount</th>
-                  <th>Method</th><th>Status</th><th>Receipt</th>
+                  <th>{t('colDate')}</th><th>{t('colStudent')}</th><th>{t('colAmount')}</th>
+                  <th>{t('colMethod')}</th><th>{t('colStatus')}</th><th>{t('colReceipt')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -250,7 +244,7 @@ export default async function FeesPage() {
                       <td>{(p.confirmed_at ?? p.paid_at).slice(0, 10)}</td>
                       <td>{inv ? names.get(inv.student_profile_id) ?? '—' : '—'}</td>
                       <td>{money(Number(p.amount), p.currency ?? inv?.currency ?? '')}</td>
-                      <td className="capitalize">{p.method.replace('_', ' ')}</td>
+                      <td>{t(`paymentMethods.${p.method}`)}</td>
                       <td>
                         <span className={`badge ${
                           p.status === 'confirmed' ? 'badge-ok'
@@ -258,7 +252,7 @@ export default async function FeesPage() {
                             : p.status === 'refunded' ? 'badge-brand' : 'badge-bad'
                         }`}>
                           {p.status === 'confirmed' ? <Check size={12} /> : null}
-                          {p.status}
+                          {t(`paymentStatusLabels.${p.status}`)}
                         </span>
                       </td>
                       <td>
@@ -279,22 +273,22 @@ export default async function FeesPage() {
             </table>
           </div>
         ) : (
-          <EmptyState icon={Receipt} message="No payments yet"
-            hint="Payments and their receipts appear here as soon as they clear." />
+          <EmptyState icon={Receipt} message={t('noPayments')}
+            hint={t('noPaymentsHint')} />
         )}
       </PanelCard>
     </Wrap>
   );
 }
 
-function Wrap({ children }: { children: React.ReactNode }) {
+function Wrap({ children, t }: { children: React.ReactNode; t: Awaited<ReturnType<typeof getTranslations>> }) {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">School fees</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Statements, online payment and receipts.{' '}
-          <Link href="/dashboard" className="underline">Back to dashboard</Link>
+          {t('subtitle')}{' '}
+          <Link href="/dashboard" className="underline">{t('backToDashboard')}</Link>
         </p>
       </div>
       {children}

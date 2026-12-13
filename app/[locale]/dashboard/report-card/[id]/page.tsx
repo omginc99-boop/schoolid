@@ -1,8 +1,9 @@
 // A term's report card for one student: every subject, the term average,
 // class position, attendance, and staff comments. Staff can edit and publish;
 // families see it only once published (RLS enforces both).
-import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { redirect, Link } from '@/i18n/navigation';
 import { requireSession } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { PanelCard, EmptyState, Avatar, StatCard } from '@/components/ui/primitives';
@@ -20,18 +21,28 @@ const TONE_COLOR: Record<string, string> = {
   ok: 'var(--success)', brand: 'var(--brand)', warn: 'var(--warning)', bad: 'var(--danger)',
 };
 
+// next-intl's redirect() has a conditional-type return signature that
+// TypeScript's control-flow analysis doesn't recognize as `never`, so a bare
+// `if (!x) redirect(...)` fails to narrow `x` afterward. This wrapper's plain
+// `never` return type narrows correctly.
+function redirectNever(args: Parameters<typeof redirect>[0]): never {
+  redirect(args);
+  throw new Error('unreachable');
+}
+
 export default async function ReportCardPage({
   params, searchParams,
 }: {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ term?: string }>;
 }) {
+  const t = await getTranslations('dashboard.reportCardPage');
   const { id } = await params;
   const { term: termParam } = await searchParams;
   const ctx = await requireSession();
   const supabase = await createClient();
   const schoolId = ctx.profile.school_id;
-  if (!schoolId) redirect('/dashboard');
+  if (!schoolId) redirectNever({ href: '/dashboard', locale: await getLocale() });
 
   const isStaff = STAFF.includes(ctx.profile.role);
 
@@ -55,8 +66,8 @@ export default async function ReportCardPage({
   if (!term) {
     return (
       <div className="card">
-        <EmptyState icon={FileText} message="No terms set up yet"
-          hint="Create an academic year and terms under School setup first." />
+        <EmptyState icon={FileText} message={t('noTermsMessage')}
+          hint={t('noTermsHint')} />
       </div>
     );
   }
@@ -85,17 +96,17 @@ export default async function ReportCardPage({
     return (
       <div className="space-y-5">
         <Link href="/dashboard" className="text-sm font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--brand)' }}>
-          <ArrowLeft size={15} /> Back to dashboard
+          <ArrowLeft size={15} /> {t('backToDashboard')}
         </Link>
         <div className="card">
-          <EmptyState icon={FileText} message="Report card not published yet"
-            hint={`${term.name} results will appear here once the school releases them.`} />
+          <EmptyState icon={FileText} message={t('notPublishedMessage')}
+            hint={t('notPublishedHint', { term: term.name })} />
         </div>
       </div>
     );
   }
 
-  const name = (student.people as { full_name?: string } | null)?.full_name ?? 'Student';
+  const name = (student.people as { full_name?: string } | null)?.full_name ?? t('defaultStudentName');
   const photo = (student.people as { photo_url?: string } | null)?.photo_url ?? null;
   const className = (enrollmentQ.data?.classes as { name?: string } | null)?.name ?? '—';
   const classId = enrollmentQ.data?.class_id;
@@ -154,7 +165,7 @@ export default async function ReportCardPage({
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap print:hidden">
         <Link href={`/dashboard/child/${id}`} className="text-sm font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--brand)' }}>
-          <ArrowLeft size={15} /> Back to student
+          <ArrowLeft size={15} /> {t('backToStudent')}
         </Link>
         <div className="flex items-center gap-2">
           {termList.length > 1 ? (
@@ -171,7 +182,7 @@ export default async function ReportCardPage({
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{ctx.school?.name}</h1>
             <p className="text-sm mt-0.5" style={{ color: 'var(--muted)' }}>
-              Report Card · {term.name} {yearName}
+              {t('reportCardHeading', { term: term.name, year: yearName })}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -186,24 +197,24 @@ export default async function ReportCardPage({
         </header>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Term average" value={totalPct !== null ? `${totalPct}%` : '—'}
-            sub={overallBand ? `Grade ${overallBand.letter} · ${overallBand.remark}` : 'no results yet'}
+          <StatCard label={t('termAverage')} value={totalPct !== null ? `${totalPct}%` : '—'}
+            sub={overallBand ? t('gradeSub', { letter: overallBand.letter, remark: overallBand.remark }) : t('noResultsYet')}
             icon={Trophy} tone={overallBand?.tone === 'bad' ? 'bad' : overallBand?.tone === 'warn' ? 'warn' : 'ok'} />
-          <StatCard label="Class position" value={position ? ordinal(position) : '—'}
-            sub={classSize ? `out of ${classSize}` : ''} icon={Users} tone="gold" />
-          <StatCard label="Attendance" value={attendancePct !== null ? `${attendancePct}%` : '—'}
-            sub={attendance.length ? `${present} of ${attendance.length} days` : 'nothing recorded'}
+          <StatCard label={t('classPosition')} value={position ? ordinal(position) : '—'}
+            sub={classSize ? t('outOf', { count: classSize }) : ''} icon={Users} tone="gold" />
+          <StatCard label={t('attendance')} value={attendancePct !== null ? `${attendancePct}%` : '—'}
+            sub={attendance.length ? t('daysOf', { present, total: attendance.length }) : t('nothingRecorded')}
             icon={ClipboardCheck}
             tone={attendancePct === null ? 'brand' : attendancePct >= 90 ? 'ok' : attendancePct >= 75 ? 'warn' : 'bad'} />
-          <StatCard label="Subjects" value={results.length} sub="sat this term" icon={FileText} />
+          <StatCard label={t('subjects')} value={results.length} sub={t('satThisTerm')} icon={FileText} />
         </div>
 
         <div>
-          <h2 className="section-title mb-3">Subject results</h2>
+          <h2 className="section-title mb-3">{t('subjectResults')}</h2>
           {results.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Subject</th><th>Exam</th><th>Score</th><th>%</th><th>Grade</th><th>Remark</th></tr></thead>
+                <thead><tr><th>{t('subject')}</th><th>{t('exam')}</th><th>{t('score')}</th><th>%</th><th>{t('grade')}</th><th>{t('remark')}</th></tr></thead>
                 <tbody>
                   {results.map((r, i) => {
                     const p = percentage(r.score, r.max_score);
@@ -229,8 +240,8 @@ export default async function ReportCardPage({
               </table>
             </div>
           ) : (
-            <EmptyState icon={FileText} message="No results recorded for this term"
-              hint="Marks entered in the gradebook appear here automatically." />
+            <EmptyState icon={FileText} message={t('noResultsMessage')}
+              hint={t('noResultsHint')} />
           )}
         </div>
 
@@ -238,13 +249,13 @@ export default async function ReportCardPage({
           <div className="space-y-3">
             {card?.teacher_comment ? (
               <div className="p-4 rounded-xl" style={{ background: 'var(--surface-2)' }}>
-                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--muted)' }}>Class teacher</p>
+                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--muted)' }}>{t('classTeacher')}</p>
                 <p className="text-sm mt-1.5 leading-relaxed whitespace-pre-wrap">{card.teacher_comment}</p>
               </div>
             ) : null}
             {card?.principal_comment ? (
               <div className="p-4 rounded-xl" style={{ background: 'var(--gold-soft)' }}>
-                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--gold)' }}>Principal</p>
+                <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--gold)' }}>{t('principal')}</p>
                 <p className="text-sm mt-1.5 leading-relaxed whitespace-pre-wrap">{card.principal_comment}</p>
               </div>
             ) : null}
@@ -252,8 +263,8 @@ export default async function ReportCardPage({
         ) : null}
 
         <footer className="text-[11px] pt-4" style={{ color: 'var(--muted)', borderTop: '1px solid var(--border)' }}>
-          Issued by {ctx.school?.name} via SchoolID · {formatDate(new Date().toISOString())} ·
-          Verify this student at schools-id.com/verify/{'{'}their QR{'}'}
+          {t('issuedBy', { school: ctx.school?.name ?? '', date: formatDate(new Date().toISOString()) })} ·{' '}
+          {t('verifyHint', { qrPlaceholder: `{${t('theirQr')}}` })}
         </footer>
       </div>
 

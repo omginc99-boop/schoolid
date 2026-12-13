@@ -5,25 +5,17 @@
 // to /api/idvero/verify. Status can be re-checked until the result lands.
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import {
   BadgeCheck, Camera, FileImage, Loader2, RefreshCw, ShieldCheck, ShieldAlert,
 } from 'lucide-react';
 
-const DOC_TYPES = [
-  { value: 'national_id', label: 'National ID card' },
-  { value: 'passport', label: 'Passport' },
-  { value: 'drivers_licence', label: 'Driver’s licence' },
-  { value: 'identity', label: 'Other identity document' },
-];
+const DOC_TYPE_VALUES = ['national_id', 'passport', 'drivers_licence', 'identity'] as const;
 
-const COUNTRIES = [
-  ['NG', 'Nigeria'], ['ZA', 'South Africa'], ['GH', 'Ghana'], ['KE', 'Kenya'],
-  ['EG', 'Egypt'], ['ET', 'Ethiopia'], ['TZ', 'Tanzania'], ['UG', 'Uganda'],
-  ['RW', 'Rwanda'], ['SN', 'Senegal'], ['CI', 'Côte d’Ivoire'], ['CM', 'Cameroon'],
-  ['ZM', 'Zambia'], ['ZW', 'Zimbabwe'], ['BW', 'Botswana'], ['NA', 'Namibia'],
-  ['MA', 'Morocco'], ['DZ', 'Algeria'], ['TN', 'Tunisia'], ['US', 'United States'],
-  ['GB', 'United Kingdom'],
-];
+const COUNTRY_CODES = [
+  'NG', 'ZA', 'GH', 'KE', 'EG', 'ET', 'TZ', 'UG', 'RW', 'SN', 'CI', 'CM',
+  'ZM', 'ZW', 'BW', 'NA', 'MA', 'DZ', 'TN', 'US', 'GB',
+] as const;
 
 async function downscale(file: File, maxDim = 1280): Promise<string> {
   const url = URL.createObjectURL(file);
@@ -50,6 +42,7 @@ type Phase = 'idle' | 'submitting' | 'pending' | 'manual_review' | 'verified' | 
 export default function VerifyIdentity({
   hasPending, defaultCountry,
 }: { hasPending: boolean; defaultCountry: string }) {
+  const t = useTranslations('dashboard.verifyIdentity');
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>(hasPending ? 'pending' : 'idle');
   const [docType, setDocType] = useState('national_id');
@@ -73,11 +66,11 @@ export default function VerifyIdentity({
         body: JSON.stringify({ type: docType, country, selfie_b64: selfieB64, document_b64: docB64 }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Verification failed.');
+      if (!res.ok) throw new Error(data.error ?? t('verificationFailed'));
       setPhase(data.status === 'verified' ? 'verified' : data.status === 'rejected' ? 'rejected' : 'pending');
       if (data.status === 'verified') router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      setError(err instanceof Error ? err.message : t('somethingWentWrong'));
       setPhase('idle');
     }
   }
@@ -88,13 +81,13 @@ export default function VerifyIdentity({
     try {
       const res = await fetch('/api/idvero/status');
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Could not check status.');
+      if (!res.ok) throw new Error(data.error ?? t('couldNotCheckStatus'));
       setPhase(data.status === 'verified' ? 'verified'
         : data.status === 'rejected' ? 'rejected'
         : data.status === 'manual_review' ? 'manual_review' : 'pending');
       if (data.status === 'verified') router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      setError(err instanceof Error ? err.message : t('somethingWentWrong'));
     } finally {
       setChecking(false);
     }
@@ -105,7 +98,7 @@ export default function VerifyIdentity({
       <div className="p-4 rounded-xl flex items-center gap-3" style={{ background: 'var(--success-soft)' }}>
         <BadgeCheck size={20} style={{ color: 'var(--success)' }} />
         <p className="text-sm font-semibold" style={{ color: 'var(--success)' }}>
-          Document verified — your SchoolID now carries the highest trust level.
+          {t('verifiedBanner')}
         </p>
       </div>
     );
@@ -117,13 +110,11 @@ export default function VerifyIdentity({
         <div className="p-4 rounded-xl" style={{ background: 'var(--brand-soft)' }}>
           <p className="text-sm font-semibold flex items-center gap-2" style={{ color: 'var(--brand)' }}>
             <ShieldCheck size={16} />
-            {phase === 'manual_review'
-              ? 'Your documents are with a human reviewer.'
-              : 'Verification in progress — usually takes a few minutes.'}
+            {phase === 'manual_review' ? t('manualReview') : t('inProgress')}
           </p>
           <button onClick={checkStatus} disabled={checking} className="btn btn-outline mt-3 !py-2 !text-[13px]">
             {checking ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
-            Check status
+            {t('checkStatus')}
           </button>
         </div>
       ) : (
@@ -131,31 +122,31 @@ export default function VerifyIdentity({
           {phase === 'rejected' ? (
             <div className="p-3.5 rounded-xl flex items-start gap-2 text-sm" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}>
               <ShieldAlert size={16} className="mt-0.5 shrink-0" />
-              The check didn’t pass. Retake both photos in good light and try again.
+              {t('rejectedNotice')}
             </div>
           ) : null}
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="vDocType" className="text-sm font-medium">Document type</label>
+              <label htmlFor="vDocType" className="text-sm font-medium">{t('documentTypeLabel')}</label>
               <select id="vDocType" className="input mt-1.5" value={docType} onChange={e => setDocType(e.target.value)}>
-                {DOC_TYPES.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
+                {DOC_TYPE_VALUES.map(v => <option key={v} value={v}>{t(`docTypes.${v}`)}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="vCountry" className="text-sm font-medium">Issuing country</label>
+              <label htmlFor="vCountry" className="text-sm font-medium">{t('issuingCountryLabel')}</label>
               <select id="vCountry" className="input mt-1.5" value={country} onChange={e => setCountry(e.target.value)}>
-                {COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                {COUNTRY_CODES.map(code => <option key={code} value={code}>{t(`countries.${code}`)}</option>)}
               </select>
             </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <button type="button" onClick={() => selfieRef.current?.click()}
               className="btn btn-outline !py-3 w-full">
-              <Camera size={16} /> {selfie ? '✓ Selfie added' : 'Take a selfie'}
+              <Camera size={16} /> {selfie ? t('selfieAdded') : t('takeSelfie')}
             </button>
             <button type="button" onClick={() => docRef.current?.click()}
               className="btn btn-outline !py-3 w-full">
-              <FileImage size={16} /> {doc ? '✓ Document added' : 'Photo of your document'}
+              <FileImage size={16} /> {doc ? t('documentAdded') : t('photoOfDocument')}
             </button>
             <input ref={selfieRef} type="file" accept="image/*" capture="user" className="hidden"
               onChange={e => setSelfie(e.target.files?.[0] ?? null)} />
@@ -165,11 +156,10 @@ export default function VerifyIdentity({
           <button onClick={submit} disabled={!selfie || !doc || phase === 'submitting'}
             className="btn btn-primary w-full !py-3">
             {phase === 'submitting' ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
-            Verify my identity
+            {t('verifyMyIdentity')}
           </button>
           <p className="text-[11px] text-center" style={{ color: 'var(--muted)' }}>
-            Checked against official records by IDVero, Agodi’s identity infrastructure.
-            Photos are used only for this verification.
+            {t('disclaimer')}
           </p>
         </>
       )}

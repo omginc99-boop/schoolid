@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, Avatar } from '@/components/ui/primitives';
@@ -5,6 +6,7 @@ import { formatTime } from '@/lib/format';
 import { Bus, MapPin, Users } from 'lucide-react';
 
 export default async function TransportDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.transportDashboard');
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
 
@@ -27,16 +29,16 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Transport</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Routes, stops and pickup manifests for {ctx.school?.name}.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard label="Routes" value={routes.length} icon={Bus} />
-        <StatCard label="Stops" value={stops.length} icon={MapPin} />
-        <StatCard label="Students on transport" value={assignments.length} icon={Users} />
+        <StatCard label={t('routes')} value={routes.length} icon={Bus} />
+        <StatCard label={t('stops')} value={stops.length} icon={MapPin} />
+        <StatCard label={t('studentsOnTransport')} value={assignments.length} icon={Users} />
       </div>
 
       {routes.length ? routes.map(route => {
@@ -46,15 +48,15 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
         return (
           <PanelCard key={route.id} title={route.name}
             action={
-              <span className="badge badge-brand"><Bus size={12} /> {route.vehicle_reg ?? 'no vehicle'}</span>
+              <span className="badge badge-brand"><Bus size={12} /> {route.vehicle_reg ?? t('noVehicle')}</span>
             }>
             <p className="text-[13px] mb-4" style={{ color: 'var(--muted)' }}>
-              Driver: <span className="font-semibold" style={{ color: 'var(--text)' }}>{driver ?? 'Unassigned'}</span>
-              {' · '}{riders.length} students
+              {t('driver')}: <span className="font-semibold" style={{ color: 'var(--text)' }}>{driver ?? t('unassigned')}</span>
+              {' · '}{t('studentsCount', { count: riders.length })}
             </p>
             <div className="grid md:grid-cols-2 gap-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide mb-2.5" style={{ color: 'var(--muted)' }}>Stops</p>
+                <p className="text-xs font-semibold uppercase tracking-wide mb-2.5" style={{ color: 'var(--muted)' }}>{t('stops')}</p>
                 <ol className="space-y-0">
                   {routeStops.map((s, i) => (
                     <li key={s.id} className="flex gap-3">
@@ -68,7 +70,7 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
                       <div className="pb-4 min-w-0">
                         <p className="text-sm font-medium">{s.name}</p>
                         <p className="text-xs" style={{ color: 'var(--muted)' }}>
-                          Pickup {s.pickup_time ? formatTime(s.pickup_time) : '—'} · Dropoff {s.dropoff_time ? formatTime(s.dropoff_time) : '—'}
+                          {t('pickup')} {s.pickup_time ? formatTime(s.pickup_time) : '—'} · {t('dropoff')} {s.dropoff_time ? formatTime(s.dropoff_time) : '—'}
                         </p>
                       </div>
                     </li>
@@ -76,11 +78,11 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
                 </ol>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide mb-2.5" style={{ color: 'var(--muted)' }}>Pickup manifest</p>
+                <p className="text-xs font-semibold uppercase tracking-wide mb-2.5" style={{ color: 'var(--muted)' }}>{t('pickupManifest')}</p>
                 {riders.length ? (
                   <ul className="space-y-2">
                     {riders.map((r, i) => {
-                      const name = (r.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? 'Student';
+                      const name = (r.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? t('studentFallback');
                       const stop = routeStops.find(s => s.id === r.stop_id);
                       return (
                         <li key={i} className="flex items-center gap-2.5 p-2.5 rounded-xl" style={{ background: 'var(--surface-2)' }}>
@@ -97,7 +99,7 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
                     })}
                   </ul>
                 ) : (
-                  <EmptyState icon={Users} message="No students assigned" />
+                  <EmptyState icon={Users} message={t('noStudentsAssigned')} />
                 )}
               </div>
             </div>
@@ -105,7 +107,7 @@ export default async function TransportDashboard({ ctx }: { ctx: SessionContext 
         );
       }) : (
         <div className="card">
-          <EmptyState icon={Bus} message="No routes yet" hint="Create routes and stops to manage school transport." />
+          <EmptyState icon={Bus} message={t('noRoutes')} hint={t('noRoutesHint')} />
         </div>
       )}
     </div>

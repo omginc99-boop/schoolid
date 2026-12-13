@@ -30,8 +30,16 @@
       "stagesLabel": "Hecho para cada etapa educativa"
     },
     "stages": [
-      "Guardería", "Primaria", "Secundaria", "Institutos", "Universidades",
-      "Escuelas de enfermería", "Facultades de derecho", "Institutos técnicos", "Formación profesional", "Academias corporativas"
+      "Guardería",
+      "Primaria",
+      "Secundaria",
+      "Institutos",
+      "Universidades",
+      "Escuelas de enfermería",
+      "Facultades de derecho",
+      "Institutos técnicos",
+      "Formación profesional",
+      "Academias corporativas"
     ],
     "problem": {
       "pill": "Cómo siguen funcionando la mayoría de las escuelas",
@@ -53,25 +61,41 @@
           "kicker": "Para estudiantes",
           "title": "Un tutor que nunca pierde la paciencia",
           "body": "Su horario, tareas, resultados e identificación digital viven en una sola app — y cuando se atascan a las 9 de la noche, el tutor de IA les enseña en lugar de darles la respuesta.",
-          "points": ["Horario, tareas y resultados", "Tutor de IA que explica, nunca solo responde", "Tarjeta de identidad digital con verificación por código QR"]
+          "points": [
+            "Horario, tareas y resultados",
+            "Tutor de IA que explica, nunca solo responde",
+            "Tarjeta de identidad digital con verificación por código QR"
+          ]
         },
         "teachers": {
           "kicker": "Para profesores",
           "title": "El registro de asistencia en treinta segundos",
           "body": "Todos comienzan marcados como presentes — toca solo las excepciones y guarda. Luego deja que la IA redacte el plan de clase, el examen y los comentarios de las boletas que de otro modo escribirías después de cenar.",
-          "points": ["Registro de asistencia con un solo toque", "Libro de calificaciones y boletas de notas", "Planificador de clases, generador de exámenes y redactor de informes con IA"]
+          "points": [
+            "Registro de asistencia con un solo toque",
+            "Libro de calificaciones y boletas de notas",
+            "Planificador de clases, generador de exámenes y redactor de informes con IA"
+          ]
         },
         "parents": {
           "kicker": "Para padres",
           "title": "Cada hijo, en un solo lugar",
           "body": "La asistencia en el momento en que se registra. Los resultados cuando se publican. Cuotas, saldos y noticias de la escuela — y una línea directa con el profesor, sin grupo de WhatsApp.",
-          "points": ["Todos tus hijos en una sola cuenta", "Asistencia, resultados y saldo de cuotas", "Mensajea directamente a los profesores"]
+          "points": [
+            "Todos tus hijos en una sola cuenta",
+            "Asistencia, resultados y saldo de cuotas",
+            "Mensajea directamente a los profesores"
+          ]
         },
         "principals": {
           "kicker": "Para directores",
           "title": "Toda la escuela, de un vistazo",
           "body": "Matrícula, tendencias de asistencia y cobro de cuotas en una sola pantalla — además de los alumnos cuya asistencia ha bajado, detectados antes de perder el trimestre.",
-          "points": ["Tendencias de asistencia y cobro", "Alumnos señalados antes de que se rezaguen", "Haz preguntas a la IA sobre tu propia escuela"]
+          "points": [
+            "Tendencias de asistencia y cobro",
+            "Alumnos señalados antes de que se rezaguen",
+            "Haz preguntas a la IA sobre tu propia escuela"
+          ]
         }
       },
       "otherRolesLabel": "Y todos los demás roles de la escuela",
@@ -95,12 +119,30 @@
       "title": "IA integrada en el día escolar — no añadida aparte.",
       "body": "Cada rol recibe una IA diseñada para su trabajo real. Tutorías que enseñan en lugar de responder. Planes de clase en segundos. Comentarios de boletas que suenan como si los hubiera escrito el profesor. Y alertas tempranas antes de que un alumno se quede atrás.",
       "features": [
-        ["Tutor de IA", "Enseña paso a paso — nunca da la respuesta directamente"],
-        ["Planificador de clases con IA", "Un plan de clase completo y adecuado al nivel a partir de una sola frase"],
-        ["Generador de exámenes con IA", "Exámenes con secciones, puntajes y esquemas de calificación"],
-        ["Redactor de informes con IA", "Notas y calificaciones informales se convierten en comentarios de boletas pulidos"],
-        ["Detección de riesgo con IA", "Caídas en la asistencia y las notas detectadas temprano"],
-        ["Analítica escolar con IA", "Haz una pregunta a tu escuela en lenguaje sencillo"]
+        [
+          "Tutor de IA",
+          "Enseña paso a paso — nunca da la respuesta directamente"
+        ],
+        [
+          "Planificador de clases con IA",
+          "Un plan de clase completo y adecuado al nivel a partir de una sola frase"
+        ],
+        [
+          "Generador de exámenes con IA",
+          "Exámenes con secciones, puntajes y esquemas de calificación"
+        ],
+        [
+          "Redactor de informes con IA",
+          "Notas y calificaciones informales se convierten en comentarios de boletas pulidos"
+        ],
+        [
+          "Detección de riesgo con IA",
+          "Caídas en la asistencia y las notas detectadas temprano"
+        ],
+        [
+          "Analítica escolar con IA",
+          "Haz una pregunta a tu escuela en lenguaje sencillo"
+        ]
       ],
       "privacyNote": "La IA solo ve datos que la persona que pregunta ya está autorizada a ver, y cada borrador escrito por IA se etiqueta como tal."
     },
@@ -110,9 +152,18 @@
       "body1": "Estudiantes, padres, profesores, conductores, oficiales de seguridad — todos reciben una identidad digital única, verificable por código QR. Las puertas la escanean. Los certificados la llevan. Los registros la siguen.",
       "body2": "Y está construida para durar toda la vida: al graduarse, un SchoolID puede convertirse en una identificación de ciudadano, con el propio consentimiento de la persona decidiendo exactamente qué datos la acompañan. Nadie vuelve a empezar de cero.",
       "features": [
-        { "t": "Escanea para verificar", "d": "Con cualquier cámara de teléfono, sin inicio de sesión" },
-        { "t": "Seguridad en las puertas", "d": "Entradas y salidas registradas en tiempo real" },
-        { "t": "Registros verificables", "d": "Certificados vinculados a una identidad real" }
+        {
+          "t": "Escanea para verificar",
+          "d": "Con cualquier cámara de teléfono, sin inicio de sesión"
+        },
+        {
+          "t": "Seguridad en las puertas",
+          "d": "Entradas y salidas registradas en tiempo real"
+        },
+        {
+          "t": "Registros verificables",
+          "d": "Certificados vinculados a una identidad real"
+        }
       ]
     },
     "initiative": {
@@ -123,9 +174,18 @@
       "body1Suffix": "para que las escuelas se incorporen a SchoolID durante 2027 — cada una comenzando con un primer trimestre gratuito, incorporación práctica, y una identidad digital verificada para cada alumno, profesor y padre.",
       "body2": "El objetivo es simple: demostrar que una escuela en cualquier lugar — no solo una bien financiada — puede funcionar con el mismo estándar tecnológico que las instituciones mejor dotadas del mundo.",
       "stats": [
-        { "s": "", "l": "Plazas disponibles" },
-        { "s": "", "l": "Roles compatibles" },
-        { "s": "er trimestre gratis", "l": "Para cada escuela" }
+        {
+          "s": "",
+          "l": "Plazas disponibles"
+        },
+        {
+          "s": "",
+          "l": "Roles compatibles"
+        },
+        {
+          "s": "er trimestre gratis",
+          "l": "Para cada escuela"
+        }
       ],
       "applyCta": "Solicita una plaza",
       "registerCta": "Registra tu escuela ahora"
@@ -134,18 +194,54 @@
       "title": "Todo con lo que funciona una escuela",
       "body": "Registros de estudiantes, aprendizaje, finanzas, identidad y comunicación en un solo sistema. Cada módulo se activa o desactiva según la escuela — comienza con asistencia y crece hasta todo el sistema operativo.",
       "items": [
-        { "name": "Asistencia", "desc": "Registros con un toque, visibilidad instantánea para los padres" },
-        { "name": "Académico y exámenes", "desc": "Libro de calificaciones, tareas, resultados, boletas de notas" },
-        { "name": "Cuotas y pagos", "desc": "Facturas, cuotas en plazos, recibos, atrasos" },
-        { "name": "Horario y calendario", "desc": "Programación, eventos, trimestres" },
-        { "name": "Identidad digital", "desc": "Tarjetas de identidad QR verificadas para cada persona" },
-        { "name": "Comunicación", "desc": "Anuncios, mensajes, alertas de emergencia" },
-        { "name": "Biblioteca", "desc": "Catálogo, préstamos, devoluciones, multas" },
-        { "name": "Transporte", "desc": "Rutas, paradas, listas de recogida" },
-        { "name": "Seguridad", "desc": "Registro de visitantes, verificación de puerta por QR" },
-        { "name": "Certificados y exalumnos", "desc": "Premios verificables y registros de por vida" },
-        { "name": "Analítica", "desc": "Matrícula, rendimiento, cobro" },
-        { "name": "IA en todas partes", "desc": "Tutorías, planes de clase, informes, alertas tempranas" }
+        {
+          "name": "Asistencia",
+          "desc": "Registros con un toque, visibilidad instantánea para los padres"
+        },
+        {
+          "name": "Académico y exámenes",
+          "desc": "Libro de calificaciones, tareas, resultados, boletas de notas"
+        },
+        {
+          "name": "Cuotas y pagos",
+          "desc": "Facturas, cuotas en plazos, recibos, atrasos"
+        },
+        {
+          "name": "Horario y calendario",
+          "desc": "Programación, eventos, trimestres"
+        },
+        {
+          "name": "Identidad digital",
+          "desc": "Tarjetas de identidad QR verificadas para cada persona"
+        },
+        {
+          "name": "Comunicación",
+          "desc": "Anuncios, mensajes, alertas de emergencia"
+        },
+        {
+          "name": "Biblioteca",
+          "desc": "Catálogo, préstamos, devoluciones, multas"
+        },
+        {
+          "name": "Transporte",
+          "desc": "Rutas, paradas, listas de recogida"
+        },
+        {
+          "name": "Seguridad",
+          "desc": "Registro de visitantes, verificación de puerta por QR"
+        },
+        {
+          "name": "Certificados y exalumnos",
+          "desc": "Premios verificables y registros de por vida"
+        },
+        {
+          "name": "Analítica",
+          "desc": "Matrícula, rendimiento, cobro"
+        },
+        {
+          "name": "IA en todas partes",
+          "desc": "Tutorías, planes de clase, informes, alertas tempranas"
+        }
       ],
       "badges": [
         "Facturación en 154 monedas",
@@ -171,9 +267,19 @@
       "body": "Regístrate en minutos. Inscribe tu primera clase esta semana. Emite a cada alumno una identidad verificada el mismo día.",
       "deviceTitle": "Obtén SchoolID en tu dispositivo",
       "deviceBody": "Una app para todos en la escuela. Gratis para descargar, gratis para tu primer trimestre.",
-      "ios": { "title": "iPhone y iPad", "body": "Desde la App Store." },
-      "other": { "title": "Android, Windows y Mac", "body": "Instálala directamente desde esta página — sin tienda, sin cola de descarga." },
-      "browser": { "title": "Cualquier navegador", "body": "Nada que instalar. Inicia sesión y funciona.", "cta": "Abrir SchoolID" }
+      "ios": {
+        "title": "iPhone y iPad",
+        "body": "Desde la App Store."
+      },
+      "other": {
+        "title": "Android, Windows y Mac",
+        "body": "Instálala directamente desde esta página — sin tienda, sin cola de descarga."
+      },
+      "browser": {
+        "title": "Cualquier navegador",
+        "body": "Nada que instalar. Inicia sesión y funciona.",
+        "cta": "Abrir SchoolID"
+      }
     },
     "footer": {
       "tagline": "un producto de Agodi Technologies",
@@ -235,20 +341,38 @@
           "name": "Inicial",
           "price": "Gratis",
           "period": "primer trimestre",
-          "features": ["Hasta 200 estudiantes", "Asistencia y académico", "Tarjetas de identidad digital", "Portal para padres", "Soporte comunitario"],
+          "features": [
+            "Hasta 200 estudiantes",
+            "Asistencia y académico",
+            "Tarjetas de identidad digital",
+            "Portal para padres",
+            "Soporte comunitario"
+          ],
           "cta": "Empezar gratis"
         },
         "growth": {
           "name": "Crecimiento",
           "period": "por estudiante / trimestre",
-          "features": ["Estudiantes ilimitados", "Todos los módulos, incl. cuotas y pagos", "Funciones de IA incluidas", "Complementos de WhatsApp y SMS", "Soporte prioritario"],
+          "features": [
+            "Estudiantes ilimitados",
+            "Todos los módulos, incl. cuotas y pagos",
+            "Funciones de IA incluidas",
+            "Complementos de WhatsApp y SMS",
+            "Soporte prioritario"
+          ],
           "cta": "Elegir Crecimiento"
         },
         "enterprise": {
           "name": "Empresarial",
           "price": "Personalizado",
           "period": "universidades y grupos",
-          "features": ["Dominio y marca personalizados", "Opciones de aislamiento de base de datos", "SSO y cumplimiento avanzado", "Incorporación y SLA", "Gestor dedicado"],
+          "features": [
+            "Dominio y marca personalizados",
+            "Opciones de aislamiento de base de datos",
+            "SSO y cumplimiento avanzado",
+            "Incorporación y SLA",
+            "Gestor dedicado"
+          ],
           "cta": "Hablemos"
         }
       }
@@ -270,8 +394,22 @@
       "optional": "(opcional)",
       "messagePlaceholder": "¿Qué te gustaría ver más?",
       "select": "Selecciona…",
-      "roles": ["Propietario / Dueño", "Director / Jefe de estudios", "Administrador", "Responsable de TI / Tecnología", "Tesorero / Finanzas", "Profesor", "Otro"],
-      "sizes": ["Menos de 100", "100–300", "300–600", "600–1.000", "Más de 1.000"],
+      "roles": [
+        "Propietario / Dueño",
+        "Director / Jefe de estudios",
+        "Administrador",
+        "Responsable de TI / Tecnología",
+        "Tesorero / Finanzas",
+        "Profesor",
+        "Otro"
+      ],
+      "sizes": [
+        "Menos de 100",
+        "100–300",
+        "300–600",
+        "600–1.000",
+        "Más de 1.000"
+      ],
       "sending": "Enviando…",
       "submit": "Solicitar mi demostración",
       "privacyNote": "Usamos tus datos solo para contactarte sobre SchoolID.",
@@ -379,16 +517,46 @@
       },
       "s3": {
         "title": "3. Información que recopilamos",
-        "identity": { "h": "Identidad e información de contacto", "p": "Nombre completo, fecha de nacimiento, género, nacionalidad, foto, dirección de correo electrónico y número de teléfono, según los introduzca la escuela." },
-        "govId": { "h": "Identificación gubernamental e identidad verificada", "p": "Algunas escuelas eligen verificar la identificación gubernamental de una persona (identificación nacional, pasaporte) o una coincidencia de selfie biométrica como parte de la inscripción o la verificación del personal. Esto lo realizan nuestros socios de verificación de identidad, <b>AfriID</b> e <b>IDVero</b>, y solo procede cuando el registro lleva una marca de consentimiento explícita y rastreada por separado. No realizamos verificaciones de identidad o biométricas de forma silenciosa en segundo plano." },
-        "schoolId": { "h": "Identificación digital emitida por la escuela", "p": "Un número de SchoolID único y un token QR usados para la verificación de asistencia, biblioteca, transporte y acceso en el campus." },
-        "academic": { "h": "Registros académicos", "p": "Asistencia, tareas, resultados de exámenes, horario e historial de clases/inscripción." },
-        "financial": { "h": "Registros financieros", "p": "Estructuras de cuotas, facturas y registros de pago registrados por el personal de finanzas de la escuela. Cuando una escuela habilita el pago de cuotas en línea, los datos de tarjeta y pago los gestiona directamente un procesador de pagos autorizado — SchoolID no almacena números de tarjeta completos." },
-        "library": { "h": "Registros de biblioteca y transporte", "p": "Préstamos y devoluciones de libros; rutas de autobús, paradas y listas de recogida." },
-        "security": { "h": "Registros de seguridad y del campus", "p": "Registros de visitantes y de entrada/salida en puertas registrados por el personal de seguridad del campus." },
-        "incident": { "h": "Informes de incidentes y registros de bienestar", "p": "Informes disciplinarios/de incidentes, y — la categoría más sensible de la Plataforma — notas de casos de bienestar y orientación. Estas llevan el control de acceso más estricto de cualquier tipo de registro: solo las cuentas de orientador y director de una escuela pueden leerlas, aplicado a nivel de base de datos, no solo en la interfaz de la app." },
-        "comms": { "h": "Comunicaciones y uso del asistente de IA", "p": "Mensajes y anuncios dentro de la app enviados a través de la Plataforma. Si un usuario conversa con alguna de las funciones de IA de SchoolID (tutorías, planificación de clases, redacción de informes y similares), el contenido de su mensaje, su rol y el nombre de su escuela se envían a nuestro proveedor de IA, Anthropic, para generar una respuesta. Según los términos estándar de la API de Anthropic, estos datos no se usan para entrenar sus modelos." },
-        "technical": { "h": "Datos técnicos", "p": "Registros estándar de servidor (dirección IP, tipo de dispositivo/navegador, marcas de tiempo) y un registro de auditoría interno de acciones de cuenta, conservado por seguridad y resolución de problemas." }
+        "identity": {
+          "h": "Identidad e información de contacto",
+          "p": "Nombre completo, fecha de nacimiento, género, nacionalidad, foto, dirección de correo electrónico y número de teléfono, según los introduzca la escuela."
+        },
+        "govId": {
+          "h": "Identificación gubernamental e identidad verificada",
+          "p": "Algunas escuelas eligen verificar la identificación gubernamental de una persona (identificación nacional, pasaporte) o una coincidencia de selfie biométrica como parte de la inscripción o la verificación del personal. Esto lo realizan nuestros socios de verificación de identidad, <b>AfriID</b> e <b>IDVero</b>, y solo procede cuando el registro lleva una marca de consentimiento explícita y rastreada por separado. No realizamos verificaciones de identidad o biométricas de forma silenciosa en segundo plano."
+        },
+        "schoolId": {
+          "h": "Identificación digital emitida por la escuela",
+          "p": "Un número de SchoolID único y un token QR usados para la verificación de asistencia, biblioteca, transporte y acceso en el campus."
+        },
+        "academic": {
+          "h": "Registros académicos",
+          "p": "Asistencia, tareas, resultados de exámenes, horario e historial de clases/inscripción."
+        },
+        "financial": {
+          "h": "Registros financieros",
+          "p": "Estructuras de cuotas, facturas y registros de pago registrados por el personal de finanzas de la escuela. Cuando una escuela habilita el pago de cuotas en línea, los datos de tarjeta y pago los gestiona directamente un procesador de pagos autorizado — SchoolID no almacena números de tarjeta completos."
+        },
+        "library": {
+          "h": "Registros de biblioteca y transporte",
+          "p": "Préstamos y devoluciones de libros; rutas de autobús, paradas y listas de recogida."
+        },
+        "security": {
+          "h": "Registros de seguridad y del campus",
+          "p": "Registros de visitantes y de entrada/salida en puertas registrados por el personal de seguridad del campus."
+        },
+        "incident": {
+          "h": "Informes de incidentes y registros de bienestar",
+          "p": "Informes disciplinarios/de incidentes, y — la categoría más sensible de la Plataforma — notas de casos de bienestar y orientación. Estas llevan el control de acceso más estricto de cualquier tipo de registro: solo las cuentas de orientador y director de una escuela pueden leerlas, aplicado a nivel de base de datos, no solo en la interfaz de la app."
+        },
+        "comms": {
+          "h": "Comunicaciones y uso del asistente de IA",
+          "p": "Mensajes y anuncios dentro de la app enviados a través de la Plataforma. Si un usuario conversa con alguna de las funciones de IA de SchoolID (tutorías, planificación de clases, redacción de informes y similares), el contenido de su mensaje, su rol y el nombre de su escuela se envían a nuestro proveedor de IA, Anthropic, para generar una respuesta. Según los términos estándar de la API de Anthropic, estos datos no se usan para entrenar sus modelos."
+        },
+        "technical": {
+          "h": "Datos técnicos",
+          "p": "Registros estándar de servidor (dirección IP, tipo de dispositivo/navegador, marcas de tiempo) y un registro de auditoría interno de acciones de cuenta, conservado por seguridad y resolución de problemas."
+        }
       },
       "s4": {
         "title": "4. Cómo usamos la información",
@@ -403,10 +571,22 @@
         "title": "6. Con quién compartimos información",
         "intro": "Usamos un pequeño número de proveedores de servicios para operar la Plataforma, cada uno solo para el propósito descrito:",
         "providers": [
-          { "name": "Supabase", "desc": "alojamiento de base de datos e infraestructura de autenticación." },
-          { "name": "Resend", "desc": "entrega de correo transaccional (correos de bienvenida, notificaciones)." },
-          { "name": "AfriID e IDVero", "desc": "verificación de identidad gubernamental y biométrica, solo para registros que una escuela elija verificar." },
-          { "name": "Anthropic", "desc": "genera respuestas para las funciones de IA de SchoolID, solo cuando un usuario las usa activamente." }
+          {
+            "name": "Supabase",
+            "desc": "alojamiento de base de datos e infraestructura de autenticación."
+          },
+          {
+            "name": "Resend",
+            "desc": "entrega de correo transaccional (correos de bienvenida, notificaciones)."
+          },
+          {
+            "name": "AfriID e IDVero",
+            "desc": "verificación de identidad gubernamental y biométrica, solo para registros que una escuela elija verificar."
+          },
+          {
+            "name": "Anthropic",
+            "desc": "genera respuestas para las funciones de IA de SchoolID, solo cuando un usuario las usa activamente."
+          }
         ],
         "outro": "No vendemos información personal, ni la compartimos con anunciantes o corredores de datos. Podemos divulgar información si lo exige la ley, o para proteger la seguridad de un estudiante, miembro del personal o del público."
       },
@@ -440,6 +620,911 @@
       }
     },
     "footerTagline": "un producto de Agodi Technologies"
+  },
+  "dashboard": {
+    "roles": {
+      "student": "Estudiante",
+      "parent": "Padre/madre",
+      "teacher": "Profesor",
+      "principal": "Director",
+      "school_admin": "Administrador",
+      "finance": "Responsable financiero",
+      "librarian": "Bibliotecario",
+      "transport": "Transporte",
+      "security": "Oficial de seguridad",
+      "counselor": "Orientador",
+      "registrar": "Secretaría académica",
+      "super_admin": "Super administrador"
+    },
+    "shell": {
+      "signOut": "Cerrar sesión",
+      "nav": {
+        "overview": "Resumen",
+        "attendance": "Asistencia",
+        "gradebook": "Calificaciones",
+        "students": "Estudiantes",
+        "schoolSetup": "Configuración de la escuela",
+        "schoolFees": "Cuotas escolares",
+        "messages": "Mensajes",
+        "announcements": "Anuncios",
+        "mySchoolId": "Mi SchoolID",
+        "aiAssistant": "Asistente de IA"
+      }
+    },
+    "aiPage": {
+      "title": "Asistente de IA",
+      "subtitle": "IA diseñada para tu función — no un chatbot genérico.",
+      "noToolsForRole": "Aún no hay herramientas de IA para esta función"
+    },
+    "studentDashboard": {
+      "greeting": "Hola, {name}",
+      "subtitle": "{className} · tu día de un vistazo.",
+      "attendance": "Asistencia",
+      "daysOfTotal": "{present} de {total} días",
+      "homeworkDue": "Tareas pendientes",
+      "upcomingTasks": "próximas tareas",
+      "averageScore": "Puntuación media",
+      "lastExaminations": "últimos exámenes",
+      "balanceDue": "Saldo pendiente",
+      "askParentToPay": "pide a un familiar que pague en línea",
+      "allPaidUp": "todo pagado 🎉",
+      "todaysClasses": "Clases de hoy",
+      "noClassesToday": "No hay clases programadas hoy",
+      "enjoyFreeDay": "¡Disfruta tu día libre!",
+      "homeworkAndAssignments": "Tareas y trabajos",
+      "nothingDue": "Nada pendiente",
+      "newHomeworkWillAppear": "Las nuevas tareas aparecerán aquí.",
+      "recentResults": "Resultados recientes",
+      "average": "promedio",
+      "subject": "Asignatura",
+      "score": "Puntuación",
+      "grade": "Calificación",
+      "remark": "Comentario",
+      "noResultsYet": "Aún no hay resultados",
+      "resultsWillAppear": "Tus resultados de exámenes aparecerán aquí una vez publicados.",
+      "schoolNews": "Noticias de la escuela",
+      "noAnnouncements": "No hay anuncios",
+      "upcoming": "Próximos",
+      "noUpcomingEvents": "No hay eventos próximos"
+    },
+    "parentDashboard": {
+      "welcome": "Bienvenido, {name}",
+      "subtitle": "{count, plural, one {# hijo} other {# hijos}} en SchoolID · todo en un solo lugar.",
+      "children": "Hijos",
+      "totalFeesDue": "Total de cuotas pendientes",
+      "payOnlineBelow": "paga en línea abajo",
+      "allSettled": "todo saldado 🎉",
+      "unreadMessages": "Mensajes sin leer",
+      "fromTeachers": "de los profesores",
+      "attendAbbrev": "asist.",
+      "averageScore": "Puntuación media",
+      "feesOutstanding": "Cuotas pendientes",
+      "viewFullRecord": "Ver registro completo",
+      "noChildrenLinked": "Aún no hay hijos vinculados",
+      "askAdminToLinkChildren": "Pide al administrador de la escuela que vincule a tus hijos con tu cuenta.",
+      "schoolAnnouncements": "Anuncios de la escuela",
+      "noAnnouncementsYet": "Aún no hay anuncios",
+      "upcomingSchoolEvents": "Próximos eventos escolares",
+      "noUpcomingEvents": "No hay eventos próximos",
+      "fallbackChildName": "Hijo/a"
+    },
+    "teacherDashboard": {
+      "goodDay": "Buen día, {name}",
+      "teaching": "Impartiendo {classes}",
+      "teachingDayAtAGlance": "Tu jornada docente de un vistazo.",
+      "aiLessonPlanner": "Planificador de clases con IA",
+      "myClasses": "Mis clases",
+      "subjectSlots": "{count, plural, one {# bloque de asignatura} other {# bloques de asignaturas}}",
+      "myStudents": "Mis estudiantes",
+      "presentToday": "Presentes hoy",
+      "markedSoFar": "marcados hasta ahora",
+      "noRegisterYetToday": "aún no hay registro hoy",
+      "toGrade": "Por calificar",
+      "submissionsWaiting": "entregas pendientes",
+      "todaysPeriods": "Periodos de hoy",
+      "noPeriodsToday": "No hay periodos hoy",
+      "goodDayForMarking": "Un buen día para calificar y planificar.",
+      "myAssignments": "Mis trabajos",
+      "title": "Título",
+      "class": "Clase",
+      "due": "Vence",
+      "ungraded": "Sin calificar",
+      "waiting": "{count} pendientes",
+      "noAssignmentsYet": "Aún no hay trabajos",
+      "createAssignmentsHint": "Crea trabajos y aparecerán aquí con el progreso de calificación.",
+      "aiTeachingTools": "Herramientas de enseñanza con IA",
+      "open": "Abrir",
+      "aiTools": [
+        {
+          "name": "Planificador de clases con IA",
+          "desc": "Un plan de clase completo a partir de una sola frase"
+        },
+        {
+          "name": "Generador de exámenes con IA",
+          "desc": "Exámenes con esquemas de calificación"
+        },
+        {
+          "name": "Redactor de informes con IA",
+          "desc": "Notas y calificaciones → comentarios pulidos"
+        }
+      ]
+    },
+    "principalDashboard": {
+      "schoolOverview": "Resumen de la escuela",
+      "subtitle": "{schoolName} · toda la escuela, de un vistazo.",
+      "studentsEnrolled": "Estudiantes matriculados",
+      "staff": "Personal",
+      "attendance30d": "Asistencia (30d)",
+      "feesCollected": "Cuotas cobradas",
+      "collectedOfInvoiced": "{collected} de {invoiced}",
+      "attendanceTrend30d": "Tendencia de asistencia — últimos 30 días",
+      "noAttendanceRecordedYet": "Aún no se ha registrado asistencia",
+      "openFlags": "Alertas abiertas",
+      "disciplineIncidents": "Incidentes disciplinarios",
+      "wellbeingCases": "Casos de bienestar",
+      "highRiskCases": "Casos de alto riesgo",
+      "studentsNeedingAttention": "Estudiantes que necesitan atención — asistencia por debajo del 75%",
+      "student": "Estudiante",
+      "attendance": "Asistencia",
+      "daysRecorded": "Días registrados",
+      "status": "Estado",
+      "noAtRiskStudents": "No hay estudiantes en riesgo",
+      "atRiskHint": "Los estudiantes con asistencia por debajo del 75% aparecerán aquí automáticamente.",
+      "fallbackStudentName": "Estudiante"
+    },
+    "welcomeBanner": {
+      "dismiss": "Cerrar mensaje de bienvenida",
+      "welcomeToSchoolId": "Bienvenido a SchoolID",
+      "welcome": "Bienvenido, {firstName}",
+      "signedInAs": "Has iniciado sesión en <schoolName/> como <roleLabel/>.",
+      "yourSchoolId": "Tu SchoolID es <schoolidNumber/> — es tuyo de por vida.",
+      "gotIt": "Entendido",
+      "greetings": {
+        "student": {
+          "line": "Todo sobre tu vida escolar vive aquí — tu horario, tareas, resultados y tu identificación digital.",
+          "steps": [
+            "Ver tu carné de identidad",
+            "Pregunta al tutor de IA"
+          ]
+        },
+        "parent": {
+          "line": "Cada hijo, en un solo lugar. Toca a un hijo para ver asistencia, resultados y cuotas — y escribe a su profesor cuando quieras.",
+          "steps": [
+            "Escribir a un profesor",
+            "Leer noticias de la escuela"
+          ]
+        },
+        "teacher": {
+          "line": "Tus clases, tu registro y tu calificación — además de IA que escribe planes de clase y comentarios de informes por ti.",
+          "steps": [
+            "Pasar el registro de hoy",
+            "Planificar una clase con IA"
+          ]
+        },
+        "principal": {
+          "line": "Toda la escuela de un vistazo — matrícula, asistencia, cobro de cuotas y los estudiantes que necesitan atención primero.",
+          "steps": [
+            "Publicar un anuncio",
+            "Preguntar a la IA sobre tu escuela"
+          ]
+        },
+        "school_admin": {
+          "line": "Tú gestionas los registros de la escuela. Empieza configurando el año, luego incorpora a tu personal.",
+          "steps": [
+            "Configurar el año escolar",
+            "Añadir estudiantes y personal"
+          ]
+        },
+        "finance": {
+          "line": "Cuotas, facturas y cobros — ve exactamente qué ha entrado y qué sigue pendiente.",
+          "steps": [
+            "Anunciar un recordatorio de cuotas"
+          ]
+        },
+        "librarian": {
+          "line": "Tu catálogo, préstamos y libros atrasados — con cada usuario verificado por su SchoolID.",
+          "steps": [
+            "Ver tu SchoolID"
+          ]
+        },
+        "transport": {
+          "line": "Tus rutas, paradas y listas de recogida — para que cada niño esté contabilizado.",
+          "steps": [
+            "Ver tu SchoolID"
+          ]
+        },
+        "security": {
+          "line": "La puerta es tuya. Escanea cualquier QR de SchoolID para verificar quién es una persona antes de que entre.",
+          "steps": [
+            "Verificar un SchoolID"
+          ]
+        },
+        "counselor": {
+          "line": "Tu lista de casos de bienestar — visible solo para ti y el director, y para nadie más.",
+          "steps": [
+            "Obtener información de riesgo con IA"
+          ]
+        },
+        "registrar": {
+          "line": "Admisiones, certificados y exalumnos — el registro oficial de la escuela.",
+          "steps": [
+            "Añadir estudiantes",
+            "Configurar el año"
+          ]
+        },
+        "super_admin": {
+          "line": "Cada escuela, suscripción y registro de auditoría en la plataforma SchoolID.",
+          "steps": [
+            "Ver la identificación de la plataforma"
+          ]
+        }
+      }
+    },
+    "idCard": {
+      "identityCard": "Carné de identidad de {roleLabel}",
+      "fullyVerified": "Totalmente verificado",
+      "verified": "Verificado",
+      "unverified": "Sin verificar",
+      "scanQrToVerify": "Escanea el QR para verificar la identidad"
+    },
+    "idPage": {
+      "title": "Mi SchoolID",
+      "subtitle": "Tu identidad digital verificada. Muéstrala en la puerta, la biblioteca, donde sea.",
+      "fallbackUserName": "Usuario",
+      "upgradeToFullVerification": "Mejorar a verificación completa",
+      "verifyDocumentBlurb": "Verifica un documento oficial para obtener el nivel de confianza más alto en tu SchoolID — se muestra en cada escaneo de tu tarjeta.",
+      "howItWorks": "Cómo funciona tu SchoolID",
+      "point1": "<bold>Cualquiera puede verificar, nadie puede suplantar.</bold> El QR abre una página pública que muestra solo tu nombre, foto, función y estado de verificación — nunca tus registros. Los oficiales de seguridad lo escanean en la puerta.",
+      "point2": "<bold>Tu número es tuyo de por vida.</bold> {schoolidNumber} nunca se reemite. Cambia de escuela, gradúate, vuelve como profesor — tu identidad e historial permanecen contigo.",
+      "point3": "<bold>Diseñado para convertirse en tu identificación de ciudadano.</bold> Después de graduarte, tu SchoolID puede migrar a una identificación de ciudadano de por vida — y <bold>solo con tu consentimiento explícito</bold>, controlando exactamente qué información se traslada.",
+      "point4": "<bold>Si tu tarjeta se filtra, renuévala.</bold> El token QR puede regenerarlo el administrador de tu escuela sin cambiar tu número de SchoolID."
+    },
+    "adminDashboard": {
+      "title": "Administración",
+      "noYear": "Sin año académico actual",
+      "noTerm": "sin trimestre actual",
+      "students": "Estudiantes",
+      "parents": "Padres",
+      "staff": "Personal",
+      "classes": "Clases",
+      "subjects": "Asignaturas",
+      "enrollTitle": "Inscribir estudiantes y personal",
+      "instantSchoolId": "SchoolID emitido al instante",
+      "enrollBody": "Añade estudiantes uno a uno o en lote, registra a los padres y vincula familias, y añade profesores y personal — cada persona recibe un SchoolID verificado automáticamente.",
+      "staffDirectory": "Directorio del personal",
+      "colName": "Nombre",
+      "colRole": "Función",
+      "colSchoolId": "SchoolID",
+      "colVerification": "Verificación",
+      "noStaff": "Aún no hay personal",
+      "noStaffHint": "Añade profesores y personal para emitir sus SchoolID.",
+      "recentAdmissions": "Admisiones recientes",
+      "noApplications": "No hay solicitudes",
+      "enabledModules": "Módulos activados",
+      "enabledModulesHint": "Los módulos pueden activarse o desactivarse por escuela — las funciones se ocultan al instante en todos los paneles."
+    },
+    "financeDashboard": {
+      "title": "Finanzas",
+      "subtitle": "Cobro de cuotas para {schoolName}.",
+      "invoiced": "Facturado",
+      "invoicesSub": "{count} facturas",
+      "collected": "Cobrado",
+      "collectedSub": "{pct}% de lo facturado",
+      "outstanding": "Pendiente",
+      "overdueInvoices": "Facturas vencidas",
+      "collectionsChart": "Cobros — últimas 6 semanas",
+      "collectionRate": "Tasa de cobro",
+      "collectedOfInvoiced": "{collected} cobrado de {invoiced} facturado este trimestre.",
+      "outstandingBalances": "Saldos pendientes",
+      "colInvoice": "Factura",
+      "colStudent": "Estudiante",
+      "colDueDate": "Fecha de vencimiento",
+      "colBalance": "Saldo",
+      "colStatus": "Estado",
+      "noOutstanding": "Nada pendiente",
+      "noOutstandingHint": "Todas las facturas están pagadas en su totalidad. Excelente.",
+      "scholarships": "Becas",
+      "noScholarships": "No hay becas"
+    },
+    "registrarDashboard": {
+      "title": "Secretaría académica",
+      "subtitle": "Admisiones, certificados y exalumnos de {schoolName}.",
+      "pipeline": {
+        "pending": "Pendiente",
+        "review": "En revisión",
+        "interview": "Entrevista",
+        "admitted": "Admitido",
+        "rejected": "Rechazado"
+      },
+      "applications": "Solicitudes",
+      "awaitingAction": "Pendientes de acción",
+      "admitted": "Admitidos",
+      "alumni": "Exalumnos",
+      "admissionsPipeline": "Proceso de admisión",
+      "colApplicant": "Solicitante",
+      "colLevel": "Nivel",
+      "colGuardian": "Tutor",
+      "colSubmitted": "Enviado",
+      "colStatus": "Estado",
+      "noApplications": "Aún no hay solicitudes",
+      "certificatesIssued": "Certificados emitidos",
+      "noCertificates": "No se han emitido certificados"
+    },
+    "superAdminDashboard": {
+      "title": "Control de la plataforma",
+      "subtitle": "Todas las escuelas, suscripciones y registro de auditoría en SchoolID.",
+      "schools": "Escuelas",
+      "activeIdentities": "Identidades activas",
+      "acrossAllSchools": "en todas las escuelas",
+      "payingSubscriptions": "Suscripciones de pago",
+      "onTrial": "{count} en prueba",
+      "pastDue": "Vencidas",
+      "colSchool": "Escuela",
+      "colType": "Tipo",
+      "colLocation": "Ubicación",
+      "colPlan": "Plan",
+      "colBilling": "Facturación",
+      "colJoined": "Fecha de alta",
+      "noSchools": "Aún no hay escuelas",
+      "noSchoolsHint": "Las escuelas aparecen aquí en cuanto se registran.",
+      "auditFeed": "Registro de auditoría de la plataforma",
+      "platformFallback": "Plataforma",
+      "noAudit": "Aún no hay eventos de auditoría",
+      "noAuditHint": "Las acciones privilegiadas en todos los inquilinos se registran aquí, de forma permanente."
+    },
+    "librarianDashboard": {
+      "title": "Biblioteca",
+      "subtitle": "Catálogo y préstamos de {schoolName}.",
+      "titles": "Títulos",
+      "copiesSub": "{count} ejemplares",
+      "booksOut": "Libros prestados",
+      "overdue": "Atrasados",
+      "finesOwed": "Multas adeudadas",
+      "activeLoans": "Préstamos activos",
+      "colBook": "Libro",
+      "colBorrower": "Prestatario",
+      "colDue": "Vencimiento",
+      "colFine": "Multa",
+      "colStatus": "Estado",
+      "noBooksOut": "No hay libros prestados",
+      "noBooksOutHint": "Los préstamos aparecerán aquí cuando se presten libros.",
+      "catalogue": "Catálogo",
+      "colTitle": "Título",
+      "colAuthor": "Autor",
+      "colCategory": "Categoría",
+      "colShelf": "Estante",
+      "colAvailable": "Disponibles",
+      "catalogueEmpty": "El catálogo está vacío",
+      "catalogueEmptyHint": "Añade tus primeros libros para empezar a prestar.",
+      "outOfStock": "Sin existencias",
+      "allInStock": "Todos los títulos disponibles"
+    },
+    "securityDashboard": {
+      "title": "Puesto de seguridad",
+      "subtitle": "Actividad en la puerta y gestión de visitantes de {schoolName}.",
+      "visitorsOnSite": "Visitantes en el lugar",
+      "notYetCheckedOut": "aún sin registrar salida",
+      "gateEntriesToday": "Entradas por la puerta hoy",
+      "qrScansToday": "Escaneos QR hoy",
+      "verifyPanel": "Verificar un SchoolID",
+      "visitorLog": "Registro de visitantes",
+      "colVisitor": "Visitante",
+      "colPurpose": "Motivo",
+      "colBadge": "Credencial",
+      "colStatus": "Estado",
+      "host": "Anfitrión: {name}",
+      "checkedOut": "salida registrada",
+      "onSite": "en el lugar",
+      "noVisitors": "No hay visitantes registrados",
+      "gateActivityToday": "Actividad en la puerta — hoy",
+      "colPerson": "Persona",
+      "colSchoolId": "SchoolID",
+      "colGate": "Puerta",
+      "colTime": "Hora",
+      "noScansToday": "No hay escaneos hoy",
+      "noScansTodayHint": "Los escaneos QR de la puerta aparecerán aquí en tiempo real."
+    },
+    "transportDashboard": {
+      "title": "Transporte",
+      "subtitle": "Rutas, paradas y listas de recogida de {schoolName}.",
+      "routes": "Rutas",
+      "stops": "Paradas",
+      "studentsOnTransport": "Estudiantes en transporte",
+      "noVehicle": "sin vehículo",
+      "driver": "Conductor",
+      "unassigned": "Sin asignar",
+      "studentsCount": "{count} estudiantes",
+      "pickup": "Recogida",
+      "dropoff": "Entrega",
+      "pickupManifest": "Lista de recogida",
+      "studentFallback": "Estudiante",
+      "noStudentsAssigned": "No hay estudiantes asignados",
+      "noRoutes": "Aún no hay rutas",
+      "noRoutesHint": "Crea rutas y paradas para gestionar el transporte escolar."
+    },
+    "counselorDashboard": {
+      "title": "Casos de bienestar",
+      "restricted": "Restringido — visible solo para orientadores y el director.",
+      "openCases": "Casos abiertos",
+      "highRisk": "Riesgo alto",
+      "resolved": "Resueltos",
+      "cases": "Casos",
+      "studentFallback": "Estudiante",
+      "opened": "Abierto el {date}",
+      "noCases": "No hay casos de bienestar",
+      "noCasesHint": "Los casos que abras solo son visibles para ti y el director."
+    },
+    "setupPage": {
+      "title": "Configuración de la escuela",
+      "subtitle": "Construye tu año escolar: años académicos, trimestres, asignaturas, clases y quién enseña qué."
+    },
+    "schoolSetup": {
+      "tabs": {
+        "years": "Años académicos",
+        "terms": "Trimestres",
+        "subjects": "Asignaturas",
+        "classes": "Clases",
+        "teaching": "Quién enseña qué"
+      },
+      "added": "{label} añadido.",
+      "updated": "Actualizado.",
+      "makeCurrent": "Marcar como actual",
+      "current": "actual",
+      "add": "Añadir",
+      "startsLabel": "Inicio",
+      "endsLabel": "Fin",
+      "teacherFallback": "Profesor",
+      "years": {
+        "title": "Años académicos",
+        "hint": "El año escolar, p. ej. 2026/2027. Marca uno como actual.",
+        "nameLabel": "Nombre",
+        "empty": "Aún no hay años académicos",
+        "entityLabel": "Año académico"
+      },
+      "terms": {
+        "title": "Trimestres",
+        "hint": "Los trimestres están dentro de un año académico — Primero, Segundo, Tercero.",
+        "createYearFirst": "Crea primero un año académico.",
+        "academicYearLabel": "Año académico",
+        "nameLabel": "Nombre del trimestre",
+        "empty": "Aún no hay trimestres",
+        "entityLabel": "Trimestre"
+      },
+      "subjects": {
+        "title": "Asignaturas",
+        "hint": "Todo lo que se enseña en la escuela — Matemáticas, Inglés, Ciencias Básicas…",
+        "nameLabel": "Asignatura",
+        "codeLabel": "Código (opcional)",
+        "empty": "Aún no hay asignaturas",
+        "entityLabel": "Asignatura"
+      },
+      "classes": {
+        "title": "Clases",
+        "hint": "Cada clase pertenece a un año académico y puede tener un tutor.",
+        "createYearFirst": "Crea primero un año académico.",
+        "nameLabel": "Nombre de la clase",
+        "levelLabel": "Nivel (opcional)",
+        "homeroomTeacherLabel": "Tutor de la clase",
+        "noneOption": "— ninguno —",
+        "empty": "Aún no hay clases",
+        "entityLabel": "Clase"
+      },
+      "teaching": {
+        "title": "Quién enseña qué",
+        "hint": "Asigna una asignatura y un profesor a una clase. Esto es lo que pone las clases en el registro de un profesor.",
+        "createClassAndSubjectFirst": "Crea al menos una clase y una asignatura primero.",
+        "classLabel": "Clase",
+        "subjectLabel": "Asignatura",
+        "teacherLabel": "Profesor",
+        "unassignedOption": "— sin asignar —",
+        "unassignedFallback": "sin asignar",
+        "empty": "Nada asignado todavía",
+        "entityLabel": "Asignación docente"
+      }
+    },
+    "attendancePage": {
+      "title": "Tomar el registro",
+      "subtitle": "Marca la asistencia de hoy — los padres la ven en el momento en que guardas."
+    },
+    "attendanceRegister": {
+      "status": {
+        "present": "Presente",
+        "late": "Tarde",
+        "absent": "Ausente",
+        "excused": "Justificado"
+      },
+      "defaultStudentName": "Estudiante",
+      "alreadyTakenNotice": "El registro ya fue tomado para esta fecha — se muestra lo guardado. Cambia algo y guarda de nuevo.",
+      "savedNotice": "Registro guardado — {count} estudiantes marcados para el {date}.",
+      "noClassesMessage": "No tienes clases asignadas",
+      "noClassesHint": "Pide a tu administrador que te asigne una clase antes de tomar un registro.",
+      "classLabel": "Clase",
+      "dateLabel": "Fecha",
+      "saveRegister": "Guardar registro",
+      "markAll": "Marcar todos:",
+      "statusForStudent": "{status} — {name}",
+      "noStudentsMessage": "No hay estudiantes inscritos en esta clase",
+      "noStudentsHint": "Inscribe estudiantes primero, luego sus nombres aparecerán aquí."
+    },
+    "gradebookPage": {
+      "title": "Calificaciones",
+      "subtitle": "Ingresa las notas de los exámenes. Las calificaciones se calculan por ti y las boletas se actualizan automáticamente."
+    },
+    "gradebook": {
+      "defaultStudentName": "Estudiante",
+      "alreadyRecordedNotice": "Ya hay notas registradas para este examen y materia — edítalas y guarda de nuevo para actualizarlas.",
+      "examCreatedNotice": "Examen \"{name}\" creado — ingresa las notas abajo.",
+      "errors": {
+        "chooseExamFirst": "Elige o crea un examen primero.",
+        "enterAtLeastOneMark": "Ingresa al menos una nota antes de guardar.",
+        "invalidMark": "\"{raw}\" no es una nota válida para {name} — debe estar entre 0 y {max}.",
+        "examNoLongerExists": "Ese examen ya no existe."
+      },
+      "savedMarksNotice": "{count, plural, one {Se guardó # nota} other {Se guardaron # notas}}. Las boletas las recogerán automáticamente.",
+      "noClassesOrSubjectsMessage": "Aún no hay clases ni materias",
+      "noClassesOrSubjectsHint": "Configura clases y materias en Configuración de la escuela antes de ingresar notas.",
+      "examLabel": "Examen",
+      "noneYet": "— ninguno aún —",
+      "classLabel": "Clase",
+      "subjectLabel": "Materia",
+      "totalMarksLabel": "Puntaje total",
+      "newExamNameLabel": "Nombre del nuevo examen",
+      "newExamNamePlaceholder": "p. ej. Examen de fin de trimestre",
+      "termLabel": "Trimestre",
+      "create": "Crear",
+      "newExam": "Nuevo examen",
+      "enteredCount": "<entered>{count}</entered> de {total} notas ingresadas",
+      "saveMarks": "Guardar notas",
+      "markForStudent": "Nota de {name} sobre {max}",
+      "noStudentsMessage": "No hay estudiantes inscritos en esta clase",
+      "noStudentsHint": "Inscribe estudiantes primero y aparecerán aquí."
+    },
+    "termSelect": {
+      "chooseTerm": "Elegir trimestre"
+    },
+    "printButton": {
+      "print": "Imprimir"
+    },
+    "reportCardComments": {
+      "comments": "Comentarios",
+      "publishedToFamily": "Publicado para la familia",
+      "notYetPublished": "Aún no publicado",
+      "teacherCommentLabel": "Comentario del profesor",
+      "draftWithAi": "Redactar con IA",
+      "teacherCommentPlaceholder": "¿Cómo le fue a este estudiante este trimestre? Fortalezas y algo en qué trabajar.",
+      "principalCommentLabel": "Comentario del director",
+      "principalCommentPlaceholder": "Opcional — una palabra final del director.",
+      "publishedNotice": "Publicado — el estudiante y sus padres ya pueden ver esta boleta.",
+      "savedUnpublishedNotice": "Guardado. No será visible para la familia hasta que lo publiques.",
+      "aiDraftedNotice": "Borrador redactado por IA — revísalo y edítalo antes de guardar.",
+      "errors": {
+        "couldNotDraft": "No se pudo redactar un comentario."
+      },
+      "saveDraft": "Guardar borrador",
+      "unpublish": "Despublicar",
+      "publishToFamily": "Publicar para la familia"
+    },
+    "reportCardPage": {
+      "noTermsMessage": "Aún no hay trimestres configurados",
+      "noTermsHint": "Crea un año académico y trimestres en Configuración de la escuela primero.",
+      "backToDashboard": "Volver al panel",
+      "notPublishedMessage": "Boleta aún no publicada",
+      "notPublishedHint": "Los resultados de {term} aparecerán aquí una vez que la escuela los publique.",
+      "defaultStudentName": "Estudiante",
+      "backToStudent": "Volver al estudiante",
+      "reportCardHeading": "Boleta de calificaciones · {term} {year}",
+      "termAverage": "Promedio del trimestre",
+      "gradeSub": "Calificación {letter} · {remark}",
+      "noResultsYet": "sin resultados aún",
+      "classPosition": "Posición en la clase",
+      "outOf": "de {count}",
+      "attendance": "Asistencia",
+      "daysOf": "{present} de {total} días",
+      "nothingRecorded": "nada registrado",
+      "subjects": "Materias",
+      "satThisTerm": "cursadas este trimestre",
+      "subjectResults": "Resultados por materia",
+      "subject": "Materia",
+      "exam": "Examen",
+      "score": "Puntaje",
+      "grade": "Calificación",
+      "remark": "Observación",
+      "noResultsMessage": "No hay resultados registrados para este trimestre",
+      "noResultsHint": "Las notas ingresadas en el libro de calificaciones aparecen aquí automáticamente.",
+      "classTeacher": "Profesor de clase",
+      "principal": "Director",
+      "issuedBy": "Emitido por {school} vía SchoolID · {date}",
+      "theirQr": "su código QR",
+      "verifyHint": "Verifica a este estudiante en schools-id.com/verify/{qrPlaceholder}"
+    },
+    "childProfilePage": {
+      "defaultStudentName": "Estudiante",
+      "notEnrolled": "No inscrito",
+      "backToDashboard": "Volver al panel",
+      "reportCard": "Boleta de calificaciones",
+      "attendance": "asistencia",
+      "daysRecorded": "{count} días registrados",
+      "daysAbsent": "Días de ausencia",
+      "lateCount": "{count} tarde(s)",
+      "averageScore": "Promedio",
+      "resultsCount": "{count} resultados",
+      "feesOutstanding": "Cuotas pendientes",
+      "attendanceTrendByWeek": "Tendencia de asistencia — por semana",
+      "noAttendanceYet": "Aún no hay asistencia registrada",
+      "recentDays": "Días recientes",
+      "nothingRecorded": "Nada registrado",
+      "results": "Resultados",
+      "subject": "Materia",
+      "score": "Puntaje",
+      "grade": "Calificación",
+      "remark": "Observación",
+      "noResultsPublished": "Aún no hay resultados publicados",
+      "fees": "Cuotas",
+      "amountDue": "{amount} pendiente",
+      "byDate": "antes del {date}",
+      "noInvoices": "Sin facturas",
+      "conduct": "Conducta",
+      "noIncidents": "Sin incidentes — todo bien"
+    },
+    "feesPage": {
+      "title": "Cuotas escolares",
+      "subtitle": "Estados de cuenta, pago en línea y recibos.",
+      "backToDashboard": "Volver al panel",
+      "noFeeAccount": "No hay cuenta de cuotas que mostrar",
+      "noFeeAccountHint": "Las cuotas aparecerán aquí en cuanto tu hijo esté vinculado a tu cuenta. Pide a la secretaría que te vincule.",
+      "demoSchoolNotice": "Esta es una escuela de demostración, por lo que el pago en línea está desactivado y no se puede cobrar ninguna tarjeta aquí. Todo lo demás en esta página funciona exactamente igual que en una escuela real.",
+      "offlineNotice": "El pago en línea aún no está activado para esta escuela, por lo que los estados de cuenta son de solo lectura. Las cuotas aún pueden pagarse en la tesorería y ser registradas por el departamento de finanzas.",
+      "defaultStudentName": "Estudiante",
+      "invoiceCount": "{count, plural, one {# factura} other {# facturas}} en esta cuenta",
+      "outstanding": "Pendiente",
+      "overdueCount": "{count, plural, one {# vencida} other {# vencidas}}",
+      "statement": "Estado de cuenta",
+      "paid": "Pagada",
+      "overdue": "Vencida",
+      "statusLabels": {
+        "draft": "Borrador",
+        "sent": "Enviada",
+        "partial": "Pago parcial",
+        "paid": "Pagada",
+        "overdue": "Vencida",
+        "void": "Anulada"
+      },
+      "issuedDue": "Emitida {issued} · vence {due}",
+      "paidSoFar": "{amount} pagado hasta ahora",
+      "pendingConfirmation": "Hay un pago de esta factura pendiente de confirmación — el saldo se actualizará en cuanto se confirme.",
+      "ofTotal": "de {total}",
+      "paymentHistory": "Historial de pagos",
+      "colDate": "Fecha",
+      "colStudent": "Estudiante",
+      "colAmount": "Monto",
+      "colMethod": "Método",
+      "colStatus": "Estado",
+      "colReceipt": "Recibo",
+      "paymentMethods": {
+        "card": "Tarjeta",
+        "bank_transfer": "Transferencia bancaria",
+        "cash": "Efectivo",
+        "paystack": "Paystack",
+        "pos": "Terminal POS",
+        "other": "Otro"
+      },
+      "paymentStatusLabels": {
+        "confirmed": "Confirmado",
+        "pending": "Pendiente",
+        "failed": "Fallido",
+        "refunded": "Reembolsado"
+      },
+      "noPayments": "Aún no hay pagos",
+      "noPaymentsHint": "Los pagos y sus recibos aparecerán aquí en cuanto se confirmen."
+    },
+    "feesReturnPage": {
+      "noReferenceTitle": "No hay referencia de pago",
+      "noReferenceMessage": "No pudimos identificar qué pago estabas realizando. No se ha cobrado dos veces — revisa el historial de pagos antes de volver a intentarlo.",
+      "couldNotConfirmTitle": "No pudimos confirmar ese pago",
+      "stillProcessingTitle": "El pago sigue procesándose",
+      "stillProcessingMessage": "Tu banco aún no ha terminado de confirmar este pago. Aparecerá en el historial de pagos en cuanto se confirme — no necesitas pagar de nuevo.",
+      "failedTitle": "El pago no se completó",
+      "failedMessage": "No se cobró nada y el saldo no ha cambiado. Puedes intentarlo de nuevo desde la página de cuotas.",
+      "paymentReceivedTitle": "Pago recibido",
+      "alreadyConfirmed": "Este pago ya había sido confirmado — no se te ha cobrado dos veces.",
+      "thanksBalanceUpdated": "Gracias. El saldo ha sido actualizado.",
+      "amount": "Monto",
+      "invoice": "Factura",
+      "student": "Estudiante",
+      "receiptNumber": "Número de recibo",
+      "beingIssued": "en proceso de emisión",
+      "downloadReceipt": "Descargar recibo",
+      "backToFees": "Volver a cuotas"
+    },
+    "payButton": {
+      "payAmount": "Pagar {currency} {amount}",
+      "payPart": "Pagar una parte",
+      "amountInputLabel": "Monto a pagar en {currency}",
+      "payThisAmount": "Pagar este monto",
+      "minimumAndBalance": "Mínimo {currency} {min} · saldo {currency} {balance}",
+      "balance": "Saldo {currency} {amount}",
+      "checkoutFailed": "El pago falló ({status}).",
+      "unreachable": "No se pudo conectar con el servicio de pago. Inténtalo de nuevo."
+    },
+    "messagesPage": {
+      "title": "Mensajes",
+      "subtitle": "Conversaciones privadas entre profesores, padres y personal."
+    },
+    "announcementsPage": {
+      "title": "Anuncios",
+      "subtitle": "Noticias de toda la escuela, avisos de clase y alertas de emergencia."
+    },
+    "messenger": {
+      "conversations": "Conversaciones",
+      "new": "Nuevo",
+      "messageSomeone": "Enviar mensaje a alguien",
+      "choosePerson": "— elige una persona —",
+      "defaultMemberName": "Miembro",
+      "noConversations": "Aún no hay conversaciones",
+      "noConversationsHint": "Toca Nuevo para escribirle a un profesor o padre.",
+      "back": "Atrás",
+      "writeMessage": "Escribe un mensaje…",
+      "messageLabel": "Mensaje",
+      "send": "Enviar",
+      "pickConversation": "Elige una conversación",
+      "pickConversationHint": "O inicia una nueva."
+    },
+    "announcements": {
+      "publishHeading": "Publicar un anuncio",
+      "titleLabel": "Título",
+      "titlePlaceholder": "p. ej. Reunión de la AMPA — sábado 9am",
+      "messageLabel": "Mensaje",
+      "messagePlaceholder": "¿Qué quieres que todos sepan?",
+      "audienceLabel": "¿Quién debería ver esto?",
+      "limitToClassLabel": "Limitar a una sola clase (opcional)",
+      "wholeSchool": "Toda la escuela",
+      "emergencyAlert": "Alerta de emergencia",
+      "emergencyNote": "Esto se enviará por correo electrónico a todos los que dirigiste arriba, además de aparecer en la app.",
+      "ordinaryNote": "Los anuncios ordinarios solo aparecen en la app. Marca Alerta de emergencia para enviarlos también por correo a las personas que dirigiste.",
+      "sendEmergencyAlert": "Enviar alerta de emergencia",
+      "publishAnnouncement": "Publicar anuncio",
+      "publishedOk": "Anuncio publicado. Ya está en el feed de todos los que dirigiste.",
+      "emergencyPublishedSending": "Alerta de emergencia publicada. Enviando correos…",
+      "emergencyPublishedVisible": "Alerta de emergencia publicada y visible en la app.",
+      "notEmailedPrefix": "NO se envió por correo: {reason}",
+      "serverReturned": "el servidor respondió {status}",
+      "noEmailAddress": "Nadie de los destinatarios tiene un correo electrónico registrado, así que no se envió ningún correo.",
+      "emailedTo": "{count, plural, one {Alerta de emergencia publicada y enviada por correo a # persona.} other {Alerta de emergencia publicada y enviada por correo a # personas.}}",
+      "someFailed": "{count, plural, one {# no se pudo entregar.} other {# no se pudieron entregar.}}",
+      "notEmailedUnreachable": "NO se envió por correo — no se pudo contactar al servicio de alertas.",
+      "noAnnouncements": "Aún no hay anuncios",
+      "noAnnouncementsHintPublisher": "Publica el primero arriba.",
+      "noAnnouncementsHintReader": "Las noticias de la escuela aparecerán aquí."
+    },
+    "verifyIdentity": {
+      "docTypes": {
+        "national_id": "Cédula de identidad nacional",
+        "passport": "Pasaporte",
+        "drivers_licence": "Licencia de conducir",
+        "identity": "Otro documento de identidad"
+      },
+      "countries": {
+        "NG": "Nigeria",
+        "ZA": "Sudáfrica",
+        "GH": "Ghana",
+        "KE": "Kenia",
+        "EG": "Egipto",
+        "ET": "Etiopía",
+        "TZ": "Tanzania",
+        "UG": "Uganda",
+        "RW": "Ruanda",
+        "SN": "Senegal",
+        "CI": "Costa de Marfil",
+        "CM": "Camerún",
+        "ZM": "Zambia",
+        "ZW": "Zimbabue",
+        "BW": "Botsuana",
+        "NA": "Namibia",
+        "MA": "Marruecos",
+        "DZ": "Argelia",
+        "TN": "Túnez",
+        "US": "Estados Unidos",
+        "GB": "Reino Unido"
+      },
+      "verificationFailed": "La verificación falló.",
+      "couldNotCheckStatus": "No se pudo comprobar el estado.",
+      "somethingWentWrong": "Algo salió mal.",
+      "verifiedBanner": "Documento verificado — tu SchoolID ahora tiene el nivel de confianza más alto.",
+      "manualReview": "Tus documentos están con un revisor humano.",
+      "inProgress": "Verificación en curso — normalmente tarda unos minutos.",
+      "checkStatus": "Comprobar estado",
+      "rejectedNotice": "La verificación no pasó. Vuelve a tomar ambas fotos con buena luz e inténtalo de nuevo.",
+      "documentTypeLabel": "Tipo de documento",
+      "issuingCountryLabel": "País emisor",
+      "selfieAdded": "✓ Selfie añadida",
+      "takeSelfie": "Tomar una selfie",
+      "documentAdded": "✓ Documento añadido",
+      "photoOfDocument": "Foto de tu documento",
+      "verifyMyIdentity": "Verificar mi identidad",
+      "disclaimer": "Verificado contra registros oficiales por IDVero, la infraestructura de identidad de Agodi. Las fotos solo se usan para esta verificación."
+    },
+    "studentsPage": {
+      "title": "Estudiantes y padres",
+      "subtitle": "Inscribe estudiantes, añade padres y vincula familias. A cada persona añadida se le emite un SchoolID verificado."
+    },
+    "studentManager": {
+      "tabs": {
+        "list": "Estudiantes",
+        "add": "Añadir estudiante",
+        "bulk": "Añadir en lote",
+        "parent": "Padres",
+        "staff": "Personal y profesores"
+      },
+      "enterNewClassName": "Escribe un nombre para la nueva clase",
+      "setupAcademicYearFirst": "Configura primero un año académico, en Configuración de la escuela → Años académicos",
+      "couldNotCreateClass": "No se pudo crear la clase",
+      "couldNotCreatePerson": "No se pudo crear el registro de la persona",
+      "couldNotCreateProfile": "No se pudo crear el perfil",
+      "studentCreatedNotEnrolled": "El estudiante fue creado pero no inscrito: {reason}",
+      "defaultStudentName": "Estudiante",
+      "defaultParentName": "Padre/madre",
+      "defaultStaffName": "Personal",
+      "notEnrolled": "no inscrito",
+      "failed": "Falló",
+      "studentAddedOk": "{name} añadido y con SchoolID emitido.",
+      "studentsAddedCount": "{count, plural, one {# estudiante añadido} other {# estudiantes añadidos}}",
+      "studentsFailedCount": "{count, plural, one {# falló} other {# fallaron}}",
+      "staffAddedOk": "{name} añadido como {role}. Iniciará sesión con {email} y su perfil se vinculará automáticamente.",
+      "theirEmail": "su correo electrónico",
+      "parentAddedOk": "{name} añadido como padre/madre.",
+      "parentLinkedOk": "Padre/madre vinculado al hijo.",
+      "colStudent": "Estudiante",
+      "colSchoolId": "SchoolID",
+      "colClass": "Clase",
+      "colEmail": "Correo electrónico",
+      "colStatus": "Estado",
+      "noStudents": "Aún no hay estudiantes",
+      "noStudentsHint": "Usa 'Añadir estudiante' para uno, o 'Añadir en lote' para pegar toda una clase a la vez.",
+      "addStaffHeading": "Añadir un miembro del personal",
+      "fullNameLabel": "Nombre completo",
+      "fullNamePlaceholderStaff": "p. ej. David Adekunle",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholderStaff": "profesor@escuela.edu",
+      "roleLabel": "Rol",
+      "jobTitleLabel": "Cargo (opcional)",
+      "jobTitlePlaceholder": "Profesor de Matemáticas",
+      "staffEmailHint": "Indica el correo con el que iniciará sesión — cuando cree una cuenta con esa dirección, este perfil se vinculará a él automáticamente y abrirá el panel de su rol.",
+      "addStaffMember": "Añadir miembro del personal",
+      "colName": "Nombre",
+      "colRole": "Rol",
+      "noStaff": "Aún no hay personal",
+      "noStaffHint": "Añade primero a los profesores — se necesitan antes de poder asignar quién enseña qué.",
+      "fullNamePlaceholderStudent": "p. ej. Chidera Okafor",
+      "emailOptionalLabel": "Correo electrónico (opcional)",
+      "emailPlaceholderStudent": "estudiante@escuela.edu",
+      "classLabel": "Clase",
+      "createNewClass": "+ Crear nueva clase…",
+      "newClassNameLabel": "Nombre de la nueva clase",
+      "newClassNamePlaceholder": "p. ej. Preescolar, KG1, Preparatoria",
+      "studentIssueHint": "Al estudiante se le emite automáticamente un número de SchoolID y una tarjeta QR. Si proporcionas un correo, podrá iniciar sesión con él y su perfil se vinculará solo.",
+      "addStudent": "Añadir estudiante",
+      "enrollAllIntoClass": "Inscribir a todos en una clase",
+      "pasteStudentsLabel": "Pega los estudiantes — uno por línea",
+      "pasteFormatHint": "Formato: <code1>Nombre completo</code1> o <code2>Nombre completo, correo</code2>. Funciona directamente desde una columna de hoja de cálculo.",
+      "addNStudents": "{count, plural, =0 {Añadir estudiantes} one {Añadir # estudiante} other {Añadir # estudiantes}}",
+      "addParentHeading": "Añadir un padre/madre",
+      "fullNamePlaceholderParent": "p. ej. Nnamdi Okafor",
+      "emailPlaceholderParent": "padre@ejemplo.com",
+      "addParent": "Añadir padre/madre",
+      "linkParentHeading": "Vincular un padre/madre con un hijo",
+      "linkIntro": "Una vez vinculado, el padre/madre verá la asistencia, resultados y cuotas de ese hijo — y nada más.",
+      "parentLabel": "Padre/madre",
+      "choose": "— elige —",
+      "childLabel": "Hijo/a",
+      "relationshipLabel": "Relación",
+      "relationships": {
+        "parent": "Padre/madre",
+        "mother": "Madre",
+        "father": "Padre",
+        "guardian": "Tutor/a"
+      },
+      "link": "Vincular"
+    }
   },
   "verify": {
     "unavailableTitle": "Verificación no disponible",

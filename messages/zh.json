@@ -30,8 +30,16 @@
       "stagesLabel": "适用于每一个教育阶段"
     },
     "stages": [
-      "幼儿园", "小学", "中学", "学院", "大学",
-      "护理学校", "法律学院", "技术学院", "职业培训", "企业学院"
+      "幼儿园",
+      "小学",
+      "中学",
+      "学院",
+      "大学",
+      "护理学校",
+      "法律学院",
+      "技术学院",
+      "职业培训",
+      "企业学院"
     ],
     "problem": {
       "pill": "大多数学校目前的运作方式",
@@ -53,25 +61,41 @@
           "kicker": "面向学生",
           "title": "一位永不失去耐心的导师",
           "body": "他们的课程表、作业、成绩和数字身份都在一个应用里 — 当他们晚上九点遇到难题时，AI 导师会引导他们思考，而不是直接给出答案。",
-          "points": ["课程表、作业与成绩", "讲解式 AI 导师，而非直接给答案", "带二维码验证的数字身份证"]
+          "points": [
+            "课程表、作业与成绩",
+            "讲解式 AI 导师，而非直接给答案",
+            "带二维码验证的数字身份证"
+          ]
         },
         "teachers": {
           "kicker": "面向教师",
           "title": "三十秒完成点名",
           "body": "系统默认所有人出勤 — 只需点击例外情况并保存。之后让 AI 起草教案、试卷和成绩单评语，省去您晚饭后加班的时间。",
-          "points": ["一键点名", "成绩册与成绩单", "AI 教案规划、试卷生成与评语撰写"]
+          "points": [
+            "一键点名",
+            "成绩册与成绩单",
+            "AI 教案规划、试卷生成与评语撰写"
+          ]
         },
         "parents": {
           "kicker": "面向家长",
           "title": "所有孩子，一目了然",
           "body": "出勤记录一经标记即可查看。成绩一经发布即可获知。学费、余额与学校动态 — 还能直接联系老师，无需家长群。",
-          "points": ["所有孩子归于一个账户", "出勤、成绩与学费余额", "直接给老师发消息"]
+          "points": [
+            "所有孩子归于一个账户",
+            "出勤、成绩与学费余额",
+            "直接给老师发消息"
+          ]
         },
         "principals": {
           "kicker": "面向校长",
           "title": "全校情况，一览无余",
           "body": "招生、出勤趋势与学费收缴情况尽在一屏 — 还能在学期结束前及时发现出勤下滑的学生。",
-          "points": ["出勤与收缴趋势", "及时发现落后学生", "向 AI 询问关于本校的问题"]
+          "points": [
+            "出勤与收缴趋势",
+            "及时发现落后学生",
+            "向 AI 询问关于本校的问题"
+          ]
         }
       },
       "otherRolesLabel": "以及学校中的其他每一个角色",
@@ -95,12 +119,30 @@
       "title": "人工智能融入校园日常 — 而非附加功能。",
       "body": "每个角色都配有为其实际工作而设计的 AI。讲解式辅导而非直接给答案。几秒钟生成教案。听起来像老师亲自撰写的评语。并在学生掉队前及早发出预警。",
       "features": [
-        ["AI 导师", "循序渐进讲解 — 从不直接给出答案"],
-        ["AI 教案规划", "一句话生成完整、适合年级的教案"],
-        ["AI 试卷生成", "附带分节、分值与评分标准的试卷"],
-        ["AI 评语撰写", "将简单笔记和成绩转化为精致的成绩单评语"],
-        ["AI 风险预警", "及早发现出勤与成绩下滑"],
-        ["AI 校务分析", "用大白话向学校提问"]
+        [
+          "AI 导师",
+          "循序渐进讲解 — 从不直接给出答案"
+        ],
+        [
+          "AI 教案规划",
+          "一句话生成完整、适合年级的教案"
+        ],
+        [
+          "AI 试卷生成",
+          "附带分节、分值与评分标准的试卷"
+        ],
+        [
+          "AI 评语撰写",
+          "将简单笔记和成绩转化为精致的成绩单评语"
+        ],
+        [
+          "AI 风险预警",
+          "及早发现出勤与成绩下滑"
+        ],
+        [
+          "AI 校务分析",
+          "用大白话向学校提问"
+        ]
       ],
       "privacyNote": "AI 只能查看提问者本就有权查看的数据，且每份 AI 撰写的草稿都会被明确标注。"
     },
@@ -110,9 +152,18 @@
       "body1": "学生、家长、教师、司机、安保人员 — 每个人都会获得独一无二、可通过二维码验证的数字身份。校门扫描它，证书携带它，记录追随它。",
       "body2": "它的设计着眼于伴随一生：毕业后，SchoolID 可以延续为公民身份，具体携带哪些信息完全由本人自主同意决定。没有人需要从零开始。",
       "features": [
-        { "t": "扫码验证", "d": "任意手机摄像头，无需登录" },
-        { "t": "校门安保", "d": "实时记录进出" },
-        { "t": "可验证记录", "d": "证书与真实身份绑定" }
+        {
+          "t": "扫码验证",
+          "d": "任意手机摄像头，无需登录"
+        },
+        {
+          "t": "校门安保",
+          "d": "实时记录进出"
+        },
+        {
+          "t": "可验证记录",
+          "d": "证书与真实身份绑定"
+        }
       ]
     },
     "initiative": {
@@ -123,9 +174,18 @@
       "body1Suffix": "供学校在 2027 年前加入 SchoolID — 每所学校均可获得首学期免费、实地辅导，并为每位学生、教师和家长签发经过验证的数字身份。",
       "body2": "目标很简单：证明无论哪里的学校 — 不仅是资金充裕的学校 — 都能以全球资源最充足机构同等的技术水准运作。",
       "stats": [
-        { "s": "", "l": "开放名额" },
-        { "s": "", "l": "支持角色数" },
-        { "s": "学期免费", "l": "每所学校均可享受" }
+        {
+          "s": "",
+          "l": "开放名额"
+        },
+        {
+          "s": "",
+          "l": "支持角色数"
+        },
+        {
+          "s": "学期免费",
+          "l": "每所学校均可享受"
+        }
       ],
       "applyCta": "申请名额",
       "registerCta": "立即注册您的学校"
@@ -134,18 +194,54 @@
       "title": "学校运转所需的一切",
       "body": "学生档案、学习、财务、身份和沟通，集于一个系统之中。每所学校可按需开启或关闭各模块 — 从出勤管理起步，逐步扩展到完整的操作系统。",
       "items": [
-        { "name": "出勤管理", "desc": "一键点名，家长即时可见" },
-        { "name": "学业与考试", "desc": "成绩册、作业、成绩、成绩单" },
-        { "name": "学费与支付", "desc": "账单、分期、收据、欠费" },
-        { "name": "课程表与日历", "desc": "排课、活动、学期安排" },
-        { "name": "数字身份", "desc": "每人专属的已验证二维码身份证" },
-        { "name": "沟通交流", "desc": "通知公告、消息、紧急提醒" },
-        { "name": "图书馆", "desc": "目录、借阅、归还、罚款" },
-        { "name": "校车管理", "desc": "路线、站点、接送名单" },
-        { "name": "安全保卫", "desc": "访客登记、二维码门禁验证" },
-        { "name": "证书与校友", "desc": "可验证的荣誉与终身记录" },
-        { "name": "数据分析", "desc": "招生、表现、收缴情况" },
-        { "name": "无处不在的 AI", "desc": "辅导、教案、报告、及早预警" }
+        {
+          "name": "出勤管理",
+          "desc": "一键点名，家长即时可见"
+        },
+        {
+          "name": "学业与考试",
+          "desc": "成绩册、作业、成绩、成绩单"
+        },
+        {
+          "name": "学费与支付",
+          "desc": "账单、分期、收据、欠费"
+        },
+        {
+          "name": "课程表与日历",
+          "desc": "排课、活动、学期安排"
+        },
+        {
+          "name": "数字身份",
+          "desc": "每人专属的已验证二维码身份证"
+        },
+        {
+          "name": "沟通交流",
+          "desc": "通知公告、消息、紧急提醒"
+        },
+        {
+          "name": "图书馆",
+          "desc": "目录、借阅、归还、罚款"
+        },
+        {
+          "name": "校车管理",
+          "desc": "路线、站点、接送名单"
+        },
+        {
+          "name": "安全保卫",
+          "desc": "访客登记、二维码门禁验证"
+        },
+        {
+          "name": "证书与校友",
+          "desc": "可验证的荣誉与终身记录"
+        },
+        {
+          "name": "数据分析",
+          "desc": "招生、表现、收缴情况"
+        },
+        {
+          "name": "无处不在的 AI",
+          "desc": "辅导、教案、报告、及早预警"
+        }
       ],
       "badges": [
         "支持 154 种货币计费",
@@ -171,9 +267,19 @@
       "body": "几分钟内完成注册。本周就为第一个班级完成建档。当天就为每位学生签发经过验证的身份。",
       "deviceTitle": "在您的设备上获取 SchoolID",
       "deviceBody": "一个应用，服务学校里的每一个人。免费下载，首学期免费使用。",
-      "ios": { "title": "iPhone 与 iPad", "body": "可从 App Store 获取。" },
-      "other": { "title": "Android、Windows 与 Mac", "body": "直接从本页面安装 — 无需应用商店，无需排队下载。" },
-      "browser": { "title": "任意浏览器", "body": "无需安装任何东西。登录即可使用。", "cta": "打开 SchoolID" }
+      "ios": {
+        "title": "iPhone 与 iPad",
+        "body": "可从 App Store 获取。"
+      },
+      "other": {
+        "title": "Android、Windows 与 Mac",
+        "body": "直接从本页面安装 — 无需应用商店，无需排队下载。"
+      },
+      "browser": {
+        "title": "任意浏览器",
+        "body": "无需安装任何东西。登录即可使用。",
+        "cta": "打开 SchoolID"
+      }
     },
     "footer": {
       "tagline": "Agodi Technologies 出品",
@@ -235,20 +341,38 @@
           "name": "入门版",
           "price": "免费",
           "period": "首学期",
-          "features": ["最多 200 名学生", "出勤与学业管理", "数字身份证", "家长门户", "社区支持"],
+          "features": [
+            "最多 200 名学生",
+            "出勤与学业管理",
+            "数字身份证",
+            "家长门户",
+            "社区支持"
+          ],
           "cta": "免费开始"
         },
         "growth": {
           "name": "成长版",
           "period": "每名学生 / 每学期",
-          "features": ["学生数量不限", "包含所有模块（含学费与支付）", "包含 AI 功能", "WhatsApp 与短信附加功能", "优先支持"],
+          "features": [
+            "学生数量不限",
+            "包含所有模块（含学费与支付）",
+            "包含 AI 功能",
+            "WhatsApp 与短信附加功能",
+            "优先支持"
+          ],
           "cta": "选择成长版"
         },
         "enterprise": {
           "name": "企业版",
           "price": "定制报价",
           "period": "适用于大学与集团",
-          "features": ["自定义域名与品牌", "数据库隔离选项", "单点登录与高级合规", "入驻辅导与服务级别协议", "专属客户经理"],
+          "features": [
+            "自定义域名与品牌",
+            "数据库隔离选项",
+            "单点登录与高级合规",
+            "入驻辅导与服务级别协议",
+            "专属客户经理"
+          ],
           "cta": "联系我们"
         }
       }
@@ -270,8 +394,22 @@
       "optional": "（选填）",
       "messagePlaceholder": "您最希望了解哪些内容？",
       "select": "请选择…",
-      "roles": ["业主 / 创办人", "校长 / 负责人", "行政管理人员", "信息技术 / 技术负责人", "财务主管", "教师", "其他"],
-      "sizes": ["100 人以下", "100–300 人", "300–600 人", "600–1,000 人", "1,000 人以上"],
+      "roles": [
+        "业主 / 创办人",
+        "校长 / 负责人",
+        "行政管理人员",
+        "信息技术 / 技术负责人",
+        "财务主管",
+        "教师",
+        "其他"
+      ],
+      "sizes": [
+        "100 人以下",
+        "100–300 人",
+        "300–600 人",
+        "600–1,000 人",
+        "1,000 人以上"
+      ],
       "sending": "正在发送…",
       "submit": "申请我的演示",
       "privacyNote": "我们仅使用您的信息就 SchoolID 事宜与您联系。",
@@ -379,16 +517,46 @@
       },
       "s3": {
         "title": "3. 我们收集的信息",
-        "identity": { "h": "身份与联系信息", "p": "姓名、出生日期、性别、国籍、照片、电子邮箱地址和电话号码，均由学校录入。" },
-        "govId": { "h": "政府身份证件与已验证身份", "p": "部分学校会在招生或教职工背景审查过程中，选择核验个人的政府颁发身份证件（国民身份证、护照）或生物特征自拍比对。此项工作由我们的身份验证合作伙伴 <b>AfriID</b> 和 <b>IDVero</b> 执行，且仅在记录带有明确、单独跟踪的同意标记时才会进行。我们不会在后台静默进行身份或生物特征核验。" },
-        "schoolId": { "h": "学校签发的数字身份", "p": "用于校园内出勤、图书馆、交通和门禁验证的唯一 SchoolID 编号及二维码令牌。" },
-        "academic": { "h": "学业记录", "p": "出勤、作业、考试成绩、课程表以及班级/招生历史。" },
-        "financial": { "h": "财务记录", "p": "由学校财务人员记录的学费结构、账单和付款记录。当学校启用在线学费支付时，卡片和支付详情由持牌支付处理商直接处理 — SchoolID 不存储完整的卡号。" },
-        "library": { "h": "图书馆与交通记录", "p": "图书借阅与归还；校车路线、站点和接送名单。" },
-        "security": { "h": "安保与校园记录", "p": "由校园安保人员记录的访客登记及门禁出入日志。" },
-        "incident": { "h": "事件报告与心理健康记录", "p": "纪律/事件报告，以及 — 平台上最敏感的一类数据 — 心理健康与辅导个案记录。这类记录受到所有记录类型中最严格的访问控制：仅学校的辅导员和校长账户可以读取，且该限制在数据库层面强制执行，而不仅仅体现在应用界面上。" },
-        "comms": { "h": "沟通与 AI 助手使用情况", "p": "通过平台发送的应用内消息和通知。如果用户使用 SchoolID 的某项 AI 功能（辅导、教案规划、报告撰写等）与之对话，其消息内容、角色和学校名称会发送给我们的 AI 提供商 Anthropic 以生成回复。根据 Anthropic 的标准 API 条款，这些数据不会用于训练其模型。" },
-        "technical": { "h": "技术数据", "p": "标准服务器日志（IP 地址、设备/浏览器类型、时间戳）以及用于安全和故障排查的内部账户操作审计记录。" }
+        "identity": {
+          "h": "身份与联系信息",
+          "p": "姓名、出生日期、性别、国籍、照片、电子邮箱地址和电话号码，均由学校录入。"
+        },
+        "govId": {
+          "h": "政府身份证件与已验证身份",
+          "p": "部分学校会在招生或教职工背景审查过程中，选择核验个人的政府颁发身份证件（国民身份证、护照）或生物特征自拍比对。此项工作由我们的身份验证合作伙伴 <b>AfriID</b> 和 <b>IDVero</b> 执行，且仅在记录带有明确、单独跟踪的同意标记时才会进行。我们不会在后台静默进行身份或生物特征核验。"
+        },
+        "schoolId": {
+          "h": "学校签发的数字身份",
+          "p": "用于校园内出勤、图书馆、交通和门禁验证的唯一 SchoolID 编号及二维码令牌。"
+        },
+        "academic": {
+          "h": "学业记录",
+          "p": "出勤、作业、考试成绩、课程表以及班级/招生历史。"
+        },
+        "financial": {
+          "h": "财务记录",
+          "p": "由学校财务人员记录的学费结构、账单和付款记录。当学校启用在线学费支付时，卡片和支付详情由持牌支付处理商直接处理 — SchoolID 不存储完整的卡号。"
+        },
+        "library": {
+          "h": "图书馆与交通记录",
+          "p": "图书借阅与归还；校车路线、站点和接送名单。"
+        },
+        "security": {
+          "h": "安保与校园记录",
+          "p": "由校园安保人员记录的访客登记及门禁出入日志。"
+        },
+        "incident": {
+          "h": "事件报告与心理健康记录",
+          "p": "纪律/事件报告，以及 — 平台上最敏感的一类数据 — 心理健康与辅导个案记录。这类记录受到所有记录类型中最严格的访问控制：仅学校的辅导员和校长账户可以读取，且该限制在数据库层面强制执行，而不仅仅体现在应用界面上。"
+        },
+        "comms": {
+          "h": "沟通与 AI 助手使用情况",
+          "p": "通过平台发送的应用内消息和通知。如果用户使用 SchoolID 的某项 AI 功能（辅导、教案规划、报告撰写等）与之对话，其消息内容、角色和学校名称会发送给我们的 AI 提供商 Anthropic 以生成回复。根据 Anthropic 的标准 API 条款，这些数据不会用于训练其模型。"
+        },
+        "technical": {
+          "h": "技术数据",
+          "p": "标准服务器日志（IP 地址、设备/浏览器类型、时间戳）以及用于安全和故障排查的内部账户操作审计记录。"
+        }
       },
       "s4": {
         "title": "4. 我们如何使用信息",
@@ -403,10 +571,22 @@
         "title": "6. 我们与谁共享信息",
         "intro": "我们使用少数几家服务提供商来运营平台，每家均仅用于所述目的：",
         "providers": [
-          { "name": "Supabase", "desc": "数据库托管和身份验证基础设施。" },
-          { "name": "Resend", "desc": "交易性邮件投递（欢迎邮件、通知）。" },
-          { "name": "AfriID 与 IDVero", "desc": "政府身份证件与生物特征身份核验，仅用于学校选择核验的记录。" },
-          { "name": "Anthropic", "desc": "仅在用户主动使用时，为 SchoolID 的 AI 功能生成回复。" }
+          {
+            "name": "Supabase",
+            "desc": "数据库托管和身份验证基础设施。"
+          },
+          {
+            "name": "Resend",
+            "desc": "交易性邮件投递（欢迎邮件、通知）。"
+          },
+          {
+            "name": "AfriID 与 IDVero",
+            "desc": "政府身份证件与生物特征身份核验，仅用于学校选择核验的记录。"
+          },
+          {
+            "name": "Anthropic",
+            "desc": "仅在用户主动使用时，为 SchoolID 的 AI 功能生成回复。"
+          }
         ],
         "outro": "我们不出售个人信息，也不与广告商或数据经纪人共享信息。如法律要求，或为保护学生、教职工或公众的安全，我们可能会披露信息。"
       },
@@ -440,6 +620,911 @@
       }
     },
     "footerTagline": "Agodi Technologies 出品"
+  },
+  "dashboard": {
+    "roles": {
+      "student": "学生",
+      "parent": "家长",
+      "teacher": "教师",
+      "principal": "校长",
+      "school_admin": "行政管理员",
+      "finance": "财务主管",
+      "librarian": "图书管理员",
+      "transport": "校车管理",
+      "security": "安保人员",
+      "counselor": "辅导员",
+      "registrar": "教务主任",
+      "super_admin": "超级管理员"
+    },
+    "shell": {
+      "signOut": "退出登录",
+      "nav": {
+        "overview": "概览",
+        "attendance": "出勤",
+        "gradebook": "成绩册",
+        "students": "学生管理",
+        "schoolSetup": "学校设置",
+        "schoolFees": "学费",
+        "messages": "消息",
+        "announcements": "通知公告",
+        "mySchoolId": "我的 SchoolID",
+        "aiAssistant": "AI 助手"
+      }
+    },
+    "aiPage": {
+      "title": "AI 助手",
+      "subtitle": "为您的角色量身定制的 AI — 而非通用聊天机器人。",
+      "noToolsForRole": "该角色暂无可用的 AI 工具"
+    },
+    "studentDashboard": {
+      "greeting": "你好，{name}",
+      "subtitle": "{className} · 一览你的今天。",
+      "attendance": "出勤率",
+      "daysOfTotal": "{total} 天中的 {present} 天",
+      "homeworkDue": "待完成作业",
+      "upcomingTasks": "即将到期的任务",
+      "averageScore": "平均分",
+      "lastExaminations": "最近考试",
+      "balanceDue": "待缴余额",
+      "askParentToPay": "请家长在线支付",
+      "allPaidUp": "已全部付清 🎉",
+      "todaysClasses": "今日课程",
+      "noClassesToday": "今天没有安排课程",
+      "enjoyFreeDay": "享受你的休息日吧！",
+      "homeworkAndAssignments": "作业与任务",
+      "nothingDue": "没有待完成事项",
+      "newHomeworkWillAppear": "新作业将显示在这里。",
+      "recentResults": "最近成绩",
+      "average": "平均",
+      "subject": "科目",
+      "score": "分数",
+      "grade": "等级",
+      "remark": "评语",
+      "noResultsYet": "暂无成绩",
+      "resultsWillAppear": "考试成绩公布后将显示在这里。",
+      "schoolNews": "校园新闻",
+      "noAnnouncements": "暂无公告",
+      "upcoming": "即将到来",
+      "noUpcomingEvents": "暂无即将到来的活动"
+    },
+    "parentDashboard": {
+      "welcome": "欢迎，{name}",
+      "subtitle": "在 SchoolID 上共 {count} 个孩子 · 一切尽在掌握。",
+      "children": "孩子",
+      "totalFeesDue": "应缴学费总额",
+      "payOnlineBelow": "请在下方在线支付",
+      "allSettled": "已全部结清 🎉",
+      "unreadMessages": "未读消息",
+      "fromTeachers": "来自教师",
+      "attendAbbrev": "出勤",
+      "averageScore": "平均分",
+      "feesOutstanding": "未缴学费",
+      "viewFullRecord": "查看完整记录",
+      "noChildrenLinked": "尚未关联任何孩子",
+      "askAdminToLinkChildren": "请学校管理员将您的孩子与您的账户关联。",
+      "schoolAnnouncements": "学校公告",
+      "noAnnouncementsYet": "暂无公告",
+      "upcomingSchoolEvents": "即将举行的校园活动",
+      "noUpcomingEvents": "暂无即将到来的活动",
+      "fallbackChildName": "孩子"
+    },
+    "teacherDashboard": {
+      "goodDay": "你好，{name}",
+      "teaching": "任教 {classes}",
+      "teachingDayAtAGlance": "一览您今天的教学安排。",
+      "aiLessonPlanner": "AI 教案规划师",
+      "myClasses": "我的班级",
+      "subjectSlots": "{count} 个科目课时",
+      "myStudents": "我的学生",
+      "presentToday": "今日出勤",
+      "markedSoFar": "目前已登记",
+      "noRegisterYetToday": "今天尚未登记考勤",
+      "toGrade": "待批改",
+      "submissionsWaiting": "份作业待批改",
+      "todaysPeriods": "今日课时",
+      "noPeriodsToday": "今天没有课时",
+      "goodDayForMarking": "适合批改作业和备课的一天。",
+      "myAssignments": "我布置的作业",
+      "title": "标题",
+      "class": "班级",
+      "due": "截止日期",
+      "ungraded": "未批改",
+      "waiting": "{count} 份待批改",
+      "noAssignmentsYet": "暂无作业",
+      "createAssignmentsHint": "创建作业后将显示在这里，并可查看批改进度。",
+      "aiTeachingTools": "AI 教学工具",
+      "open": "打开",
+      "aiTools": [
+        {
+          "name": "AI 教案规划师",
+          "desc": "一句话生成完整教案"
+        },
+        {
+          "name": "AI 试卷生成器",
+          "desc": "附带评分标准的试卷"
+        },
+        {
+          "name": "AI 评语撰写助手",
+          "desc": "笔记和成绩 → 润色后的评语"
+        }
+      ]
+    },
+    "principalDashboard": {
+      "schoolOverview": "学校概览",
+      "subtitle": "{schoolName} · 一览整个学校。",
+      "studentsEnrolled": "在校学生",
+      "staff": "教职工",
+      "attendance30d": "出勤率（30天）",
+      "feesCollected": "已收学费",
+      "collectedOfInvoiced": "{collected}，共 {invoiced}",
+      "attendanceTrend30d": "出勤趋势 — 近30天",
+      "noAttendanceRecordedYet": "暂无出勤记录",
+      "openFlags": "待处理事项",
+      "disciplineIncidents": "违纪事件",
+      "wellbeingCases": "心理关爱个案",
+      "highRiskCases": "高风险个案",
+      "studentsNeedingAttention": "需要关注的学生 — 出勤率低于 75%",
+      "student": "学生",
+      "attendance": "出勤率",
+      "daysRecorded": "已记录天数",
+      "status": "状态",
+      "noAtRiskStudents": "暂无风险学生",
+      "atRiskHint": "出勤率低于 75% 的学生将自动显示在这里。",
+      "fallbackStudentName": "学生"
+    },
+    "welcomeBanner": {
+      "dismiss": "关闭欢迎消息",
+      "welcomeToSchoolId": "欢迎使用 SchoolID",
+      "welcome": "欢迎，{firstName}",
+      "signedInAs": "您已以 <roleLabel/> 身份登录 <schoolName/>。",
+      "yourSchoolId": "您的 SchoolID 是 <schoolidNumber/> — 它将伴随您一生。",
+      "gotIt": "知道了",
+      "greetings": {
+        "student": {
+          "line": "你的校园生活都在这里 — 课表、作业、成绩和你的数字身份。",
+          "steps": [
+            "查看你的身份证",
+            "向 AI 导师提问"
+          ]
+        },
+        "parent": {
+          "line": "每个孩子的信息都在一处。点击某个孩子即可查看出勤、成绩和学费 — 并随时给老师发消息。",
+          "steps": [
+            "给老师发消息",
+            "阅读校园新闻"
+          ]
+        },
+        "teacher": {
+          "line": "您的班级、考勤和批改 — 还有能为您撰写教案和评语的 AI。",
+          "steps": [
+            "登记今日考勤",
+            "用 AI 规划一节课"
+          ]
+        },
+        "principal": {
+          "line": "一览整个学校 — 招生、出勤、学费收缴，以及最需要优先关注的学生。",
+          "steps": [
+            "发布公告",
+            "向 AI 咨询您的学校情况"
+          ]
+        },
+        "school_admin": {
+          "line": "您负责管理学校的记录。先建立学年，再加入您的教职工。",
+          "steps": [
+            "设置学年",
+            "添加学生和教职工"
+          ]
+        },
+        "finance": {
+          "line": "学费、发票与收缴 — 清楚查看已收款项和仍未结清的部分。",
+          "steps": [
+            "发布学费提醒"
+          ]
+        },
+        "librarian": {
+          "line": "您的图书目录、借阅和逾期图书 — 每位借阅者均通过其 SchoolID 验证。",
+          "steps": [
+            "查看您的 SchoolID"
+          ]
+        },
+        "transport": {
+          "line": "您的路线、站点和接送名单 — 确保每个孩子都被妥善安排。",
+          "steps": [
+            "查看您的 SchoolID"
+          ]
+        },
+        "security": {
+          "line": "校门由您把守。扫描任意 SchoolID 二维码，在放行前核实来访者身份。",
+          "steps": [
+            "核验 SchoolID"
+          ]
+        },
+        "counselor": {
+          "line": "您的心理关爱个案列表 — 仅您和校长可见，其他人无权查看。",
+          "steps": [
+            "获取 AI 风险洞察"
+          ]
+        },
+        "registrar": {
+          "line": "招生、证书和校友 — 学校的官方记录管理者。",
+          "steps": [
+            "添加学生",
+            "设置学年"
+          ]
+        },
+        "super_admin": {
+          "line": "SchoolID 平台上的每一所学校、每一份订阅和每一条审计记录。",
+          "steps": [
+            "查看平台身份信息"
+          ]
+        }
+      }
+    },
+    "idCard": {
+      "identityCard": "{roleLabel}身份证",
+      "fullyVerified": "已完全验证",
+      "verified": "已验证",
+      "unverified": "未验证",
+      "scanQrToVerify": "扫描二维码以验证身份"
+    },
+    "idPage": {
+      "title": "我的 SchoolID",
+      "subtitle": "您已验证的数字身份。可在校门口、图书馆或任何地方出示。",
+      "fallbackUserName": "用户",
+      "upgradeToFullVerification": "升级为完全验证",
+      "verifyDocumentBlurb": "验证一份政府签发的证件，即可获得 SchoolID 的最高信任等级 — 每次扫描您的卡片时都会显示。",
+      "howItWorks": "您的 SchoolID 如何运作",
+      "point1": "<bold>人人可验证，无人能冒充。</bold> 二维码会打开一个公开页面，仅显示您的姓名、照片、角色和验证状态 — 绝不显示您的记录。保安人员会在校门口扫描它。",
+      "point2": "<bold>您的编号将伴随您一生。</bold> {schoolidNumber} 永不重新签发。无论转校、毕业还是以教师身份回归 — 您的身份和历史记录始终伴随着您。",
+      "point3": "<bold>专为未来成为您的公民身份而设计。</bold> 毕业后，您的 SchoolID 可以迁移为终身公民身份 — 且<bold>仅在您明确同意的情况下</bold>，由您精确控制哪些信息会被转移。",
+      "point4": "<bold>如果您的卡片信息泄露，请重置它。</bold> 您学校的管理员可以重新生成二维码令牌，而无需更改您的 SchoolID 编号。"
+    },
+    "adminDashboard": {
+      "title": "行政管理",
+      "noYear": "暂无当前学年",
+      "noTerm": "暂无当前学期",
+      "students": "学生",
+      "parents": "家长",
+      "staff": "教职工",
+      "classes": "班级",
+      "subjects": "科目",
+      "enrollTitle": "招收学生与教职工",
+      "instantSchoolId": "即时颁发 SchoolID",
+      "enrollBody": "可逐一添加学生或批量添加,登记家长并关联家庭,添加教师和教职工——每个人都会自动获得经过验证的 SchoolID。",
+      "staffDirectory": "教职工名录",
+      "colName": "姓名",
+      "colRole": "角色",
+      "colSchoolId": "SchoolID",
+      "colVerification": "验证状态",
+      "noStaff": "暂无教职工",
+      "noStaffHint": "添加教师和教职工以颁发其 SchoolID。",
+      "recentAdmissions": "最近的入学申请",
+      "noApplications": "暂无申请",
+      "enabledModules": "已启用模块",
+      "enabledModulesHint": "每所学校可单独开启或关闭模块——功能会在所有仪表盘中即时隐藏。"
+    },
+    "financeDashboard": {
+      "title": "财务",
+      "subtitle": "{schoolName} 的学费收缴情况。",
+      "invoiced": "已开票",
+      "invoicesSub": "{count} 张账单",
+      "collected": "已收款",
+      "collectedSub": "占已开票的 {pct}%",
+      "outstanding": "未收款",
+      "overdueInvoices": "逾期账单",
+      "collectionsChart": "收款情况 — 最近 6 周",
+      "collectionRate": "收款率",
+      "collectedOfInvoiced": "本学期已收 {collected},共开票 {invoiced}。",
+      "outstandingBalances": "未结余额",
+      "colInvoice": "账单",
+      "colStudent": "学生",
+      "colDueDate": "到期日",
+      "colBalance": "余额",
+      "colStatus": "状态",
+      "noOutstanding": "没有未结款项",
+      "noOutstandingHint": "所有账单均已全额付清,非常好。",
+      "scholarships": "奖学金",
+      "noScholarships": "暂无奖学金"
+    },
+    "registrarDashboard": {
+      "title": "教务处",
+      "subtitle": "{schoolName} 的招生、证书与校友情况。",
+      "pipeline": {
+        "pending": "待处理",
+        "review": "审核中",
+        "interview": "面试中",
+        "admitted": "已录取",
+        "rejected": "已拒绝"
+      },
+      "applications": "申请数",
+      "awaitingAction": "待处理事项",
+      "admitted": "已录取",
+      "alumni": "校友",
+      "admissionsPipeline": "招生流程",
+      "colApplicant": "申请人",
+      "colLevel": "年级",
+      "colGuardian": "监护人",
+      "colSubmitted": "提交日期",
+      "colStatus": "状态",
+      "noApplications": "暂无申请",
+      "certificatesIssued": "已颁发证书",
+      "noCertificates": "尚未颁发证书"
+    },
+    "superAdminDashboard": {
+      "title": "平台管理中心",
+      "subtitle": "SchoolID 上所有学校、订阅与审计日志。",
+      "schools": "学校数",
+      "activeIdentities": "活跃身份数",
+      "acrossAllSchools": "覆盖所有学校",
+      "payingSubscriptions": "付费订阅",
+      "onTrial": "{count} 个试用中",
+      "pastDue": "逾期未付",
+      "colSchool": "学校",
+      "colType": "类型",
+      "colLocation": "所在地",
+      "colPlan": "套餐",
+      "colBilling": "账单状态",
+      "colJoined": "加入日期",
+      "noSchools": "暂无学校",
+      "noSchoolsHint": "学校注册后会立即显示在此处。",
+      "auditFeed": "平台审计动态",
+      "platformFallback": "平台",
+      "noAudit": "暂无审计事件",
+      "noAuditHint": "所有租户的特权操作都会被永久记录在此。"
+    },
+    "librarianDashboard": {
+      "title": "图书馆",
+      "subtitle": "{schoolName} 的馆藏与借阅情况。",
+      "titles": "书目数",
+      "copiesSub": "共 {count} 册",
+      "booksOut": "已借出",
+      "overdue": "逾期",
+      "finesOwed": "欠缴罚款",
+      "activeLoans": "当前借阅",
+      "colBook": "书名",
+      "colBorrower": "借阅人",
+      "colDue": "应还日期",
+      "colFine": "罚款",
+      "colStatus": "状态",
+      "noBooksOut": "暂无已借出的图书",
+      "noBooksOutHint": "图书借出后将显示在此处。",
+      "catalogue": "馆藏目录",
+      "colTitle": "书名",
+      "colAuthor": "作者",
+      "colCategory": "分类",
+      "colShelf": "书架",
+      "colAvailable": "可借数",
+      "catalogueEmpty": "馆藏目录为空",
+      "catalogueEmptyHint": "添加第一批图书即可开始借阅。",
+      "outOfStock": "缺货",
+      "allInStock": "所有书目均有库存"
+    },
+    "securityDashboard": {
+      "title": "安保岗",
+      "subtitle": "{schoolName} 的门岗动态与访客管理。",
+      "visitorsOnSite": "在校访客",
+      "notYetCheckedOut": "尚未登记离开",
+      "gateEntriesToday": "今日入校人次",
+      "qrScansToday": "今日二维码扫描次数",
+      "verifyPanel": "验证 SchoolID",
+      "visitorLog": "访客登记",
+      "colVisitor": "访客",
+      "colPurpose": "来访事由",
+      "colBadge": "访客证号",
+      "colStatus": "状态",
+      "host": "接待人：{name}",
+      "checkedOut": "已离开",
+      "onSite": "在校内",
+      "noVisitors": "暂无访客登记",
+      "gateActivityToday": "门岗动态 — 今日",
+      "colPerson": "人员",
+      "colSchoolId": "SchoolID",
+      "colGate": "门岗",
+      "colTime": "时间",
+      "noScansToday": "今日暂无扫描记录",
+      "noScansTodayHint": "门岗二维码扫描记录将实时显示在此处。"
+    },
+    "transportDashboard": {
+      "title": "校车管理",
+      "subtitle": "{schoolName} 的路线、站点与接送名单。",
+      "routes": "路线数",
+      "stops": "站点数",
+      "studentsOnTransport": "乘车学生数",
+      "noVehicle": "暂无车辆",
+      "driver": "司机",
+      "unassigned": "未指定",
+      "studentsCount": "{count} 名学生",
+      "pickup": "接车",
+      "dropoff": "送达",
+      "pickupManifest": "接送名单",
+      "studentFallback": "学生",
+      "noStudentsAssigned": "暂无已分配学生",
+      "noRoutes": "暂无路线",
+      "noRoutesHint": "创建路线和站点以管理校车运营。"
+    },
+    "counselorDashboard": {
+      "title": "心理辅导个案",
+      "restricted": "受限内容 — 仅辅导员与校长可见。",
+      "openCases": "进行中个案",
+      "highRisk": "高风险",
+      "resolved": "已解决",
+      "cases": "个案列表",
+      "studentFallback": "学生",
+      "opened": "开立于 {date}",
+      "noCases": "暂无心理辅导个案",
+      "noCasesHint": "您开立的个案仅您本人与校长可见。"
+    },
+    "setupPage": {
+      "title": "学校设置",
+      "subtitle": "搭建你的学年：学年、学期、科目、班级以及任课安排。"
+    },
+    "schoolSetup": {
+      "tabs": {
+        "years": "学年",
+        "terms": "学期",
+        "subjects": "科目",
+        "classes": "班级",
+        "teaching": "任课安排"
+      },
+      "added": "已添加{label}。",
+      "updated": "已更新。",
+      "makeCurrent": "设为当前",
+      "current": "当前",
+      "add": "添加",
+      "startsLabel": "开始日期",
+      "endsLabel": "结束日期",
+      "teacherFallback": "教师",
+      "years": {
+        "title": "学年",
+        "hint": "学年,例如 2026/2027。请将其中一个设为当前学年。",
+        "nameLabel": "名称",
+        "empty": "暂无学年",
+        "entityLabel": "学年"
+      },
+      "terms": {
+        "title": "学期",
+        "hint": "学期归属于某个学年 —— 第一学期、第二学期、第三学期。",
+        "createYearFirst": "请先创建一个学年。",
+        "academicYearLabel": "学年",
+        "nameLabel": "学期名称",
+        "empty": "暂无学期",
+        "entityLabel": "学期"
+      },
+      "subjects": {
+        "title": "科目",
+        "hint": "学校教授的所有科目 —— 数学、英语、基础科学……",
+        "nameLabel": "科目",
+        "codeLabel": "代码(可选)",
+        "empty": "暂无科目",
+        "entityLabel": "科目"
+      },
+      "classes": {
+        "title": "班级",
+        "hint": "每个班级归属于某个学年,并可指定一位班主任。",
+        "createYearFirst": "请先创建一个学年。",
+        "nameLabel": "班级名称",
+        "levelLabel": "年级(可选)",
+        "homeroomTeacherLabel": "班主任",
+        "noneOption": "— 无 —",
+        "empty": "暂无班级",
+        "entityLabel": "班级"
+      },
+      "teaching": {
+        "title": "任课安排",
+        "hint": "为班级指定科目与任课教师。这将决定该班级出现在哪位教师的登记册中。",
+        "createClassAndSubjectFirst": "请先创建至少一个班级和一个科目。",
+        "classLabel": "班级",
+        "subjectLabel": "科目",
+        "teacherLabel": "教师",
+        "unassignedOption": "— 未指定 —",
+        "unassignedFallback": "未指定",
+        "empty": "尚未安排任何任课",
+        "entityLabel": "任课安排"
+      }
+    },
+    "attendancePage": {
+      "title": "开始点名",
+      "subtitle": "标记今日出勤 —— 保存后家长会立即看到。"
+    },
+    "attendanceRegister": {
+      "status": {
+        "present": "出勤",
+        "late": "迟到",
+        "absent": "缺勤",
+        "excused": "请假"
+      },
+      "defaultStudentName": "学生",
+      "alreadyTakenNotice": "该日期的点名已完成 —— 以下为已保存的结果。修改后可再次保存。",
+      "savedNotice": "点名已保存 —— 已为 {date} 标记 {count} 名学生。",
+      "noClassesMessage": "尚未分配给您任何班级",
+      "noClassesHint": "请让管理员先为您分配班级，再进行点名。",
+      "classLabel": "班级",
+      "dateLabel": "日期",
+      "saveRegister": "保存点名",
+      "markAll": "全部标记为：",
+      "statusForStudent": "{status} —— {name}",
+      "noStudentsMessage": "该班级尚无学生注册",
+      "noStudentsHint": "请先注册学生，他们的姓名将显示在此处。"
+    },
+    "gradebookPage": {
+      "title": "成绩册",
+      "subtitle": "输入考试成绩。系统会自动计算等级，成绩单也会随之自动更新。"
+    },
+    "gradebook": {
+      "defaultStudentName": "学生",
+      "alreadyRecordedNotice": "该考试和科目已有成绩记录 —— 修改后再次保存即可更新。",
+      "examCreatedNotice": "已创建考试“{name}” —— 请在下方输入成绩。",
+      "errors": {
+        "chooseExamFirst": "请先选择或创建一场考试。",
+        "enterAtLeastOneMark": "保存前请至少输入一个成绩。",
+        "invalidMark": "“{raw}”不是 {name} 的有效成绩 —— 必须在 0 到 {max} 之间。",
+        "examNoLongerExists": "该考试已不存在。"
+      },
+      "savedMarksNotice": "已保存 {count} 条成绩。成绩单将自动获取这些数据。",
+      "noClassesOrSubjectsMessage": "尚无班级或科目",
+      "noClassesOrSubjectsHint": "请先在学校设置中添加班级和科目，再输入成绩。",
+      "examLabel": "考试",
+      "noneYet": "—— 暂无 ——",
+      "classLabel": "班级",
+      "subjectLabel": "科目",
+      "totalMarksLabel": "总分",
+      "newExamNameLabel": "新考试名称",
+      "newExamNamePlaceholder": "例如：期末考试",
+      "termLabel": "学期",
+      "create": "创建",
+      "newExam": "新建考试",
+      "enteredCount": "已录入 <entered>{count}</entered>／{total} 个成绩",
+      "saveMarks": "保存成绩",
+      "markForStudent": "{name} 的成绩（满分 {max}）",
+      "noStudentsMessage": "该班级尚无学生注册",
+      "noStudentsHint": "请先注册学生，他们将显示在此处。"
+    },
+    "termSelect": {
+      "chooseTerm": "选择学期"
+    },
+    "printButton": {
+      "print": "打印"
+    },
+    "reportCardComments": {
+      "comments": "评语",
+      "publishedToFamily": "已发布给家庭",
+      "notYetPublished": "尚未发布",
+      "teacherCommentLabel": "班主任评语",
+      "draftWithAi": "用 AI 起草",
+      "teacherCommentPlaceholder": "该学生本学期表现如何？优点，以及一项需要改进之处。",
+      "principalCommentLabel": "校长评语",
+      "principalCommentPlaceholder": "可选 —— 来自校长的结语。",
+      "publishedNotice": "已发布 —— 学生及其家长现在可以查看此成绩单。",
+      "savedUnpublishedNotice": "已保存。发布前家庭无法查看。",
+      "aiDraftedNotice": "AI 已起草评语 —— 保存前请检查并修改。",
+      "errors": {
+        "couldNotDraft": "无法起草评语。"
+      },
+      "saveDraft": "保存草稿",
+      "unpublish": "取消发布",
+      "publishToFamily": "发布给家庭"
+    },
+    "reportCardPage": {
+      "noTermsMessage": "尚未设置学期",
+      "noTermsHint": "请先在学校设置中创建学年和学期。",
+      "backToDashboard": "返回控制台",
+      "notPublishedMessage": "成绩单尚未发布",
+      "notPublishedHint": "学校发布后，{term} 的成绩将显示在此处。",
+      "defaultStudentName": "学生",
+      "backToStudent": "返回学生页面",
+      "reportCardHeading": "成绩单 · {term} {year}",
+      "termAverage": "学期平均分",
+      "gradeSub": "等级 {letter} · {remark}",
+      "noResultsYet": "暂无成绩",
+      "classPosition": "班级排名",
+      "outOf": "共 {count} 人",
+      "attendance": "出勤率",
+      "daysOf": "{total} 天中的 {present} 天",
+      "nothingRecorded": "暂无记录",
+      "subjects": "科目数",
+      "satThisTerm": "本学期参加",
+      "subjectResults": "各科成绩",
+      "subject": "科目",
+      "exam": "考试",
+      "score": "分数",
+      "grade": "等级",
+      "remark": "评语",
+      "noResultsMessage": "本学期暂无成绩记录",
+      "noResultsHint": "在成绩册中录入的分数将自动显示在此处。",
+      "classTeacher": "班主任",
+      "principal": "校长",
+      "issuedBy": "由 {school} 通过 SchoolID 签发 · {date}",
+      "theirQr": "其二维码",
+      "verifyHint": "请在 schools-id.com/verify/{qrPlaceholder} 核验该学生"
+    },
+    "childProfilePage": {
+      "defaultStudentName": "学生",
+      "notEnrolled": "未注册",
+      "backToDashboard": "返回控制台",
+      "reportCard": "成绩单",
+      "attendance": "出勤率",
+      "daysRecorded": "已记录 {count} 天",
+      "daysAbsent": "缺勤天数",
+      "lateCount": "迟到 {count} 次",
+      "averageScore": "平均分",
+      "resultsCount": "{count} 条成绩",
+      "feesOutstanding": "未缴费用",
+      "attendanceTrendByWeek": "出勤趋势 —— 按周",
+      "noAttendanceYet": "暂无出勤记录",
+      "recentDays": "最近几天",
+      "nothingRecorded": "暂无记录",
+      "results": "成绩",
+      "subject": "科目",
+      "score": "分数",
+      "grade": "等级",
+      "remark": "评语",
+      "noResultsPublished": "暂无已发布的成绩",
+      "fees": "费用",
+      "amountDue": "应付 {amount}",
+      "byDate": "截止 {date}",
+      "noInvoices": "暂无账单",
+      "conduct": "操行",
+      "noIncidents": "暂无事件 —— 一切正常"
+    },
+    "feesPage": {
+      "title": "学费",
+      "subtitle": "账单、在线支付和收据。",
+      "backToDashboard": "返回控制台",
+      "noFeeAccount": "暂无可显示的学费账户",
+      "noFeeAccountHint": "一旦您的孩子与您的账户关联,学费信息将显示在此处。请联系学校办公室为您关联。",
+      "demoSchoolNotice": "这是一所演示学校,因此在线支付已关闭,此处无法扣款。此页面的其他所有功能与真实学校完全一致。",
+      "offlineNotice": "该学校尚未开通在线支付,账单仅供查看。学费仍可在财务室支付,并由财务部门记录。",
+      "defaultStudentName": "学生",
+      "invoiceCount": "该账户下有 {count} 张账单",
+      "outstanding": "未结清金额",
+      "overdueCount": "{count} 笔逾期",
+      "statement": "账单明细",
+      "paid": "已付清",
+      "overdue": "已逾期",
+      "statusLabels": {
+        "draft": "草稿",
+        "sent": "已发送",
+        "partial": "部分已付",
+        "paid": "已付清",
+        "overdue": "已逾期",
+        "void": "已作废"
+      },
+      "issuedDue": "开具于 {issued} · 到期日 {due}",
+      "paidSoFar": "已付 {amount}",
+      "pendingConfirmation": "此账单有一笔付款正在等待确认——余额将在确认后更新。",
+      "ofTotal": "共 {total}",
+      "paymentHistory": "付款记录",
+      "colDate": "日期",
+      "colStudent": "学生",
+      "colAmount": "金额",
+      "colMethod": "方式",
+      "colStatus": "状态",
+      "colReceipt": "收据",
+      "paymentMethods": {
+        "card": "银行卡",
+        "bank_transfer": "银行转账",
+        "cash": "现金",
+        "paystack": "Paystack",
+        "pos": "POS 机",
+        "other": "其他"
+      },
+      "paymentStatusLabels": {
+        "confirmed": "已确认",
+        "pending": "待处理",
+        "failed": "失败",
+        "refunded": "已退款"
+      },
+      "noPayments": "暂无付款记录",
+      "noPaymentsHint": "付款及其收据将在确认后立即显示在此处。"
+    },
+    "feesReturnPage": {
+      "noReferenceTitle": "没有付款参考号",
+      "noReferenceMessage": "我们无法确定您进行的是哪一笔付款。不会重复扣款——请在再次尝试前先查看付款记录。",
+      "couldNotConfirmTitle": "我们无法确认该笔付款",
+      "stillProcessingTitle": "付款仍在处理中",
+      "stillProcessingMessage": "您的银行尚未完成此笔付款的确认。确认后将显示在付款记录中——您无需再次付款。",
+      "failedTitle": "付款未成功",
+      "failedMessage": "未产生扣款,余额未变。您可以从学费页面重新尝试。",
+      "paymentReceivedTitle": "已收到付款",
+      "alreadyConfirmed": "此笔付款此前已确认——您未被重复扣款。",
+      "thanksBalanceUpdated": "谢谢。余额已更新。",
+      "amount": "金额",
+      "invoice": "账单",
+      "student": "学生",
+      "receiptNumber": "收据编号",
+      "beingIssued": "开具中",
+      "downloadReceipt": "下载收据",
+      "backToFees": "返回学费页面"
+    },
+    "payButton": {
+      "payAmount": "支付 {currency} {amount}",
+      "payPart": "部分支付",
+      "amountInputLabel": "要支付的金额({currency})",
+      "payThisAmount": "支付此金额",
+      "minimumAndBalance": "最低 {currency} {min} · 余额 {currency} {balance}",
+      "balance": "余额 {currency} {amount}",
+      "checkoutFailed": "结算失败({status})。",
+      "unreachable": "无法连接支付服务,请重试。"
+    },
+    "messagesPage": {
+      "title": "消息",
+      "subtitle": "教师、家长与教职员工之间的私信。"
+    },
+    "announcementsPage": {
+      "title": "通知公告",
+      "subtitle": "全校新闻、班级通知和紧急警报。"
+    },
+    "messenger": {
+      "conversations": "对话",
+      "new": "新建",
+      "messageSomeone": "给某人发消息",
+      "choosePerson": "— 选择一个人 —",
+      "defaultMemberName": "成员",
+      "noConversations": "暂无对话",
+      "noConversationsHint": "点击“新建”给教师或家长发消息。",
+      "back": "返回",
+      "writeMessage": "输入消息…",
+      "messageLabel": "消息",
+      "send": "发送",
+      "pickConversation": "选择一个对话",
+      "pickConversationHint": "或开始一个新对话。"
+    },
+    "announcements": {
+      "publishHeading": "发布通知",
+      "titleLabel": "标题",
+      "titlePlaceholder": "例如:家长会——周六上午9点",
+      "messageLabel": "内容",
+      "messagePlaceholder": "您想让大家知道什么?",
+      "audienceLabel": "谁应该看到这条通知?",
+      "limitToClassLabel": "仅限一个班级(可选)",
+      "wholeSchool": "全校",
+      "emergencyAlert": "紧急警报",
+      "emergencyNote": "这将通过电子邮件发送给您上面指定的所有人,同时也会显示在应用中。",
+      "ordinaryNote": "普通通知仅在应用内显示。勾选“紧急警报”可同时向指定人员发送电子邮件。",
+      "sendEmergencyAlert": "发送紧急警报",
+      "publishAnnouncement": "发布通知",
+      "publishedOk": "通知已发布,现已出现在您指定的所有人的信息流中。",
+      "emergencyPublishedSending": "紧急警报已发布,正在发送邮件…",
+      "emergencyPublishedVisible": "紧急警报已发布并在应用中可见。",
+      "notEmailedPrefix": "邮件未发送:{reason}",
+      "serverReturned": "服务器返回了 {status}",
+      "noEmailAddress": "所指定的人员均未登记电子邮件地址,因此未发送任何邮件。",
+      "emailedTo": "紧急警报已发布,并已通过电子邮件发送给 {count} 人。",
+      "someFailed": "其中 {count} 条未能送达。",
+      "notEmailedUnreachable": "邮件未发送——无法连接警报服务。",
+      "noAnnouncements": "暂无通知",
+      "noAnnouncementsHintPublisher": "请在上方发布第一条通知。",
+      "noAnnouncementsHintReader": "学校新闻将显示在此处。"
+    },
+    "verifyIdentity": {
+      "docTypes": {
+        "national_id": "国民身份证",
+        "passport": "护照",
+        "drivers_licence": "驾驶证",
+        "identity": "其他身份证明文件"
+      },
+      "countries": {
+        "NG": "尼日利亚",
+        "ZA": "南非",
+        "GH": "加纳",
+        "KE": "肯尼亚",
+        "EG": "埃及",
+        "ET": "埃塞俄比亚",
+        "TZ": "坦桑尼亚",
+        "UG": "乌干达",
+        "RW": "卢旺达",
+        "SN": "塞内加尔",
+        "CI": "科特迪瓦",
+        "CM": "喀麦隆",
+        "ZM": "赞比亚",
+        "ZW": "津巴布韦",
+        "BW": "博茨瓦纳",
+        "NA": "纳米比亚",
+        "MA": "摩洛哥",
+        "DZ": "阿尔及利亚",
+        "TN": "突尼斯",
+        "US": "美国",
+        "GB": "英国"
+      },
+      "verificationFailed": "验证失败。",
+      "couldNotCheckStatus": "无法查询状态。",
+      "somethingWentWrong": "出了点问题。",
+      "verifiedBanner": "文件已验证——您的 SchoolID 现已达到最高信任等级。",
+      "manualReview": "您的文件正由人工审核员审核。",
+      "inProgress": "验证进行中——通常只需几分钟。",
+      "checkStatus": "查询状态",
+      "rejectedNotice": "未通过验证。请在光线良好的环境下重新拍摄两张照片并再试一次。",
+      "documentTypeLabel": "证件类型",
+      "issuingCountryLabel": "签发国家/地区",
+      "selfieAdded": "✓ 已添加自拍照",
+      "takeSelfie": "拍摄自拍照",
+      "documentAdded": "✓ 已添加证件照",
+      "photoOfDocument": "拍摄您的证件照片",
+      "verifyMyIdentity": "验证我的身份",
+      "disclaimer": "由 IDVero(Agodi 的身份基础设施)对照官方记录进行核验。照片仅用于本次验证。"
+    },
+    "studentsPage": {
+      "title": "学生与家长",
+      "subtitle": "登记学生、添加家长并关联家庭。每新增一人都会获得经过验证的 SchoolID。"
+    },
+    "studentManager": {
+      "tabs": {
+        "list": "学生",
+        "add": "添加学生",
+        "bulk": "批量添加",
+        "parent": "家长",
+        "staff": "教职员工"
+      },
+      "enterNewClassName": "请输入新班级的名称",
+      "setupAcademicYearFirst": "请先在“学校设置 → 学年”中设置一个学年",
+      "couldNotCreateClass": "无法创建班级",
+      "couldNotCreatePerson": "无法创建人员记录",
+      "couldNotCreateProfile": "无法创建档案",
+      "studentCreatedNotEnrolled": "学生已创建但未完成注册:{reason}",
+      "defaultStudentName": "学生",
+      "defaultParentName": "家长",
+      "defaultStaffName": "教职员工",
+      "notEnrolled": "未注册",
+      "failed": "失败",
+      "studentAddedOk": "{name} 已添加并已签发 SchoolID。",
+      "studentsAddedCount": "已添加 {count} 名学生",
+      "studentsFailedCount": "{count} 个失败",
+      "staffAddedOk": "{name} 已添加为{role}。其将使用 {email} 登录,档案会自动关联。",
+      "theirEmail": "其电子邮箱",
+      "parentAddedOk": "{name} 已添加为家长。",
+      "parentLinkedOk": "家长已关联至孩子。",
+      "colStudent": "学生",
+      "colSchoolId": "SchoolID",
+      "colClass": "班级",
+      "colEmail": "电子邮箱",
+      "colStatus": "状态",
+      "noStudents": "暂无学生",
+      "noStudentsHint": "使用“添加学生”添加单个学生,或使用“批量添加”一次性粘贴整个班级。",
+      "addStaffHeading": "添加教职员工",
+      "fullNameLabel": "姓名",
+      "fullNamePlaceholderStaff": "例如:David Adekunle",
+      "emailLabel": "电子邮箱",
+      "emailPlaceholderStaff": "teacher@school.edu",
+      "roleLabel": "角色",
+      "jobTitleLabel": "职位(可选)",
+      "jobTitlePlaceholder": "数学教师",
+      "staffEmailHint": "请提供其用于登录的电子邮箱——当其使用该邮箱创建账户时,此档案会自动与其关联,并打开对应角色的控制台。",
+      "addStaffMember": "添加教职员工",
+      "colName": "姓名",
+      "colRole": "角色",
+      "noStaff": "暂无教职员工",
+      "noStaffHint": "请先添加教师——需要先有教师才能分配教学任务。",
+      "fullNamePlaceholderStudent": "例如:Chidera Okafor",
+      "emailOptionalLabel": "电子邮箱(可选)",
+      "emailPlaceholderStudent": "student@school.edu",
+      "classLabel": "班级",
+      "createNewClass": "+ 创建新班级…",
+      "newClassNameLabel": "新班级名称",
+      "newClassNamePlaceholder": "例如:幼儿园、学前班",
+      "studentIssueHint": "系统会自动为学生签发 SchoolID 编号和二维码卡片。如果提供电子邮箱,该学生即可用其登录,档案会自动关联。",
+      "addStudent": "添加学生",
+      "enrollAllIntoClass": "将全部学生注册至班级",
+      "pasteStudentsLabel": "粘贴学生名单——每行一位",
+      "pasteFormatHint": "格式:<code1>姓名</code1> 或 <code2>姓名,电子邮箱</code2>。可直接从电子表格的一列粘贴。",
+      "addNStudents": "添加 {count} 名学生",
+      "addParentHeading": "添加家长",
+      "fullNamePlaceholderParent": "例如:Nnamdi Okafor",
+      "emailPlaceholderParent": "parent@example.com",
+      "addParent": "添加家长",
+      "linkParentHeading": "将家长关联至孩子",
+      "linkIntro": "关联后,该家长将只能看到该孩子的出勤、成绩和学费情况——仅此而已。",
+      "parentLabel": "家长",
+      "choose": "— 请选择 —",
+      "childLabel": "孩子",
+      "relationshipLabel": "关系",
+      "relationships": {
+        "parent": "家长",
+        "mother": "母亲",
+        "father": "父亲",
+        "guardian": "监护人"
+      },
+      "link": "关联"
+    }
   },
   "verify": {
     "unavailableTitle": "验证服务不可用",

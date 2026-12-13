@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge, ProgressRing } from '@/components/ui/primitives';
@@ -7,6 +8,7 @@ import {
 } from 'lucide-react';
 
 export default async function StudentDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.studentDashboard');
   const supabase = await createClient();
   const me = ctx.profile.id;
   const currency = ctx.school?.currency ?? 'NGN';
@@ -78,27 +80,27 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          Hello, {ctx.profile.people?.full_name?.split(' ')[0]} 👋
+          {t('greeting', { name: ctx.profile.people?.full_name?.split(' ')[0] ?? '' })} 👋
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          {className} · here&apos;s your day at a glance.
+          {t('subtitle', { className })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Attendance" value={attendance.length ? `${attendancePct}%` : '—'}
-          sub={`${presentish} of ${attendance.length} days`} icon={ClipboardCheck}
+        <StatCard label={t('attendance')} value={attendance.length ? `${attendancePct}%` : '—'}
+          sub={t('daysOfTotal', { present: presentish, total: attendance.length })} icon={ClipboardCheck}
           tone={attendancePct >= 90 ? 'ok' : attendancePct >= 75 ? 'warn' : 'bad'} />
-        <StatCard label="Homework due" value={assignments.length} sub="upcoming tasks" icon={BookOpen} />
-        <StatCard label="Average score" value={avgScore !== null ? `${avgScore}%` : '—'}
-          sub="last examinations" icon={Trophy} tone="gold" />
-        <StatCard label="Balance due" value={formatMoney(balance, currency)}
-          sub={balance > 0 ? 'ask a parent to pay online' : 'all paid up 🎉'} icon={Wallet}
+        <StatCard label={t('homeworkDue')} value={assignments.length} sub={t('upcomingTasks')} icon={BookOpen} />
+        <StatCard label={t('averageScore')} value={avgScore !== null ? `${avgScore}%` : '—'}
+          sub={t('lastExaminations')} icon={Trophy} tone="gold" />
+        <StatCard label={t('balanceDue')} value={formatMoney(balance, currency)}
+          sub={balance > 0 ? t('askParentToPay') : t('allPaidUp')} icon={Wallet}
           tone={balance > 0 ? 'warn' : 'ok'} />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5">
-        <PanelCard title="Today’s classes">
+        <PanelCard title={t('todaysClasses')}>
           {slots.length ? (
             <ul className="space-y-2.5">
               {slots.map((s, i) => (
@@ -114,11 +116,11 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
               ))}
             </ul>
           ) : (
-            <EmptyState icon={CalendarDays} message="No classes scheduled today" hint="Enjoy your free day!" />
+            <EmptyState icon={CalendarDays} message={t('noClassesToday')} hint={t('enjoyFreeDay')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Homework & assignments">
+        <PanelCard title={t('homeworkAndAssignments')}>
           {assignments.length ? (
             <ul className="space-y-2.5">
               {assignments.map(a => (
@@ -134,23 +136,23 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
               ))}
             </ul>
           ) : (
-            <EmptyState icon={BookOpen} message="Nothing due" hint="New homework will appear here." />
+            <EmptyState icon={BookOpen} message={t('nothingDue')} hint={t('newHomeworkWillAppear')} />
           )}
         </PanelCard>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Recent results" className="lg:col-span-2">
+        <PanelCard title={t('recentResults')} className="lg:col-span-2">
           {results.length ? (
             <div className="flex items-start gap-5 flex-wrap">
               {avgScore !== null ? (
                 <div className="hidden sm:block pt-2">
-                  <ProgressRing value={avgScore} label="average" tone={avgScore >= 70 ? 'ok' : avgScore >= 50 ? 'warn' : 'bad'} />
+                  <ProgressRing value={avgScore} label={t('average')} tone={avgScore >= 70 ? 'ok' : avgScore >= 50 ? 'warn' : 'bad'} />
                 </div>
               ) : null}
               <div className="table-wrap flex-1 min-w-0">
                 <table className="table">
-                  <thead><tr><th>Subject</th><th>Score</th><th>Grade</th><th>Remark</th></tr></thead>
+                  <thead><tr><th>{t('subject')}</th><th>{t('score')}</th><th>{t('grade')}</th><th>{t('remark')}</th></tr></thead>
                   <tbody>
                     {results.map((r, i) => (
                       <tr key={i}>
@@ -165,12 +167,12 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
               </div>
             </div>
           ) : (
-            <EmptyState icon={FileText} message="No results yet" hint="Your exam results will appear here once published." />
+            <EmptyState icon={FileText} message={t('noResultsYet')} hint={t('resultsWillAppear')} />
           )}
         </PanelCard>
 
         <div className="space-y-5">
-          <PanelCard title="School news">
+          <PanelCard title={t('schoolNews')}>
             {(announcementsQ.data ?? []).length ? (
               <ul className="space-y-3">
                 {(announcementsQ.data ?? []).map(a => (
@@ -184,11 +186,11 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
                 ))}
               </ul>
             ) : (
-              <EmptyState icon={Megaphone} message="No announcements" />
+              <EmptyState icon={Megaphone} message={t('noAnnouncements')} />
             )}
           </PanelCard>
 
-          <PanelCard title="Upcoming">
+          <PanelCard title={t('upcoming')}>
             {(eventsQ.data ?? []).length ? (
               <ul className="space-y-2.5">
                 {(eventsQ.data ?? []).map(e => (
@@ -199,7 +201,7 @@ export default async function StudentDashboard({ ctx }: { ctx: SessionContext })
                 ))}
               </ul>
             ) : (
-              <EmptyState icon={CalendarDays} message="No upcoming events" />
+              <EmptyState icon={CalendarDays} message={t('noUpcomingEvents')} />
             )}
           </PanelCard>
         </div>

@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge, ProgressRing } from '@/components/ui/primitives';
@@ -7,6 +8,7 @@ import { currencySymbol } from '@/lib/currencies';
 import { Wallet, Receipt, AlertTriangle, Award } from 'lucide-react';
 
 export default async function FinanceDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.financeDashboard');
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
   const currency = ctx.school?.currency ?? 'NGN';
@@ -60,43 +62,43 @@ export default async function FinanceDashboard({ ctx }: { ctx: SessionContext })
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Finance</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Fee collection for {ctx.school?.name}.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Invoiced" value={formatMoney(invoiced, currency)} sub={`${invoices.length} invoices`} icon={Receipt} />
-        <StatCard label="Collected" value={formatMoney(collected, currency)} sub={`${collectionPct}% of invoiced`} icon={Wallet} tone="ok" />
-        <StatCard label="Outstanding" value={formatMoney(outstanding, currency)} icon={Wallet}
+        <StatCard label={t('invoiced')} value={formatMoney(invoiced, currency)} sub={t('invoicesSub', { count: invoices.length })} icon={Receipt} />
+        <StatCard label={t('collected')} value={formatMoney(collected, currency)} sub={t('collectedSub', { pct: collectionPct })} icon={Wallet} tone="ok" />
+        <StatCard label={t('outstanding')} value={formatMoney(outstanding, currency)} icon={Wallet}
           tone={outstanding > 0 ? 'warn' : 'ok'} />
-        <StatCard label="Overdue invoices" value={overdueCount} icon={AlertTriangle}
+        <StatCard label={t('overdueInvoices')} value={overdueCount} icon={AlertTriangle}
           tone={overdueCount > 0 ? 'bad' : 'ok'} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Collections — last 6 weeks" className="lg:col-span-2">
+        <PanelCard title={t('collectionsChart')} className="lg:col-span-2">
           <SimpleBarChart data={weeks} xKey="label" yKey="amount" prefix={currencySymbol(currency)} />
         </PanelCard>
 
-        <PanelCard title="Collection rate">
+        <PanelCard title={t('collectionRate')}>
           <div className="flex flex-col items-center gap-3 py-2">
             <ProgressRing value={collectionPct} size={130}
-              tone={collectionPct >= 80 ? 'ok' : collectionPct >= 50 ? 'warn' : 'bad'} label="collected" />
+              tone={collectionPct >= 80 ? 'ok' : collectionPct >= 50 ? 'warn' : 'bad'} label={t('collected')} />
             <p className="text-[13px] text-center" style={{ color: 'var(--muted)' }}>
-              {formatMoney(collected, currency)} collected of {formatMoney(invoiced, currency)} invoiced this term.
+              {t('collectedOfInvoiced', { collected: formatMoney(collected, currency), invoiced: formatMoney(invoiced, currency) })}
             </p>
           </div>
         </PanelCard>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Outstanding balances" className="lg:col-span-2">
+        <PanelCard title={t('outstandingBalances')} className="lg:col-span-2">
           {outstandingInvoices.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Invoice</th><th>Student</th><th>Due date</th><th>Balance</th><th>Status</th></tr></thead>
+                <thead><tr><th>{t('colInvoice')}</th><th>{t('colStudent')}</th><th>{t('colDueDate')}</th><th>{t('colBalance')}</th><th>{t('colStatus')}</th></tr></thead>
                 <tbody>
                   {outstandingInvoices.map(i => (
                     <tr key={i.id}>
@@ -113,11 +115,11 @@ export default async function FinanceDashboard({ ctx }: { ctx: SessionContext })
               </table>
             </div>
           ) : (
-            <EmptyState icon={Wallet} message="Nothing outstanding" hint="Every invoice is fully paid. Excellent." />
+            <EmptyState icon={Wallet} message={t('noOutstanding')} hint={t('noOutstandingHint')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Scholarships">
+        <PanelCard title={t('scholarships')}>
           {(scholarshipsQ.data ?? []).length ? (
             <ul className="space-y-3">
               {(scholarshipsQ.data ?? []).map((s, i) => (
@@ -133,7 +135,7 @@ export default async function FinanceDashboard({ ctx }: { ctx: SessionContext })
               ))}
             </ul>
           ) : (
-            <EmptyState icon={Award} message="No scholarships" />
+            <EmptyState icon={Award} message={t('noScholarships')} />
           )}
         </PanelCard>
       </div>

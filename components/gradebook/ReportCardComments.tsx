@@ -4,6 +4,7 @@
 // the family can see it. Families never see an unpublished card (enforced by
 // RLS, not just this UI).
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Loader2, Check, AlertCircle, Send, EyeOff, Sparkles } from 'lucide-react';
@@ -16,6 +17,7 @@ export default function ReportCardComments({
   initialTeacher: string; initialPrincipal: string; initialPublished: boolean;
   canPublish: boolean; aiContext: string;
 }) {
+  const t = useTranslations('dashboard.reportCardComments');
   const router = useRouter();
   const [teacher, setTeacher] = useState(initialTeacher);
   const [principal, setPrincipal] = useState(initialPrincipal);
@@ -43,9 +45,7 @@ export default function ReportCardComments({
     if (error) setError(error.message);
     else {
       setPublished(nextPublished);
-      setOk(nextPublished
-        ? 'Published — the student and their parents can now see this report card.'
-        : 'Saved. Not visible to the family until you publish it.');
+      setOk(nextPublished ? t('publishedNotice') : t('savedUnpublishedNotice'));
       router.refresh();
     }
     setBusy(false);
@@ -63,11 +63,11 @@ export default function ReportCardComments({
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Could not draft a comment.');
+      if (!res.ok) throw new Error(data.error ?? t('errors.couldNotDraft'));
       setTeacher(String(data.text ?? '').trim());
-      setOk('Draft written by AI — read it over and edit before saving.');
+      setOk(t('aiDraftedNotice'));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not draft a comment.');
+      setError(e instanceof Error ? e.message : t('errors.couldNotDraft'));
     }
     setDrafting(false);
   }
@@ -75,30 +75,30 @@ export default function ReportCardComments({
   return (
     <div className="space-y-4 print:hidden">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="section-title">Comments</h2>
+        <h2 className="section-title">{t('comments')}</h2>
         <span className={`badge ${published ? 'badge-ok' : 'badge-muted'}`}>
           {published ? <Check size={12} /> : <EyeOff size={12} />}
-          {published ? 'Published to family' : 'Not yet published'}
+          {published ? t('publishedToFamily') : t('notYetPublished')}
         </span>
       </div>
 
       <div>
         <div className="flex items-center justify-between gap-3 mb-1.5">
-          <label htmlFor="tcomment" className="text-sm font-medium">Class teacher&apos;s comment</label>
+          <label htmlFor="tcomment" className="text-sm font-medium">{t('teacherCommentLabel')}</label>
           <button onClick={draftWithAi} className="btn btn-outline !py-1.5 !px-3 !text-xs" disabled={drafting || busy}>
-            {drafting ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />} Draft with AI
+            {drafting ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />} {t('draftWithAi')}
           </button>
         </div>
         <textarea id="tcomment" rows={4} className="input" disabled={busy}
-          placeholder="How did this student do this term? Strengths, and one thing to work on."
+          placeholder={t('teacherCommentPlaceholder')}
           value={teacher} onChange={e => setTeacher(e.target.value)} />
       </div>
 
       {canPublish ? (
         <div>
-          <label htmlFor="pcomment" className="text-sm font-medium">Principal&apos;s comment</label>
+          <label htmlFor="pcomment" className="text-sm font-medium">{t('principalCommentLabel')}</label>
           <textarea id="pcomment" rows={3} className="input mt-1.5" disabled={busy}
-            placeholder="Optional — a closing word from the principal."
+            placeholder={t('principalCommentPlaceholder')}
             value={principal} onChange={e => setPrincipal(e.target.value)} />
         </div>
       ) : null}
@@ -108,15 +108,15 @@ export default function ReportCardComments({
 
       <div className="flex flex-wrap gap-2">
         <button onClick={() => persist()} className="btn btn-outline" disabled={busy}>
-          {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Save draft
+          {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} {t('saveDraft')}
         </button>
         {published ? (
           <button onClick={() => persist(false)} className="btn btn-outline" disabled={busy}>
-            <EyeOff size={15} /> Unpublish
+            <EyeOff size={15} /> {t('unpublish')}
           </button>
         ) : (
           <button onClick={() => persist(true)} className="btn btn-primary" disabled={busy}>
-            {busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Publish to family
+            {busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} {t('publishToFamily')}
           </button>
         )}
       </div>

@@ -4,6 +4,7 @@
 // assignments. Everything writes straight to Postgres; RLS allows only
 // school_admin / principal (and registrar where relevant) to make changes.
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { EmptyState } from '@/components/ui/primitives';
 import { formatDate } from '@/lib/format';
@@ -16,15 +17,17 @@ type Tab = 'years' | 'terms' | 'subjects' | 'classes' | 'teaching';
 
 interface Row { id: string; [k: string]: unknown }
 
-const TABS: { key: Tab; label: string; icon: typeof CalendarRange }[] = [
-  { key: 'years', label: 'Academic years', icon: CalendarRange },
-  { key: 'terms', label: 'Terms', icon: CalendarDays },
-  { key: 'subjects', label: 'Subjects', icon: BookOpen },
-  { key: 'classes', label: 'Classes', icon: Layers },
-  { key: 'teaching', label: 'Who teaches what', icon: UserCog },
+const TAB_ICONS: { key: Tab; icon: typeof CalendarRange }[] = [
+  { key: 'years', icon: CalendarRange },
+  { key: 'terms', icon: CalendarDays },
+  { key: 'subjects', icon: BookOpen },
+  { key: 'classes', icon: Layers },
+  { key: 'teaching', icon: UserCog },
 ];
 
 export default function SchoolSetup({ schoolId }: { schoolId: string }) {
+  const t = useTranslations('dashboard.schoolSetup');
+  const TABS = TAB_ICONS.map(({ key, icon }) => ({ key, icon, label: t(`tabs.${key}`) }));
   const [tab, setTab] = useState<Tab>('years');
   const [years, setYears] = useState<Row[]>([]);
   const [terms, setTerms] = useState<Row[]>([]);
@@ -59,7 +62,7 @@ export default function SchoolSetup({ schoolId }: { schoolId: string }) {
     const supabase = createClient();
     const { error } = await supabase.from(table).insert({ school_id: schoolId, ...values });
     if (error) setError(error.message);
-    else { setOk(`${label} added.`); await refresh(); }
+    else { setOk(t('added', { label })); await refresh(); }
     setBusy(false);
   }
 
@@ -68,7 +71,7 @@ export default function SchoolSetup({ schoolId }: { schoolId: string }) {
     const supabase = createClient();
     await supabase.from(table).update({ is_current: false }).eq('school_id', schoolId).eq('is_current', true);
     const { error } = await supabase.from(table).update({ is_current: true }).eq('id', id);
-    if (error) setError(error.message); else { setOk('Updated.'); await refresh(); }
+    if (error) setError(error.message); else { setOk(t('updated')); await refresh(); }
     setBusy(false);
   }
 
@@ -96,90 +99,90 @@ export default function SchoolSetup({ schoolId }: { schoolId: string }) {
       ) : (
         <>
           {tab === 'years' && (
-            <Section title="Academic years" hint="The school year, e.g. 2026/2027. Mark one as current.">
+            <Section title={t('years.title')} hint={t('years.hint')}>
               <Form busy={busy} onSubmit={v => insert('academic_years', {
                 name: v.name, starts_on: v.starts_on, ends_on: v.ends_on,
                 is_current: years.length === 0,
-              }, 'Academic year')} fields={[
-                { name: 'name', label: 'Name', placeholder: '2026/2027', required: true },
-                { name: 'starts_on', label: 'Starts', type: 'date', required: true },
-                { name: 'ends_on', label: 'Ends', type: 'date', required: true },
+              }, t('years.entityLabel'))} fields={[
+                { name: 'name', label: t('years.nameLabel'), placeholder: '2026/2027', required: true },
+                { name: 'starts_on', label: t('startsLabel'), type: 'date', required: true },
+                { name: 'ends_on', label: t('endsLabel'), type: 'date', required: true },
               ]} />
-              <List rows={years} empty="No academic years yet" cols={['Name', 'Starts', 'Ends', '']}
+              <List rows={years} empty={t('years.empty')} cols={[t('years.nameLabel'), t('startsLabel'), t('endsLabel'), '']}
                 render={r => [
                   String(r.name),
                   formatDate(r.starts_on as string),
                   formatDate(r.ends_on as string),
                   r.is_current
-                    ? <span className="badge badge-ok">current</span>
+                    ? <span className="badge badge-ok">{t('current')}</span>
                     : <button className="btn btn-outline !py-1 !px-2.5 !text-xs" disabled={busy}
-                        onClick={() => makeCurrent('academic_years', r.id)}>Make current</button>,
+                        onClick={() => makeCurrent('academic_years', r.id)}>{t('makeCurrent')}</button>,
                 ]} />
             </Section>
           )}
 
           {tab === 'terms' && (
-            <Section title="Terms" hint="Terms sit inside an academic year — First, Second, Third.">
+            <Section title={t('terms.title')} hint={t('terms.hint')}>
               {years.length === 0 ? (
-                <Note>Create an academic year first.</Note>
+                <Note>{t('terms.createYearFirst')}</Note>
               ) : (
                 <Form busy={busy} onSubmit={v => insert('terms', {
                   academic_year_id: v.academic_year_id, name: v.name,
                   starts_on: v.starts_on, ends_on: v.ends_on, is_current: terms.length === 0,
-                }, 'Term')} fields={[
-                  { name: 'academic_year_id', label: 'Academic year', type: 'select', required: true,
+                }, t('terms.entityLabel'))} fields={[
+                  { name: 'academic_year_id', label: t('terms.academicYearLabel'), type: 'select', required: true,
                     options: years.map(y => ({ value: y.id, label: String(y.name) })) },
-                  { name: 'name', label: 'Term name', placeholder: 'First Term', required: true },
-                  { name: 'starts_on', label: 'Starts', type: 'date', required: true },
-                  { name: 'ends_on', label: 'Ends', type: 'date', required: true },
+                  { name: 'name', label: t('terms.nameLabel'), placeholder: 'First Term', required: true },
+                  { name: 'starts_on', label: t('startsLabel'), type: 'date', required: true },
+                  { name: 'ends_on', label: t('endsLabel'), type: 'date', required: true },
                 ]} />
               )}
-              <List rows={terms} empty="No terms yet" cols={['Term', 'Year', 'Starts', 'Ends', '']}
+              <List rows={terms} empty={t('terms.empty')} cols={[t('terms.nameLabel'), t('terms.academicYearLabel'), t('startsLabel'), t('endsLabel'), '']}
                 render={r => [
                   String(r.name),
                   String((r.academic_years as { name?: string } | null)?.name ?? '—'),
                   formatDate(r.starts_on as string),
                   formatDate(r.ends_on as string),
                   r.is_current
-                    ? <span className="badge badge-ok">current</span>
+                    ? <span className="badge badge-ok">{t('current')}</span>
                     : <button className="btn btn-outline !py-1 !px-2.5 !text-xs" disabled={busy}
-                        onClick={() => makeCurrent('terms', r.id)}>Make current</button>,
+                        onClick={() => makeCurrent('terms', r.id)}>{t('makeCurrent')}</button>,
                 ]} />
             </Section>
           )}
 
           {tab === 'subjects' && (
-            <Section title="Subjects" hint="Everything taught at the school — Mathematics, English, Basic Science…">
-              <Form busy={busy} onSubmit={v => insert('subjects', { name: v.name, code: v.code || null }, 'Subject')}
+            <Section title={t('subjects.title')} hint={t('subjects.hint')}>
+              <Form busy={busy} onSubmit={v => insert('subjects', { name: v.name, code: v.code || null }, t('subjects.entityLabel'))}
                 fields={[
-                  { name: 'name', label: 'Subject', placeholder: 'Mathematics', required: true },
-                  { name: 'code', label: 'Code (optional)', placeholder: 'MTH' },
+                  { name: 'name', label: t('subjects.nameLabel'), placeholder: 'Mathematics', required: true },
+                  { name: 'code', label: t('subjects.codeLabel'), placeholder: 'MTH' },
                 ]} />
-              <List rows={subjects} empty="No subjects yet" cols={['Subject', 'Code']}
+              <List rows={subjects} empty={t('subjects.empty')} cols={[t('subjects.nameLabel'), t('subjects.codeLabel')]}
                 render={r => [String(r.name), String(r.code ?? '—')]} />
             </Section>
           )}
 
           {tab === 'classes' && (
-            <Section title="Classes" hint="Each class belongs to an academic year and can have a homeroom teacher.">
+            <Section title={t('classes.title')} hint={t('classes.hint')}>
               {years.length === 0 ? (
-                <Note>Create an academic year first.</Note>
+                <Note>{t('classes.createYearFirst')}</Note>
               ) : (
                 <Form busy={busy} onSubmit={v => insert('classes', {
                   academic_year_id: v.academic_year_id, name: v.name, level: v.level || null,
                   homeroom_teacher_id: v.homeroom_teacher_id || null,
-                }, 'Class')} fields={[
-                  { name: 'name', label: 'Class name', placeholder: 'JSS 1A', required: true },
-                  { name: 'level', label: 'Level (optional)', placeholder: 'JSS 1' },
-                  { name: 'academic_year_id', label: 'Academic year', type: 'select', required: true,
+                }, t('classes.entityLabel'))} fields={[
+                  { name: 'name', label: t('classes.nameLabel'), placeholder: 'JSS 1A', required: true },
+                  { name: 'level', label: t('classes.levelLabel'), placeholder: 'JSS 1' },
+                  { name: 'academic_year_id', label: t('terms.academicYearLabel'), type: 'select', required: true,
                     options: years.map(y => ({ value: y.id, label: String(y.name) })),
                     defaultValue: currentYear ? String(currentYear.id) : undefined },
-                  { name: 'homeroom_teacher_id', label: 'Homeroom teacher', type: 'select',
-                    options: [{ value: '', label: '— none —' }, ...teachers.map(t => ({
-                      value: t.id, label: String((t.people as { full_name?: string } | null)?.full_name ?? 'Teacher') }))] },
+                  { name: 'homeroom_teacher_id', label: t('classes.homeroomTeacherLabel'), type: 'select',
+                    options: [{ value: '', label: t('classes.noneOption') }, ...teachers.map(te => ({
+                      value: te.id, label: String((te.people as { full_name?: string } | null)?.full_name ?? t('teacherFallback')) }))] },
                 ]} />
               )}
-              <List rows={classes} empty="No classes yet" cols={['Class', 'Level', 'Year', 'Homeroom teacher']}
+              <List rows={classes} empty={t('classes.empty')} cols={[t('classes.nameLabel'), t('classes.levelLabel'), t('terms.academicYearLabel'), t('classes.homeroomTeacherLabel')]}
                 render={r => [
                   String(r.name), String(r.level ?? '—'),
                   String((r.academic_years as { name?: string } | null)?.name ?? '—'),
@@ -189,28 +192,28 @@ export default function SchoolSetup({ schoolId }: { schoolId: string }) {
           )}
 
           {tab === 'teaching' && (
-            <Section title="Who teaches what" hint="Assign a subject and teacher to a class. This is what puts classes on a teacher's register.">
+            <Section title={t('teaching.title')} hint={t('teaching.hint')}>
               {classes.length === 0 || subjects.length === 0 ? (
-                <Note>Create at least one class and one subject first.</Note>
+                <Note>{t('teaching.createClassAndSubjectFirst')}</Note>
               ) : (
                 <Form busy={busy} onSubmit={v => insert('class_subjects', {
                   class_id: v.class_id, subject_id: v.subject_id,
                   teacher_profile_id: v.teacher_profile_id || null,
-                }, 'Teaching assignment')} fields={[
-                  { name: 'class_id', label: 'Class', type: 'select', required: true,
+                }, t('teaching.entityLabel'))} fields={[
+                  { name: 'class_id', label: t('teaching.classLabel'), type: 'select', required: true,
                     options: classes.map(c => ({ value: c.id, label: String(c.name) })) },
-                  { name: 'subject_id', label: 'Subject', type: 'select', required: true,
+                  { name: 'subject_id', label: t('teaching.subjectLabel'), type: 'select', required: true,
                     options: subjects.map(s => ({ value: s.id, label: String(s.name) })) },
-                  { name: 'teacher_profile_id', label: 'Teacher', type: 'select',
-                    options: [{ value: '', label: '— unassigned —' }, ...teachers.map(t => ({
-                      value: t.id, label: String((t.people as { full_name?: string } | null)?.full_name ?? 'Teacher') }))] },
+                  { name: 'teacher_profile_id', label: t('teaching.teacherLabel'), type: 'select',
+                    options: [{ value: '', label: t('teaching.unassignedOption') }, ...teachers.map(te => ({
+                      value: te.id, label: String((te.people as { full_name?: string } | null)?.full_name ?? t('teacherFallback')) }))] },
                 ]} />
               )}
-              <List rows={assignments} empty="Nothing assigned yet" cols={['Class', 'Subject', 'Teacher']}
+              <List rows={assignments} empty={t('teaching.empty')} cols={[t('teaching.classLabel'), t('teaching.subjectLabel'), t('teaching.teacherLabel')]}
                 render={r => [
                   String((r.classes as { name?: string } | null)?.name ?? '—'),
                   String((r.subjects as { name?: string } | null)?.name ?? '—'),
-                  String((r.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? 'unassigned'),
+                  String((r.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? t('teaching.unassignedFallback')),
                 ]} />
             </Section>
           )}
@@ -251,6 +254,7 @@ interface Field {
 function Form({ fields, onSubmit, busy }: {
   fields: Field[]; onSubmit: (values: Record<string, string>) => void; busy: boolean;
 }) {
+  const t = useTranslations('dashboard.schoolSetup');
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map(f => [f.name, f.defaultValue ?? (f.type === 'select' ? (f.options?.[0]?.value ?? '') : '')])));
 
@@ -273,7 +277,7 @@ function Form({ fields, onSubmit, busy }: {
         </div>
       ))}
       <button type="submit" className="btn btn-primary !py-2.5" disabled={busy}>
-        {busy ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />} Add
+        {busy ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />} {t('add')}
       </button>
     </form>
   );

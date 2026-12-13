@@ -1,8 +1,8 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { LogoMark } from '@/components/ui/Logo';
 import ThemeToggle from '@/components/ui/ThemeToggle';
@@ -26,31 +26,34 @@ interface ShellProps {
 export default function Shell({
   role, personName, schoolName, schoolidNumber, hasAi, children,
 }: ShellProps) {
+  const t = useTranslations('dashboard.shell');
+  const tRoles = useTranslations('dashboard.roles');
   const pathname = usePathname();
   const router = useRouter();
   const meta = roleMeta(role);
   const RoleIcon = meta.icon;
+  const roleLabel = tRoles(role);
 
   const canRegister = ['teacher', 'school_admin', 'principal'].includes(role);
   const canManage = ['school_admin', 'principal', 'registrar', 'teacher'].includes(role);
   const canGrade = ['teacher', 'school_admin', 'principal', 'registrar'].includes(role);
 
   const nav = [
-    { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-    ...(canRegister ? [{ href: '/dashboard/attendance', label: 'Attendance', icon: ClipboardCheck }] : []),
-    ...(canGrade ? [{ href: '/dashboard/gradebook', label: 'Gradebook', icon: BookOpen }] : []),
+    { href: '/dashboard', label: t('nav.overview'), icon: LayoutDashboard },
+    ...(canRegister ? [{ href: '/dashboard/attendance', label: t('nav.attendance'), icon: ClipboardCheck }] : []),
+    ...(canGrade ? [{ href: '/dashboard/gradebook', label: t('nav.gradebook'), icon: BookOpen }] : []),
     ...(canManage ? [
-      { href: '/dashboard/students', label: 'Students', icon: Users },
-      { href: '/dashboard/setup', label: 'School setup', icon: Settings2 },
+      { href: '/dashboard/students', label: t('nav.students'), icon: Users },
+      { href: '/dashboard/setup', label: t('nav.schoolSetup'), icon: Settings2 },
     ] : []),
     // Everyone with a fee account: guardians and students see their own
     // statement, finance and leadership see the school's.
     ...(['parent', 'student', 'finance', 'school_admin', 'principal'].includes(role)
-      ? [{ href: '/dashboard/fees', label: 'School fees', icon: Wallet }] : []),
-    { href: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
-    { href: '/dashboard/announcements', label: 'Announcements', icon: Megaphone },
-    { href: '/dashboard/id', label: 'My SchoolID', icon: QrCode },
-    ...(hasAi ? [{ href: '/dashboard/ai', label: 'AI Assistant', icon: Sparkles }] : []),
+      ? [{ href: '/dashboard/fees', label: t('nav.schoolFees'), icon: Wallet }] : []),
+    { href: '/dashboard/messages', label: t('nav.messages'), icon: MessageSquare },
+    { href: '/dashboard/announcements', label: t('nav.announcements'), icon: Megaphone },
+    { href: '/dashboard/id', label: t('nav.mySchoolId'), icon: QrCode },
+    ...(hasAi ? [{ href: '/dashboard/ai', label: t('nav.aiAssistant'), icon: Sparkles }] : []),
   ];
 
   async function signOut() {
@@ -76,7 +79,7 @@ export default function Shell({
         <div className="mt-4 mb-2 px-3 py-3 rounded-xl" style={{ background: 'var(--surface-2)' }}>
           <p className="text-xs font-medium truncate" style={{ color: 'var(--muted)' }}>{schoolName}</p>
           <p className="text-sm font-semibold flex items-center gap-1.5 mt-0.5">
-            <RoleIcon size={14} style={{ color: 'var(--brand)' }} /> {meta.label}
+            <RoleIcon size={14} style={{ color: 'var(--brand)' }} /> {roleLabel}
           </p>
         </div>
 
@@ -98,8 +101,8 @@ export default function Shell({
               <p className="text-[11px] font-mono truncate" style={{ color: 'var(--muted)' }}>{schoolidNumber}</p>
             </div>
           </div>
-          <button onClick={signOut} className="nav-item w-full" aria-label="Sign out">
-            <LogOut size={17} /> Sign out
+          <button onClick={signOut} className="nav-item w-full" aria-label={t("signOut")}>
+            <LogOut size={17} /> {t('signOut')}
           </button>
         </div>
       </aside>
@@ -118,7 +121,7 @@ export default function Shell({
             <LogoMark size={26} />
             <div className="leading-tight">
               <p className="text-sm font-bold">{schoolName}</p>
-              <p className="text-[11px]" style={{ color: 'var(--muted)' }}>{meta.label}</p>
+              <p className="text-[11px]" style={{ color: 'var(--muted)' }}>{roleLabel}</p>
             </div>
           </div>
           <p className="hidden md:block text-sm font-medium" style={{ color: 'var(--muted)' }}>
@@ -126,7 +129,7 @@ export default function Shell({
           </p>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <button onClick={signOut} className="btn btn-outline !p-2.5 !rounded-full md:hidden" aria-label="Sign out">
+            <button onClick={signOut} className="btn btn-outline !p-2.5 !rounded-full md:hidden" aria-label={t("signOut")}>
               <LogOut size={16} />
             </button>
           </div>

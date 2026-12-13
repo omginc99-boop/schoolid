@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge } from '@/components/ui/primitives';
@@ -5,6 +6,7 @@ import { formatDate } from '@/lib/format';
 import { Building2, Users, Wallet, Activity, Globe2 } from 'lucide-react';
 
 export default async function SuperAdminDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.superAdminDashboard');
   const supabase = await createClient();
 
   const [schoolsQ, profilesQ, subscriptionsQ, auditQ] = await Promise.all([
@@ -28,25 +30,25 @@ export default async function SuperAdminDashboard({ ctx }: { ctx: SessionContext
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <Globe2 size={22} style={{ color: 'var(--brand)' }} /> Platform control
+          <Globe2 size={22} style={{ color: 'var(--brand)' }} /> {t('title')}
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Every school, subscription and audit trail on SchoolID.
+          {t('subtitle')}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Schools" value={schools.length} icon={Building2} />
-        <StatCard label="Active identities" value={profilesQ.count ?? 0} sub="across all schools" icon={Users} />
-        <StatCard label="Paying subscriptions" value={active} sub={`${trials} on trial`} icon={Wallet} tone="ok" />
-        <StatCard label="Past due" value={pastDue} icon={Activity} tone={pastDue > 0 ? 'bad' : 'ok'} />
+        <StatCard label={t('schools')} value={schools.length} icon={Building2} />
+        <StatCard label={t('activeIdentities')} value={profilesQ.count ?? 0} sub={t('acrossAllSchools')} icon={Users} />
+        <StatCard label={t('payingSubscriptions')} value={active} sub={t('onTrial', { count: trials })} icon={Wallet} tone="ok" />
+        <StatCard label={t('pastDue')} value={pastDue} icon={Activity} tone={pastDue > 0 ? 'bad' : 'ok'} />
       </div>
 
-      <PanelCard title="Schools">
+      <PanelCard title={t('schools')}>
         {schools.length ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>School</th><th>Type</th><th>Location</th><th>Plan</th><th>Billing</th><th>Joined</th></tr></thead>
+              <thead><tr><th>{t('colSchool')}</th><th>{t('colType')}</th><th>{t('colLocation')}</th><th>{t('colPlan')}</th><th>{t('colBilling')}</th><th>{t('colJoined')}</th></tr></thead>
               <tbody>
                 {schools.map(s => (
                   <tr key={s.id}>
@@ -65,11 +67,11 @@ export default async function SuperAdminDashboard({ ctx }: { ctx: SessionContext
             </table>
           </div>
         ) : (
-          <EmptyState icon={Building2} message="No schools yet" hint="Schools appear here the moment they register." />
+          <EmptyState icon={Building2} message={t('noSchools')} hint={t('noSchoolsHint')} />
         )}
       </PanelCard>
 
-      <PanelCard title="Platform audit feed">
+      <PanelCard title={t('auditFeed')}>
         {(auditQ.data ?? []).length ? (
           <ul className="space-y-2.5">
             {(auditQ.data ?? []).map(a => (
@@ -81,15 +83,15 @@ export default async function SuperAdminDashboard({ ctx }: { ctx: SessionContext
                     {a.entity ? <span style={{ color: 'var(--muted)' }}> · {a.entity}</span> : null}
                   </p>
                   <p className="text-xs" style={{ color: 'var(--muted)' }}>
-                    {(a.schools as { name?: string } | null)?.name ?? 'Platform'} · {formatDate(a.created_at)}
+                    {(a.schools as { name?: string } | null)?.name ?? t('platformFallback')} · {formatDate(a.created_at)}
                   </p>
                 </div>
               </li>
             ))}
           </ul>
         ) : (
-          <EmptyState icon={Activity} message="No audit events yet"
-            hint="Privileged actions across all tenants are recorded here, append-only." />
+          <EmptyState icon={Activity} message={t('noAudit')}
+            hint={t('noAuditHint')} />
         )}
       </PanelCard>
     </div>

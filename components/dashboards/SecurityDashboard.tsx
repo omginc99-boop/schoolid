@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge } from '@/components/ui/primitives';
@@ -9,6 +10,7 @@ function timeOf(iso: string): string {
 }
 
 export default async function SecurityDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.securityDashboard');
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
   const todayStart = new Date();
@@ -34,44 +36,44 @@ export default async function SecurityDashboard({ ctx }: { ctx: SessionContext }
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Security desk</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Gate activity and visitor management for {ctx.school?.name}.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard label="Visitors on site" value={onSite.length} sub="not yet checked out" icon={UserCheck}
+        <StatCard label={t('visitorsOnSite')} value={onSite.length} sub={t('notYetCheckedOut')} icon={UserCheck}
           tone={onSite.length > 0 ? 'brand' : 'ok'} />
-        <StatCard label="Gate entries today" value={insToday} icon={DoorOpen} />
-        <StatCard label="QR scans today" value={entries.length} icon={ShieldCheck} tone="gold" />
+        <StatCard label={t('gateEntriesToday')} value={insToday} icon={DoorOpen} />
+        <StatCard label={t('qrScansToday')} value={entries.length} icon={ShieldCheck} tone="gold" />
       </div>
 
-      <PanelCard title="Verify a SchoolID">
+      <PanelCard title={t('verifyPanel')}>
         <VerifyLauncher />
       </PanelCard>
 
       <div className="grid lg:grid-cols-2 gap-5">
-        <PanelCard title="Visitor log">
+        <PanelCard title={t('visitorLog')}>
           {visitors.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Visitor</th><th>Purpose</th><th>Badge</th><th>Status</th></tr></thead>
+                <thead><tr><th>{t('colVisitor')}</th><th>{t('colPurpose')}</th><th>{t('colBadge')}</th><th>{t('colStatus')}</th></tr></thead>
                 <tbody>
                   {visitors.map(v => (
                     <tr key={v.id}>
                       <td>
                         <p className="font-medium">{v.full_name}</p>
                         <p className="text-xs" style={{ color: 'var(--muted)' }}>
-                          Host: {(v.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? '—'}
+                          {t('host', { name: (v.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? '—' })}
                         </p>
                       </td>
                       <td className="max-w-[160px] truncate" style={{ color: 'var(--muted)' }}>{v.purpose}</td>
                       <td className="font-mono text-[13px]">{v.badge_number}</td>
                       <td>
                         {v.checked_out_at
-                          ? <span className="badge badge-muted">checked out</span>
-                          : <span className="badge badge-ok">on site</span>}
+                          ? <span className="badge badge-muted">{t('checkedOut')}</span>
+                          : <span className="badge badge-ok">{t('onSite')}</span>}
                       </td>
                     </tr>
                   ))}
@@ -79,15 +81,15 @@ export default async function SecurityDashboard({ ctx }: { ctx: SessionContext }
               </table>
             </div>
           ) : (
-            <EmptyState icon={UserCheck} message="No visitors logged" />
+            <EmptyState icon={UserCheck} message={t('noVisitors')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Gate activity — today">
+        <PanelCard title={t('gateActivityToday')}>
           {entries.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Person</th><th>SchoolID</th><th>Gate</th><th>Time</th><th></th></tr></thead>
+                <thead><tr><th>{t('colPerson')}</th><th>{t('colSchoolId')}</th><th>{t('colGate')}</th><th>{t('colTime')}</th><th></th></tr></thead>
                 <tbody>
                   {entries.map(e => {
                     const p = e.profiles as { role?: string; schoolid_number?: string; people?: { full_name?: string } } | null;
@@ -109,7 +111,7 @@ export default async function SecurityDashboard({ ctx }: { ctx: SessionContext }
               </table>
             </div>
           ) : (
-            <EmptyState icon={DoorOpen} message="No scans today" hint="QR gate scans will appear here in real time." />
+            <EmptyState icon={DoorOpen} message={t('noScansToday')} hint={t('noScansTodayHint')} />
           )}
         </PanelCard>
       </div>

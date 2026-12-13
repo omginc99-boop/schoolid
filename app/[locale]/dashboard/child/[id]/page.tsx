@@ -2,7 +2,8 @@
 // conduct. Parents reach it for their own children, staff for any student in
 // their school — RLS decides, so an unauthorised id simply returns nothing.
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { requireSession } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { StatCard, PanelCard, EmptyState, StatusBadge, Avatar, ProgressRing } from '@/components/ui/primitives';
@@ -15,6 +16,7 @@ import {
 export const metadata = { title: 'Student tracking' };
 
 export default async function ChildPage({ params }: { params: Promise<{ id: string }> }) {
+  const t = await getTranslations('dashboard.childProfilePage');
   const { id } = await params;
   const ctx = await requireSession();
   const supabase = await createClient();
@@ -35,9 +37,9 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
     supabase.from('incidents').select('category, description, status, occurred_on').eq('student_profile_id', id).order('occurred_on', { ascending: false }).limit(6),
   ]);
 
-  const name = (student.people as { full_name?: string } | null)?.full_name ?? 'Student';
+  const name = (student.people as { full_name?: string } | null)?.full_name ?? t('defaultStudentName');
   const photo = (student.people as { photo_url?: string } | null)?.photo_url ?? null;
-  const className = (enrollmentQ.data?.classes as { name?: string } | null)?.name ?? 'Not enrolled';
+  const className = (enrollmentQ.data?.classes as { name?: string } | null)?.name ?? t('notEnrolled');
 
   const attendance = attendanceQ.data ?? [];
   const present = attendance.filter(a => a.status === 'present' || a.status === 'late').length;
@@ -78,10 +80,10 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <Link href="/dashboard" className="text-sm font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--brand)' }}>
-          <ArrowLeft size={15} /> Back to dashboard
+          <ArrowLeft size={15} /> {t('backToDashboard')}
         </Link>
         <Link href={`/dashboard/report-card/${id}`} className="btn btn-primary !py-2 !text-[13px]">
-          <FileText size={14} /> Report card
+          <FileText size={14} /> {t('reportCard')}
         </Link>
       </div>
 
@@ -98,30 +100,30 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
           </div>
         </div>
         {attendance.length ? (
-          <ProgressRing value={attendancePct} size={88} label="attendance"
+          <ProgressRing value={attendancePct} size={88} label={t('attendance')}
             tone={attendancePct >= 90 ? 'ok' : attendancePct >= 75 ? 'warn' : 'bad'} />
         ) : null}
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Attendance" value={attendance.length ? `${attendancePct}%` : '—'}
-          sub={`${attendance.length} days recorded`} icon={ClipboardCheck}
+        <StatCard label={t('attendance')} value={attendance.length ? `${attendancePct}%` : '—'}
+          sub={t('daysRecorded', { count: attendance.length })} icon={ClipboardCheck}
           tone={attendancePct >= 90 ? 'ok' : attendancePct >= 75 ? 'warn' : 'bad'} />
-        <StatCard label="Days absent" value={absences} sub={`${lates} late`} icon={AlertTriangle}
+        <StatCard label={t('daysAbsent')} value={absences} sub={t('lateCount', { count: lates })} icon={AlertTriangle}
           tone={absences > 5 ? 'bad' : absences > 2 ? 'warn' : 'ok'} />
-        <StatCard label="Average score" value={avg !== null ? `${avg}%` : '—'}
-          sub={`${results.length} results`} icon={Trophy} tone="gold" />
-        <StatCard label="Fees outstanding" value={formatMoney(balance, currency)} icon={Wallet}
+        <StatCard label={t('averageScore')} value={avg !== null ? `${avg}%` : '—'}
+          sub={t('resultsCount', { count: results.length })} icon={Trophy} tone="gold" />
+        <StatCard label={t('feesOutstanding')} value={formatMoney(balance, currency)} icon={Wallet}
           tone={balance > 0 ? 'warn' : 'ok'} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Attendance trend — by week" className="lg:col-span-2">
+        <PanelCard title={t('attendanceTrendByWeek')} className="lg:col-span-2">
           {trend.length ? <TrendAreaChart data={trend} xKey="week" yKey="rate" suffix="%" />
-            : <EmptyState icon={ClipboardCheck} message="No attendance recorded yet" />}
+            : <EmptyState icon={ClipboardCheck} message={t('noAttendanceYet')} />}
         </PanelCard>
 
-        <PanelCard title="Recent days">
+        <PanelCard title={t('recentDays')}>
           {attendance.length ? (
             <ul className="space-y-2">
               {attendance.slice(0, 8).map((a, i) => (
@@ -131,16 +133,16 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
                 </li>
               ))}
             </ul>
-          ) : <EmptyState message="Nothing recorded" />}
+          ) : <EmptyState message={t('nothingRecorded')} />}
         </PanelCard>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Results" className="lg:col-span-2">
+        <PanelCard title={t('results')} className="lg:col-span-2">
           {results.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Subject</th><th>Score</th><th>Grade</th><th>Remark</th></tr></thead>
+                <thead><tr><th>{t('subject')}</th><th>{t('score')}</th><th>{t('grade')}</th><th>{t('remark')}</th></tr></thead>
                 <tbody>
                   {results.map((r, i) => (
                     <tr key={i}>
@@ -153,11 +155,11 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
                 </tbody>
               </table>
             </div>
-          ) : <EmptyState icon={FileText} message="No results published yet" />}
+          ) : <EmptyState icon={FileText} message={t('noResultsPublished')} />}
         </PanelCard>
 
         <div className="space-y-5">
-          <PanelCard title="Fees">
+          <PanelCard title={t('fees')}>
             {invoices.length ? (
               <ul className="space-y-2.5">
                 {invoices.map(inv => {
@@ -169,16 +171,16 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
                         <span className="font-mono text-[13px]">{inv.number}</span>
                         <StatusBadge status={inv.status} />
                       </div>
-                      <p className="text-sm font-semibold mt-1">{formatMoney(due, currency)} due</p>
-                      <p className="text-xs" style={{ color: 'var(--muted)' }}>by {formatDate(inv.due_on)}</p>
+                      <p className="text-sm font-semibold mt-1">{t('amountDue', { amount: formatMoney(due, currency) })}</p>
+                      <p className="text-xs" style={{ color: 'var(--muted)' }}>{t('byDate', { date: formatDate(inv.due_on) })}</p>
                     </li>
                   );
                 })}
               </ul>
-            ) : <EmptyState icon={Wallet} message="No invoices" />}
+            ) : <EmptyState icon={Wallet} message={t('noInvoices')} />}
           </PanelCard>
 
-          <PanelCard title="Conduct">
+          <PanelCard title={t('conduct')}>
             {(incidentsQ.data ?? []).length ? (
               <ul className="space-y-2.5">
                 {(incidentsQ.data ?? []).map((i, k) => (
@@ -192,7 +194,7 @@ export default async function ChildPage({ params }: { params: Promise<{ id: stri
                   </li>
                 ))}
               </ul>
-            ) : <EmptyState icon={QrCode} message="No incidents — all good" />}
+            ) : <EmptyState icon={QrCode} message={t('noIncidents')} />}
           </PanelCard>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
-import { requireSession } from '@/lib/auth';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { requireSession, redirectNever } from '@/lib/auth';
 import Announcements from '@/components/messages/Announcements';
 
 export const metadata = { title: 'Announcements' };
@@ -10,15 +10,16 @@ const STAFF = [
 ];
 
 export default async function AnnouncementsPage() {
+  const t = await getTranslations('dashboard.announcementsPage');
   const ctx = await requireSession();
-  if (!ctx.profile.school_id) redirect('/dashboard');
+  if (!ctx.profile.school_id) redirectNever({ href: '/dashboard', locale: await getLocale() });
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Announcements</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          School-wide news, class notices and emergency alerts.
+          {t('subtitle')}
         </p>
       </div>
       <Announcements

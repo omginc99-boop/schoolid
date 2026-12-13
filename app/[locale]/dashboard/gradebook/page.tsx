@@ -1,14 +1,25 @@
-import { redirect } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { redirect } from '@/i18n/navigation';
 import { requireSession } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import Gradebook from '@/components/gradebook/Gradebook';
 
 export const metadata = { title: 'Gradebook' };
 
+// next-intl's redirect() has a conditional-type return signature that
+// TypeScript's control-flow analysis doesn't recognize as `never`, so a bare
+// `if (!x) redirect(...)` fails to narrow `x` afterward. This wrapper's plain
+// `never` return type narrows correctly.
+function redirectNever(args: Parameters<typeof redirect>[0]): never {
+  redirect(args);
+  throw new Error('unreachable');
+}
+
 export default async function GradebookPage() {
+  const t = await getTranslations('dashboard.gradebookPage');
   const ctx = await requireSession();
   const allowed = ['teacher', 'school_admin', 'principal', 'registrar'];
-  if (!allowed.includes(ctx.profile.role) || !ctx.profile.school_id) redirect('/dashboard');
+  if (!allowed.includes(ctx.profile.role) || !ctx.profile.school_id) redirectNever({ href: '/dashboard', locale: await getLocale() });
 
   const supabase = await createClient();
   const schoolId = ctx.profile.school_id;
@@ -49,9 +60,9 @@ export default async function GradebookPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Gradebook</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Enter exam marks. Grades are worked out for you, and report cards update automatically.
+          {t('subtitle')}
         </p>
       </div>
       <Gradebook

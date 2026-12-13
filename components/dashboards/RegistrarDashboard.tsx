@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge } from '@/components/ui/primitives';
@@ -5,15 +6,11 @@ import { formatDate } from '@/lib/format';
 import type { AdmissionStatus } from '@/lib/types';
 import { ScrollText, Award, GraduationCap, Inbox } from 'lucide-react';
 
-const PIPELINE: { status: AdmissionStatus; label: string }[] = [
-  { status: 'pending', label: 'Pending' },
-  { status: 'review', label: 'In review' },
-  { status: 'interview', label: 'Interview' },
-  { status: 'admitted', label: 'Admitted' },
-  { status: 'rejected', label: 'Rejected' },
-];
+const PIPELINE_STATUSES: AdmissionStatus[] = ['pending', 'review', 'interview', 'admitted', 'rejected'];
 
 export default async function RegistrarDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.registrarDashboard');
+  const PIPELINE = PIPELINE_STATUSES.map(status => ({ status, label: t(`pipeline.${status}`) }));
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
 
@@ -37,22 +34,22 @@ export default async function RegistrarDashboard({ ctx }: { ctx: SessionContext 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Registrar</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Admissions, certificates and alumni for {ctx.school?.name}.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Applications" value={applications.length} icon={Inbox} />
-        <StatCard label="Awaiting action" value={(counts.pending ?? 0) + (counts.review ?? 0)}
+        <StatCard label={t('applications')} value={applications.length} icon={Inbox} />
+        <StatCard label={t('awaitingAction')} value={(counts.pending ?? 0) + (counts.review ?? 0)}
           icon={ScrollText} tone={(counts.pending ?? 0) > 0 ? 'warn' : 'ok'} />
-        <StatCard label="Admitted" value={counts.admitted ?? 0} icon={GraduationCap} tone="ok" />
-        <StatCard label="Alumni" value={alumniQ.count ?? 0} icon={Award} tone="gold" />
+        <StatCard label={t('admitted')} value={counts.admitted ?? 0} icon={GraduationCap} tone="ok" />
+        <StatCard label={t('alumni')} value={alumniQ.count ?? 0} icon={Award} tone="gold" />
       </div>
 
       {/* Pipeline */}
-      <PanelCard title="Admissions pipeline">
+      <PanelCard title={t('admissionsPipeline')}>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {PIPELINE.map(p => (
             <div key={p.status} className="p-4 rounded-xl text-center" style={{ background: 'var(--surface-2)' }}>
@@ -64,11 +61,11 @@ export default async function RegistrarDashboard({ ctx }: { ctx: SessionContext 
       </PanelCard>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Applications" className="lg:col-span-2">
+        <PanelCard title={t('applications')} className="lg:col-span-2">
           {applications.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Applicant</th><th>Level</th><th>Guardian</th><th>Submitted</th><th>Status</th></tr></thead>
+                <thead><tr><th>{t('colApplicant')}</th><th>{t('colLevel')}</th><th>{t('colGuardian')}</th><th>{t('colSubmitted')}</th><th>{t('colStatus')}</th></tr></thead>
                 <tbody>
                   {applications.map(a => (
                     <tr key={a.id}>
@@ -86,11 +83,11 @@ export default async function RegistrarDashboard({ ctx }: { ctx: SessionContext 
               </table>
             </div>
           ) : (
-            <EmptyState icon={Inbox} message="No applications yet" />
+            <EmptyState icon={Inbox} message={t('noApplications')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Certificates issued">
+        <PanelCard title={t('certificatesIssued')}>
           {(certificatesQ.data ?? []).length ? (
             <ul className="space-y-3">
               {(certificatesQ.data ?? []).map(c => (
@@ -107,7 +104,7 @@ export default async function RegistrarDashboard({ ctx }: { ctx: SessionContext 
               ))}
             </ul>
           ) : (
-            <EmptyState icon={Award} message="No certificates issued" />
+            <EmptyState icon={Award} message={t('noCertificates')} />
           )}
         </PanelCard>
       </div>

@@ -4,6 +4,7 @@
 // student and saves. Re-saving updates marks in place (unique constraint on
 // exam+student+subject), so it's safe to come back and correct anything.
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Avatar, EmptyState } from '@/components/ui/primitives';
 import { gradeLetter, gradeRemark, percentage, GRADE_BANDS } from '@/lib/grading';
@@ -22,6 +23,7 @@ export default function Gradebook({
   schoolId: string; myProfileId: string;
   classes: Opt[]; subjects: Opt[];
 }) {
+  const t = useTranslations('dashboard.gradebook');
   const [exams, setExams] = useState<Opt[]>([]);
   const [terms, setTerms] = useState<Opt[]>([]);
   const [examId, setExamId] = useState('');
@@ -79,7 +81,7 @@ export default function Gradebook({
       const p = r.profiles as { schoolid_number?: string; people?: { full_name?: string } } | null;
       return {
         profileId: r.student_profile_id,
-        name: p?.people?.full_name ?? 'Student',
+        name: p?.people?.full_name ?? t('defaultStudentName'),
         schoolidNumber: p?.schoolid_number ?? null,
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
@@ -88,7 +90,7 @@ export default function Gradebook({
     for (const r of existing ?? []) prefill[r.student_profile_id] = String(r.score);
     if ((existing ?? []).length) {
       setMaxScore(Number((existing ?? [])[0].max_score) || 100);
-      setOk('Marks already recorded for this exam and subject — edit and save again to update them.');
+      setOk(t('alreadyRecordedNotice'));
     }
 
     setStudents(rows);
@@ -114,29 +116,29 @@ export default function Gradebook({
       setExamId(data.id);
       setCreatingExam(false);
       setNewExamName('');
-      setOk(`Exam "${data.name}" created — enter marks below.`);
+      setOk(t('examCreatedNotice', { name: data.name }));
     }
     setSaving(false);
   }
 
   async function save() {
-    if (!examId) { setError('Choose or create an exam first.'); return; }
+    if (!examId) { setError(t('errors.chooseExamFirst')); return; }
     const entries = students
       .map(s => ({ s, raw: scores[s.profileId] }))
       .filter(x => x.raw !== undefined && x.raw !== '');
-    if (!entries.length) { setError('Enter at least one mark before saving.'); return; }
+    if (!entries.length) { setError(t('errors.enterAtLeastOneMark')); return; }
 
     const bad = entries.find(x => {
       const n = Number(x.raw);
       return Number.isNaN(n) || n < 0 || n > maxScore;
     });
-    if (bad) { setError(`"${bad.raw}" is not a valid mark for ${bad.s.name} — must be between 0 and ${maxScore}.`); return; }
+    if (bad) { setError(t('errors.invalidMark', { raw: bad.raw, name: bad.s.name, max: maxScore })); return; }
 
     setSaving(true); setError(null); setOk(null);
     const supabase = createClient();
 
     const { data: exam } = await supabase.from('exams').select('term_id').eq('id', examId).maybeSingle();
-    if (!exam) { setError('That exam no longer exists.'); setSaving(false); return; }
+    if (!exam) { setError(t('errors.examNoLongerExists')); setSaving(false); return; }
 
     const rows = entries.map(({ s, raw }) => {
       const score = Number(raw);
@@ -159,7 +161,7 @@ export default function Gradebook({
       .upsert(rows, { onConflict: 'exam_id,student_profile_id,subject_id' });
 
     if (error) setError(error.message);
-    else setOk(`Saved ${rows.length} mark${rows.length === 1 ? '' : 's'}. Report cards will pick these up automatically.`);
+    else setOk(t('savedMarksNotice', { count: rows.length }));
     setSaving(false);
   }
 
@@ -168,8 +170,8 @@ export default function Gradebook({
   if (!classes.length || !subjects.length) {
     return (
       <div className="card">
-        <EmptyState icon={BookOpen} message="No classes or subjects yet"
-          hint="Set up classes and subjects under School setup before entering marks." />
+        <EmptyState icon={BookOpen} message={t('noClassesOrSubjectsMessage')}
+          hint={t('noClassesOrSubjectsHint')} />
       </div>
     );
   }
@@ -180,29 +182,29 @@ export default function Gradebook({
       <div className="card p-4 space-y-4">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <div>
-            <label htmlFor="gexam" className="text-sm font-medium">Exam</label>
+            <label htmlFor="gexam" className="text-sm font-medium">{t('examLabel')}</label>
             <select id="gexam" className="input mt-1.5" value={examId}
               onChange={e => setExamId(e.target.value)} disabled={saving}>
               {exams.length ? exams.map(e => <option key={e.id} value={e.id}>{e.name}</option>)
-                : <option value="">— none yet —</option>}
+                : <option value="">{t('noneYet')}</option>}
             </select>
           </div>
           <div>
-            <label htmlFor="gclass" className="text-sm font-medium">Class</label>
+            <label htmlFor="gclass" className="text-sm font-medium">{t('classLabel')}</label>
             <select id="gclass" className="input mt-1.5" value={classId}
               onChange={e => setClassId(e.target.value)} disabled={saving}>
               {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="gsubject" className="text-sm font-medium">Subject</label>
+            <label htmlFor="gsubject" className="text-sm font-medium">{t('subjectLabel')}</label>
             <select id="gsubject" className="input mt-1.5" value={subjectId}
               onChange={e => setSubjectId(e.target.value)} disabled={saving}>
               {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="gmax" className="text-sm font-medium">Total marks</label>
+            <label htmlFor="gmax" className="text-sm font-medium">{t('totalMarksLabel')}</label>
             <input id="gmax" type="number" min={1} max={1000} className="input mt-1.5" value={maxScore}
               onChange={e => setMaxScore(Math.max(1, Number(e.target.value) || 100))} disabled={saving} />
           </div>
@@ -212,19 +214,19 @@ export default function Gradebook({
           <form onSubmit={createExam} className="grid sm:grid-cols-[1fr_1fr_auto_auto] gap-3 items-end p-3 rounded-xl"
             style={{ background: 'var(--surface-2)' }}>
             <div>
-              <label htmlFor="nexam" className="text-sm font-medium">New exam name</label>
-              <input id="nexam" required className="input mt-1.5" placeholder="e.g. End of Term Examination"
+              <label htmlFor="nexam" className="text-sm font-medium">{t('newExamNameLabel')}</label>
+              <input id="nexam" required className="input mt-1.5" placeholder={t('newExamNamePlaceholder')}
                 value={newExamName} onChange={e => setNewExamName(e.target.value)} disabled={saving} />
             </div>
             <div>
-              <label htmlFor="nterm" className="text-sm font-medium">Term</label>
+              <label htmlFor="nterm" className="text-sm font-medium">{t('termLabel')}</label>
               <select id="nterm" className="input mt-1.5" value={newExamTerm}
                 onChange={e => setNewExamTerm(e.target.value)} disabled={saving}>
-                {terms.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+                {terms.map(term => <option key={term.id} value={term.id}>{term.name}</option>)}
               </select>
             </div>
             <button type="submit" className="btn btn-primary !py-2.5" disabled={saving || !newExamName.trim()}>
-              {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Create
+              {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} {t('create')}
             </button>
             <button type="button" className="btn btn-outline !py-2.5" onClick={() => setCreatingExam(false)} disabled={saving}>
               <X size={15} />
@@ -232,7 +234,7 @@ export default function Gradebook({
           </form>
         ) : (
           <button className="btn btn-outline !py-2 !text-[13px]" onClick={() => setCreatingExam(true)} disabled={saving}>
-            <Plus size={14} /> New exam
+            <Plus size={14} /> {t('newExam')}
           </button>
         )}
       </div>
@@ -244,10 +246,14 @@ export default function Gradebook({
       <div className="card">
         <div className="flex items-center justify-between gap-3 p-4" style={{ borderBottom: '1px solid var(--border)' }}>
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            <span className="font-semibold" style={{ color: 'var(--text)' }}>{entered}</span> of {students.length} marks entered
+            {t.rich('enteredCount', {
+              entered: (chunks) => <span className="font-semibold" style={{ color: 'var(--text)' }}>{chunks}</span>,
+              count: entered,
+              total: students.length,
+            })}
           </p>
           <button onClick={save} className="btn btn-primary" disabled={saving || loading || !students.length}>
-            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save marks
+            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} {t('saveMarks')}
           </button>
         </div>
 
@@ -272,7 +278,7 @@ export default function Gradebook({
                     <input
                       type="number" min={0} max={maxScore} className="input !w-24 text-center"
                       placeholder="—" value={raw} disabled={saving}
-                      aria-label={`Mark for ${s.name} out of ${maxScore}`}
+                      aria-label={t('markForStudent', { name: s.name, max: maxScore })}
                       onChange={e => setScores(v => ({ ...v, [s.profileId]: e.target.value }))}
                     />
                     <span className="text-[13px] w-10" style={{ color: 'var(--muted)' }}>/{maxScore}</span>
@@ -288,8 +294,8 @@ export default function Gradebook({
             })}
           </ul>
         ) : (
-          <EmptyState icon={BookOpen} message="No students enrolled in this class"
-            hint="Enroll students first and they'll appear here." />
+          <EmptyState icon={BookOpen} message={t('noStudentsMessage')}
+            hint={t('noStudentsHint')} />
         )}
       </div>
     </div>

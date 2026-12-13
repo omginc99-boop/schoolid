@@ -1,20 +1,21 @@
-import { redirect } from 'next/navigation';
-import { requireSession } from '@/lib/auth';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { requireSession, redirectNever } from '@/lib/auth';
 import StudentManager from '@/components/students/StudentManager';
 
 export const metadata = { title: 'Students' };
 
 export default async function StudentsPage() {
+  const t = await getTranslations('dashboard.studentsPage');
   const ctx = await requireSession();
   const allowed = ['school_admin', 'principal', 'registrar', 'teacher'];
-  if (!allowed.includes(ctx.profile.role) || !ctx.profile.school_id) redirect('/dashboard');
+  if (!allowed.includes(ctx.profile.role) || !ctx.profile.school_id) redirectNever({ href: '/dashboard', locale: await getLocale() });
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Students &amp; parents</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Enroll students, add parents and link families. Every person added is issued a verified SchoolID.
+          {t('subtitle')}
         </p>
       </div>
       <StudentManager schoolId={ctx.profile.school_id} />

@@ -5,6 +5,7 @@
 // The amount sent is only a request: the server recomputes what is actually
 // outstanding and refuses anything outside it, so nothing here is trusted.
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Loader2, CreditCard, AlertCircle } from 'lucide-react';
 
 export default function PayButton({
@@ -16,6 +17,7 @@ export default function PayButton({
   allowPartial: boolean;
   minPartial: number;
 }) {
+  const t = useTranslations('dashboard.payButton');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -31,14 +33,14 @@ export default function PayButton({
       });
       const out = await res.json();
       if (!res.ok || !out.ok) {
-        setError(out.error ?? `Checkout failed (${res.status}).`);
+        setError(out.error ?? t('checkoutFailed', { status: res.status }));
         setBusy(false);
         return;
       }
       // Leaves SchoolID for Paystack's hosted page.
       window.location.href = out.authorizationUrl;
     } catch {
-      setError('Could not reach the payment service. Please try again.');
+      setError(t('unreachable'));
       setBusy(false);
     }
   }
@@ -53,12 +55,12 @@ export default function PayButton({
         <button className="btn btn-primary !py-2 !px-3.5 !text-[13px]"
           disabled={busy} onClick={() => pay()}>
           {busy ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
-          Pay {currency} {outstanding.toLocaleString()}
+          {t('payAmount', { currency, amount: outstanding.toLocaleString() })}
         </button>
         {allowPartial && outstanding > 0 ? (
           <button className="btn btn-outline !py-2 !px-3.5 !text-[13px]"
             disabled={busy} onClick={() => setOpen(o => !o)}>
-            Pay part
+            {t('payPart')}
           </button>
         ) : null}
       </div>
@@ -70,16 +72,16 @@ export default function PayButton({
             inputMode="decimal"
             value={amount}
             onChange={e => setAmount(e.target.value)}
-            aria-label={`Amount to pay in ${currency}`}
+            aria-label={t('amountInputLabel', { currency })}
           />
           <button className="btn btn-primary !py-2 !px-3.5 !text-[13px]"
             disabled={busy || !partialValid} onClick={() => pay(parsed)}>
-            Pay this amount
+            {t('payThisAmount')}
           </button>
           <span className="text-[12px]" style={{ color: 'var(--muted)' }}>
             {minPartial > 0
-              ? `Minimum ${currency} ${minPartial.toLocaleString()} · balance ${currency} ${outstanding.toLocaleString()}`
-              : `Balance ${currency} ${outstanding.toLocaleString()}`}
+              ? t('minimumAndBalance', { currency, min: minPartial.toLocaleString(), balance: outstanding.toLocaleString() })
+              : t('balance', { currency, amount: outstanding.toLocaleString() })}
           </span>
         </div>
       ) : null}

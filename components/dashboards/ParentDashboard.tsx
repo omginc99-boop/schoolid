@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, Avatar, ProgressRing } from '@/components/ui/primitives';
@@ -15,6 +16,7 @@ interface ChildSummary {
 }
 
 export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.parentDashboard');
   const supabase = await createClient();
   const me = ctx.profile.id;
   const currency = ctx.school?.currency ?? 'NGN';
@@ -75,7 +77,7 @@ export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) 
     const enr = enrollments.find(e => e.student_profile_id === l.student_profile_id);
     return {
       profileId: l.student_profile_id,
-      name: prof?.people?.full_name ?? 'Child',
+      name: prof?.people?.full_name ?? t('fallbackChildName'),
       className: (enr?.classes as { name?: string } | null)?.name ?? '—',
       attendancePct: att.length ? pct(present, att.length) : null,
       avgScore: avg,
@@ -90,19 +92,19 @@ export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) 
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          Welcome, {ctx.profile.people?.full_name?.split(' ')[0]}
+          {t('welcome', { name: ctx.profile.people?.full_name?.split(' ')[0] ?? '' })}
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          {children.length} {children.length === 1 ? 'child' : 'children'} on SchoolID · everything in one place.
+          {t('subtitle', { count: children.length })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard label="Children" value={children.length} icon={Users} />
-        <StatCard label="Total fees due" value={formatMoney(totalBalance, currency)}
-          sub={totalBalance > 0 ? 'pay online below' : 'all settled 🎉'} icon={Wallet}
+        <StatCard label={t('children')} value={children.length} icon={Users} />
+        <StatCard label={t('totalFeesDue')} value={formatMoney(totalBalance, currency)}
+          sub={totalBalance > 0 ? t('payOnlineBelow') : t('allSettled')} icon={Wallet}
           tone={totalBalance > 0 ? 'warn' : 'ok'} />
-        <StatCard label="Unread messages" value={unread} sub="from teachers" icon={MessageSquare}
+        <StatCard label={t('unreadMessages')} value={unread} sub={t('fromTeachers')} icon={MessageSquare}
           tone={unread > 0 ? 'brand' : 'ok'} />
       </div>
 
@@ -118,36 +120,36 @@ export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) 
                 <p className="text-[13px]" style={{ color: 'var(--muted)' }}>{c.className}</p>
               </div>
               {c.attendancePct !== null ? (
-                <ProgressRing value={c.attendancePct} size={62} label="attend."
+                <ProgressRing value={c.attendancePct} size={62} label={t('attendAbbrev')}
                   tone={c.attendancePct >= 90 ? 'ok' : c.attendancePct >= 75 ? 'warn' : 'bad'} />
               ) : null}
             </div>
             <div className="grid grid-cols-2 gap-3 mt-4">
               <div className="p-3 rounded-xl" style={{ background: 'var(--surface-2)' }}>
-                <p className="text-xs" style={{ color: 'var(--muted)' }}>Average score</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{t('averageScore')}</p>
                 <p className="text-lg font-bold">{c.avgScore !== null ? `${c.avgScore}%` : '—'}</p>
               </div>
               <div className="p-3 rounded-xl" style={{ background: c.balance > 0 ? 'var(--warning-soft)' : 'var(--success-soft)' }}>
-                <p className="text-xs" style={{ color: 'var(--muted)' }}>Fees outstanding</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{t('feesOutstanding')}</p>
                 <p className="text-lg font-bold" style={{ color: c.balance > 0 ? 'var(--warning)' : 'var(--success)' }}>
                   {formatMoney(c.balance, currency)}
                 </p>
               </div>
             </div>
             <p className="text-[13px] mt-3 font-semibold" style={{ color: 'var(--brand)' }}>
-              View full record →
+              {t('viewFullRecord')} →
             </p>
           </Link>
         )) : (
           <div className="card md:col-span-2">
-            <EmptyState icon={GraduationCap} message="No children linked yet"
-              hint="Ask the school administrator to link your children to your account." />
+            <EmptyState icon={GraduationCap} message={t('noChildrenLinked')}
+              hint={t('askAdminToLinkChildren')} />
           </div>
         )}
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5">
-        <PanelCard title="School announcements">
+        <PanelCard title={t('schoolAnnouncements')}>
           {(announcementsQ.data ?? []).length ? (
             <ul className="space-y-3">
               {(announcementsQ.data ?? []).map(a => (
@@ -162,11 +164,11 @@ export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) 
               ))}
             </ul>
           ) : (
-            <EmptyState icon={Megaphone} message="No announcements yet" />
+            <EmptyState icon={Megaphone} message={t('noAnnouncementsYet')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Upcoming school events">
+        <PanelCard title={t('upcomingSchoolEvents')}>
           {(eventsQ.data ?? []).length ? (
             <ul className="space-y-2.5">
               {(eventsQ.data ?? []).map(e => (
@@ -180,7 +182,7 @@ export default async function ParentDashboard({ ctx }: { ctx: SessionContext }) 
               ))}
             </ul>
           ) : (
-            <EmptyState icon={CalendarDays} message="No upcoming events" />
+            <EmptyState icon={CalendarDays} message={t('noUpcomingEvents')} />
           )}
         </PanelCard>
       </div>

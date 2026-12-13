@@ -4,9 +4,9 @@
 // single class, optionally as an emergency alert); everyone in the school
 // reads what targets their role.
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { EmptyState } from '@/components/ui/primitives';
-import { roleMeta } from '@/lib/roles';
 import type { UserRole } from '@/lib/types';
 import { formatDate } from '@/lib/format';
 import { Loader2, Megaphone, Send, TriangleAlert, Check, AlertCircle } from 'lucide-react';
@@ -23,6 +23,8 @@ const AUDIENCES: UserRole[] = ['student', 'parent', 'teacher', 'school_admin', '
 export default function Announcements({
   schoolId, myProfileId, canPublish,
 }: { schoolId: string; myProfileId: string; canPublish: boolean }) {
+  const t = useTranslations('dashboard.announcements');
+  const tRoles = useTranslations('dashboard.roles');
   const [rows, setRows] = useState<Row[]>([]);
   const [classes, setClasses] = useState<{ id: string; name: string }[]>([]);
   const [title, setTitle] = useState('');
@@ -72,7 +74,7 @@ export default function Announcements({
     await load();
 
     if (!wasEmergency) {
-      setOk('Announcement published. It is now in the feed for everyone you addressed.');
+      setOk(t('publishedOk'));
       setBusy(false);
       return;
     }
@@ -80,7 +82,7 @@ export default function Announcements({
     // Emergency alerts also go out by email, because nobody finds an urgent
     // notice they have to open the app to see. The alert is already published
     // either way — email trouble must not make it look like it failed.
-    setOk('Emergency alert published. Sending emails…');
+    setOk(t('emergencyPublishedSending'));
     try {
       const res = await fetch('/api/announcements/notify', {
         method: 'POST',
@@ -89,20 +91,20 @@ export default function Announcements({
       });
       const out = await res.json();
       if (!res.ok || !out.ok) {
-        setOk('Emergency alert published and visible in the app.');
-        setError(`It was NOT emailed: ${out.error ?? `server returned ${res.status}`}`);
+        setOk(t('emergencyPublishedVisible'));
+        setError(t('notEmailedPrefix', { reason: out.error ?? t('serverReturned', { status: res.status }) }));
       } else if (out.sent === 0) {
-        setOk('Emergency alert published and visible in the app.');
-        setError(out.note ?? 'Nobody addressed has an email address on file, so no email went out.');
+        setOk(t('emergencyPublishedVisible'));
+        setError(out.note ?? t('noEmailAddress'));
       } else {
         setOk(
-          `Emergency alert published and emailed to ${out.sent} ${out.sent === 1 ? 'person' : 'people'}.`
-          + (out.failed ? ` ${out.failed} could not be delivered.` : ''),
+          t('emailedTo', { count: out.sent })
+          + (out.failed ? ` ${t('someFailed', { count: out.failed })}` : ''),
         );
       }
     } catch {
-      setOk('Emergency alert published and visible in the app.');
-      setError('It was NOT emailed — the alert service could not be reached.');
+      setOk(t('emergencyPublishedVisible'));
+      setError(t('notEmailedUnreachable'));
     }
     setBusy(false);
   }
@@ -111,21 +113,21 @@ export default function Announcements({
     <div className="space-y-4">
       {canPublish ? (
         <form className="card p-5 space-y-4" onSubmit={publish}>
-          <h2 className="section-title">Publish an announcement</h2>
+          <h2 className="section-title">{t('publishHeading')}</h2>
 
           <div>
-            <label htmlFor="atitle" className="text-sm font-medium">Title</label>
-            <input id="atitle" required className="input mt-1.5" placeholder="e.g. PTA meeting — Saturday 9am"
+            <label htmlFor="atitle" className="text-sm font-medium">{t('titleLabel')}</label>
+            <input id="atitle" required className="input mt-1.5" placeholder={t('titlePlaceholder')}
               value={title} onChange={e => setTitle(e.target.value)} disabled={busy} />
           </div>
           <div>
-            <label htmlFor="abody" className="text-sm font-medium">Message</label>
-            <textarea id="abody" required rows={3} className="input mt-1.5" placeholder="What do you want everyone to know?"
+            <label htmlFor="abody" className="text-sm font-medium">{t('messageLabel')}</label>
+            <textarea id="abody" required rows={3} className="input mt-1.5" placeholder={t('messagePlaceholder')}
               value={body} onChange={e => setBody(e.target.value)} disabled={busy} />
           </div>
 
           <div>
-            <p className="text-sm font-medium mb-2">Who should see this?</p>
+            <p className="text-sm font-medium mb-2">{t('audienceLabel')}</p>
             <div className="flex flex-wrap gap-1.5">
               {AUDIENCES.map(r => {
                 const on = audience.includes(r);
@@ -136,7 +138,7 @@ export default function Announcements({
                     style={on
                       ? { background: 'var(--brand)', color: '#fff', borderColor: 'transparent' }
                       : { background: 'transparent', color: 'var(--muted)', borderColor: 'var(--border)' }}>
-                    {on ? <Check size={12} /> : null} {roleMeta(r).label}
+                    {on ? <Check size={12} /> : null} {tRoles(r)}
                   </button>
                 );
               })}
@@ -145,10 +147,10 @@ export default function Announcements({
 
           <div className="grid sm:grid-cols-2 gap-4 items-end">
             <div>
-              <label htmlFor="acls" className="text-sm font-medium">Limit to one class (optional)</label>
+              <label htmlFor="acls" className="text-sm font-medium">{t('limitToClassLabel')}</label>
               <select id="acls" className="input mt-1.5" value={classId}
                 onChange={e => setClassId(e.target.value)} disabled={busy}>
-                <option value="">Whole school</option>
+                <option value="">{t('wholeSchool')}</option>
                 {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
@@ -158,15 +160,13 @@ export default function Announcements({
                 onChange={e => setEmergency(e.target.checked)} />
               <span className="text-sm font-medium flex items-center gap-1.5"
                 style={{ color: emergency ? 'var(--danger)' : 'var(--text)' }}>
-                <TriangleAlert size={15} /> Emergency alert
+                <TriangleAlert size={15} /> {t('emergencyAlert')}
               </span>
             </label>
           </div>
 
           <p className="text-[12.5px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-            {emergency
-              ? 'This will be emailed to everyone you addressed above, as well as appearing in the app.'
-              : 'Ordinary announcements appear in the app only. Tick Emergency alert to also email the people you addressed.'}
+            {emergency ? t('emergencyNote') : t('ordinaryNote')}
           </p>
 
           {error ? <p className="text-[13px] rounded-xl p-3 flex gap-2" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}><AlertCircle size={15} className="shrink-0 mt-0.5" />{error}</p> : null}
@@ -175,7 +175,7 @@ export default function Announcements({
           <button type="submit" className={`btn ${emergency ? 'btn-gold' : 'btn-primary'}`}
             disabled={busy || !title.trim() || !body.trim() || !audience.length}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
-            {emergency ? 'Send emergency alert' : 'Publish announcement'}
+            {emergency ? t('sendEmergencyAlert') : t('publishAnnouncement')}
           </button>
         </form>
       ) : null}
@@ -200,7 +200,7 @@ export default function Announcements({
               <div className="flex flex-wrap gap-1.5 mt-3">
                 {a.classes?.name ? <span className="badge badge-gold">{a.classes.name}</span> : null}
                 {(a.audience_roles ?? []).map(r => (
-                  <span key={r} className="badge badge-muted">{roleMeta(r).label}</span>
+                  <span key={r} className="badge badge-muted">{tRoles(r)}</span>
                 ))}
               </div>
               {a.profiles?.people?.full_name ? (
@@ -210,8 +210,8 @@ export default function Announcements({
           ))}
         </div>
       ) : (
-        <div className="card"><EmptyState icon={Megaphone} message="No announcements yet"
-          hint={canPublish ? 'Publish the first one above.' : 'School news will appear here.'} /></div>
+        <div className="card"><EmptyState icon={Megaphone} message={t('noAnnouncements')}
+          hint={canPublish ? t('noAnnouncementsHintPublisher') : t('noAnnouncementsHintReader')} /></div>
       )}
     </div>
   );

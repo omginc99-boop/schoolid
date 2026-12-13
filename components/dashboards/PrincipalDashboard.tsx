@@ -1,3 +1,4 @@
+import { getTranslations, getLocale } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge, Avatar } from '@/components/ui/primitives';
@@ -6,6 +7,8 @@ import { formatMoney, pct } from '@/lib/format';
 import { Users, GraduationCap, ClipboardCheck, Wallet, AlertTriangle, HeartHandshake } from 'lucide-react';
 
 export default async function PrincipalDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.principalDashboard');
+  const locale = await getLocale();
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
   const currency = ctx.school?.currency ?? 'NGN';
@@ -41,14 +44,14 @@ export default async function PrincipalDashboard({ ctx }: { ctx: SessionContext 
   const trend = [...byDay.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, v]) => ({
-      day: new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      day: new Date(date).toLocaleDateString(locale, { day: 'numeric', month: 'short' }),
       rate: pct(v.present, v.total),
     }));
 
   // At-risk students: attendance below 75% over the window
   const byStudent = new Map<string, { name: string; present: number; total: number }>();
   for (const a of attendance) {
-    const name = (a.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? 'Student';
+    const name = (a.profiles as { people?: { full_name?: string } } | null)?.people?.full_name ?? t('fallbackStudentName');
     const s = byStudent.get(a.student_profile_id) ?? { name, present: 0, total: 0 };
     s.total += 1;
     if (a.status === 'present' || a.status === 'late') s.present += 1;
@@ -72,49 +75,49 @@ export default async function PrincipalDashboard({ ctx }: { ctx: SessionContext 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">School overview</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('schoolOverview')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          {ctx.school?.name} · the whole school, at a glance.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Students enrolled" value={studentsQ.count ?? 0} icon={GraduationCap} />
-        <StatCard label="Staff" value={staffQ.count ?? 0} icon={Users} />
-        <StatCard label="Attendance (30d)" value={attendance.length ? `${attendancePct}%` : '—'}
+        <StatCard label={t('studentsEnrolled')} value={studentsQ.count ?? 0} icon={GraduationCap} />
+        <StatCard label={t('staff')} value={staffQ.count ?? 0} icon={Users} />
+        <StatCard label={t('attendance30d')} value={attendance.length ? `${attendancePct}%` : '—'}
           icon={ClipboardCheck} tone={attendancePct >= 90 ? 'ok' : attendancePct >= 75 ? 'warn' : 'bad'} />
-        <StatCard label="Fees collected" value={`${collectionPct}%`}
-          sub={`${formatMoney(collected, currency)} of ${formatMoney(invoiced, currency)}`}
+        <StatCard label={t('feesCollected')} value={`${collectionPct}%`}
+          sub={t('collectedOfInvoiced', { collected: formatMoney(collected, currency), invoiced: formatMoney(invoiced, currency) })}
           icon={Wallet} tone={collectionPct >= 80 ? 'ok' : collectionPct >= 50 ? 'warn' : 'bad'} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Attendance trend — last 30 days" className="lg:col-span-2">
+        <PanelCard title={t('attendanceTrend30d')} className="lg:col-span-2">
           {trend.length ? (
             <TrendAreaChart data={trend} xKey="day" yKey="rate" suffix="%" />
           ) : (
-            <EmptyState icon={ClipboardCheck} message="No attendance recorded yet" />
+            <EmptyState icon={ClipboardCheck} message={t('noAttendanceRecordedYet')} />
           )}
         </PanelCard>
 
         <div className="space-y-5">
-          <PanelCard title="Open flags">
+          <PanelCard title={t('openFlags')}>
             <ul className="space-y-3">
               <li className="flex items-center justify-between p-3 rounded-xl" style={{ background: 'var(--surface-2)' }}>
                 <span className="text-sm font-medium flex items-center gap-2">
-                  <AlertTriangle size={15} style={{ color: 'var(--warning)' }} /> Discipline incidents
+                  <AlertTriangle size={15} style={{ color: 'var(--warning)' }} /> {t('disciplineIncidents')}
                 </span>
                 <span className="font-bold">{incidentsQ.count ?? 0}</span>
               </li>
               <li className="flex items-center justify-between p-3 rounded-xl" style={{ background: 'var(--surface-2)' }}>
                 <span className="text-sm font-medium flex items-center gap-2">
-                  <HeartHandshake size={15} style={{ color: 'var(--brand)' }} /> Wellbeing cases
+                  <HeartHandshake size={15} style={{ color: 'var(--brand)' }} /> {t('wellbeingCases')}
                 </span>
                 <span className="font-bold">{wellbeing.length}</span>
               </li>
               {highRisk > 0 ? (
                 <li className="flex items-center justify-between p-3 rounded-xl" style={{ background: 'var(--danger-soft)' }}>
-                  <span className="text-sm font-semibold" style={{ color: 'var(--danger)' }}>High-risk cases</span>
+                  <span className="text-sm font-semibold" style={{ color: 'var(--danger)' }}>{t('highRiskCases')}</span>
                   <span className="font-bold" style={{ color: 'var(--danger)' }}>{highRisk}</span>
                 </li>
               ) : null}
@@ -123,11 +126,11 @@ export default async function PrincipalDashboard({ ctx }: { ctx: SessionContext 
         </div>
       </div>
 
-      <PanelCard title="Students needing attention — attendance below 75%">
+      <PanelCard title={t('studentsNeedingAttention')}>
         {atRisk.length ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Student</th><th>Attendance</th><th>Days recorded</th><th>Status</th></tr></thead>
+              <thead><tr><th>{t('student')}</th><th>{t('attendance')}</th><th>{t('daysRecorded')}</th><th>{t('status')}</th></tr></thead>
               <tbody>
                 {atRisk.map((s, i) => (
                   <tr key={i}>
@@ -146,8 +149,8 @@ export default async function PrincipalDashboard({ ctx }: { ctx: SessionContext 
             </table>
           </div>
         ) : (
-          <EmptyState icon={ClipboardCheck} message="No at-risk students"
-            hint="Students with attendance under 75% will surface here automatically." />
+          <EmptyState icon={ClipboardCheck} message={t('noAtRiskStudents')}
+            hint={t('atRiskHint')} />
         )}
       </PanelCard>
     </div>

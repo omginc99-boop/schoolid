@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import { QrCode, ScanLine } from 'lucide-react';
 
 /**
@@ -10,6 +11,7 @@ import { QrCode, ScanLine } from 'lucide-react';
  * officer types the code printed under the QR.
  */
 export default function VerifyLauncher() {
+  const t = useTranslations('dashboard.security.verifyLauncher');
   const [token, setToken] = useState('');
   const router = useRouter();
 
@@ -17,28 +19,27 @@ export default function VerifyLauncher() {
     <form
       onSubmit={e => {
         e.preventDefault();
-        const t = token.trim().split('/').pop();
-        if (t) router.push(`/verify/${encodeURIComponent(t)}`);
+        const tok = token.trim().split('/').pop();
+        if (tok) router.push(`/verify/${encodeURIComponent(tok)}`);
       }}
       className="space-y-3"
     >
       <div className="p-4 rounded-xl flex items-center gap-3" style={{ background: 'var(--brand-soft)' }}>
         <ScanLine size={22} style={{ color: 'var(--brand)' }} />
         <p className="text-[13px]" style={{ color: 'var(--muted)' }}>
-          Scan any SchoolID QR with a phone camera — it opens the verification page instantly.
-          Or enter the ID token manually below.
+          {t('instructions')}
         </p>
       </div>
       <div className="flex gap-2">
         <input
           className="input font-mono"
-          placeholder="e.g. demo-qr-s01"
+          placeholder={t('placeholder')}
           value={token}
           onChange={e => setToken(e.target.value)}
-          aria-label="SchoolID QR token"
+          aria-label={t('inputLabel')}
         />
         <button type="submit" className="btn btn-primary shrink-0" disabled={!token.trim()}>
-          <QrCode size={15} /> Verify
+          <QrCode size={15} /> {t('verify')}
         </button>
       </div>
     </form>

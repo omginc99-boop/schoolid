@@ -30,8 +30,16 @@
       "stagesLabel": "Built for every stage of education"
     },
     "stages": [
-      "Nursery", "Primary", "Secondary", "Colleges", "Universities",
-      "Nursing Schools", "Law Schools", "Technical Colleges", "Vocational", "Corporate Academies"
+      "Nursery",
+      "Primary",
+      "Secondary",
+      "Colleges",
+      "Universities",
+      "Nursing Schools",
+      "Law Schools",
+      "Technical Colleges",
+      "Vocational",
+      "Corporate Academies"
     ],
     "problem": {
       "pill": "The way most schools still run",
@@ -53,25 +61,41 @@
           "kicker": "For students",
           "title": "A tutor that never loses patience",
           "body": "Their timetable, homework, results and digital ID live in one app — and when they get stuck at 9pm, the AI tutor teaches them through it instead of handing over the answer.",
-          "points": ["Timetable, homework and results", "AI tutor that explains, never just answers", "Digital ID card with QR verification"]
+          "points": [
+            "Timetable, homework and results",
+            "AI tutor that explains, never just answers",
+            "Digital ID card with QR verification"
+          ]
         },
         "teachers": {
           "kicker": "For teachers",
           "title": "The register in thirty seconds",
           "body": "Everyone starts marked present — tap only the exceptions and save. Then let AI draft the lesson plan, the exam paper and the report-card comments you would otherwise write after dinner.",
-          "points": ["One-tap attendance register", "Gradebook and report cards", "AI lesson planner, exam generator, report writer"]
+          "points": [
+            "One-tap attendance register",
+            "Gradebook and report cards",
+            "AI lesson planner, exam generator, report writer"
+          ]
         },
         "parents": {
           "kicker": "For parents",
           "title": "Every child, in one place",
           "body": "Attendance the moment it is marked. Results when they are published. Fees, balances and school news — and a direct line to the teacher, without a WhatsApp group.",
-          "points": ["All your children in one account", "Attendance, results and fee balance", "Message teachers directly"]
+          "points": [
+            "All your children in one account",
+            "Attendance, results and fee balance",
+            "Message teachers directly"
+          ]
         },
         "principals": {
           "kicker": "For principals",
           "title": "The whole school, at a glance",
           "body": "Enrollment, attendance trends and fee collection on one screen — plus the pupils whose attendance has slipped, surfaced before the term is lost.",
-          "points": ["Attendance and collection trends", "Pupils flagged before they fall behind", "Ask AI questions about your own school"]
+          "points": [
+            "Attendance and collection trends",
+            "Pupils flagged before they fall behind",
+            "Ask AI questions about your own school"
+          ]
         }
       },
       "otherRolesLabel": "And every other role in the school",
@@ -95,12 +119,30 @@
       "title": "AI woven into the school day — not bolted on the side.",
       "body": "Every role gets AI built for its actual job. Tutoring that teaches instead of answering. Lesson plans in seconds. Report comments that sound like the teacher wrote them. And early warnings before a pupil slips through the cracks.",
       "features": [
-        ["AI Tutor", "Teaches step by step — never just hands over answers"],
-        ["AI Lesson Planner", "A full, level-appropriate lesson plan from one sentence"],
-        ["AI Exam Generator", "Question papers with sections, marks and marking schemes"],
-        ["AI Report Writer", "Rough notes and grades become polished report comments"],
-        ["AI Risk Detection", "Attendance and grade dips flagged early"],
-        ["AI School Analytics", "Ask your school a question in plain language"]
+        [
+          "AI Tutor",
+          "Teaches step by step — never just hands over answers"
+        ],
+        [
+          "AI Lesson Planner",
+          "A full, level-appropriate lesson plan from one sentence"
+        ],
+        [
+          "AI Exam Generator",
+          "Question papers with sections, marks and marking schemes"
+        ],
+        [
+          "AI Report Writer",
+          "Rough notes and grades become polished report comments"
+        ],
+        [
+          "AI Risk Detection",
+          "Attendance and grade dips flagged early"
+        ],
+        [
+          "AI School Analytics",
+          "Ask your school a question in plain language"
+        ]
       ],
       "privacyNote": "AI only ever sees data the person asking is already allowed to see, and every AI-written draft is labelled as such."
     },
@@ -110,9 +152,18 @@
       "body1": "Students, parents, teachers, drivers, security officers — everyone receives a unique, QR-verifiable digital identity. Gates scan it. Certificates carry it. Records follow it.",
       "body2": "And it is built to last a lifetime: on graduation a SchoolID can carry forward into a Citizen ID, with the person's own consent deciding exactly what travels with them. Nobody starts from zero again.",
       "features": [
-        { "t": "Scan to verify", "d": "Any phone camera, no login needed" },
-        { "t": "Gate security", "d": "Entry and exit logged in real time" },
-        { "t": "Verifiable records", "d": "Certificates tied to a real identity" }
+        {
+          "t": "Scan to verify",
+          "d": "Any phone camera, no login needed"
+        },
+        {
+          "t": "Gate security",
+          "d": "Entry and exit logged in real time"
+        },
+        {
+          "t": "Verifiable records",
+          "d": "Certificates tied to a real identity"
+        }
       ]
     },
     "initiative": {
@@ -123,9 +174,18 @@
       "body1Suffix": "for schools to come onto SchoolID through 2027 — each one starting with a free first term, hands-on onboarding, and every pupil, teacher and parent issued a verified digital identity.",
       "body2": "The goal is simple: prove that a school anywhere — not only a well-funded one — can run on the same standard of technology as the best-resourced institutions in the world.",
       "stats": [
-        { "s": "", "l": "Places open" },
-        { "s": "", "l": "Roles supported" },
-        { "s": "st term free", "l": "For every school" }
+        {
+          "s": "",
+          "l": "Places open"
+        },
+        {
+          "s": "",
+          "l": "Roles supported"
+        },
+        {
+          "s": "st term free",
+          "l": "For every school"
+        }
       ],
       "applyCta": "Apply for a place",
       "registerCta": "Register your school now"
@@ -134,18 +194,54 @@
       "title": "Everything a school runs on",
       "body": "Student records, learning, finance, identity and communication in one system. Every module switches on or off per school — start with attendance, grow into the whole operating system.",
       "items": [
-        { "name": "Attendance", "desc": "One-tap registers, instant parent visibility" },
-        { "name": "Academics & Exams", "desc": "Gradebook, assignments, results, report cards" },
-        { "name": "Fees & Payments", "desc": "Invoices, installments, receipts, arrears" },
-        { "name": "Timetable & Calendar", "desc": "Scheduling, events, terms" },
-        { "name": "Digital Identity", "desc": "Verified QR ID cards for every person" },
-        { "name": "Communication", "desc": "Announcements, messages, emergency alerts" },
-        { "name": "Library", "desc": "Catalogue, lending, returns, fines" },
-        { "name": "Transport", "desc": "Routes, stops, pickup manifests" },
-        { "name": "Security", "desc": "Visitor log, QR gate verification" },
-        { "name": "Certificates & Alumni", "desc": "Verifiable awards and lifelong records" },
-        { "name": "Analytics", "desc": "Enrollment, performance, collection" },
-        { "name": "AI Everywhere", "desc": "Tutoring, lesson plans, reports, early warnings" }
+        {
+          "name": "Attendance",
+          "desc": "One-tap registers, instant parent visibility"
+        },
+        {
+          "name": "Academics & Exams",
+          "desc": "Gradebook, assignments, results, report cards"
+        },
+        {
+          "name": "Fees & Payments",
+          "desc": "Invoices, installments, receipts, arrears"
+        },
+        {
+          "name": "Timetable & Calendar",
+          "desc": "Scheduling, events, terms"
+        },
+        {
+          "name": "Digital Identity",
+          "desc": "Verified QR ID cards for every person"
+        },
+        {
+          "name": "Communication",
+          "desc": "Announcements, messages, emergency alerts"
+        },
+        {
+          "name": "Library",
+          "desc": "Catalogue, lending, returns, fines"
+        },
+        {
+          "name": "Transport",
+          "desc": "Routes, stops, pickup manifests"
+        },
+        {
+          "name": "Security",
+          "desc": "Visitor log, QR gate verification"
+        },
+        {
+          "name": "Certificates & Alumni",
+          "desc": "Verifiable awards and lifelong records"
+        },
+        {
+          "name": "Analytics",
+          "desc": "Enrollment, performance, collection"
+        },
+        {
+          "name": "AI Everywhere",
+          "desc": "Tutoring, lesson plans, reports, early warnings"
+        }
       ],
       "badges": [
         "Bills in 154 currencies",
@@ -171,9 +267,19 @@
       "body": "Register in minutes. Enrol your first class this week. Issue every pupil a verified identity the same day.",
       "deviceTitle": "Get SchoolID on your device",
       "deviceBody": "One app for everyone in the school. Free to download, free for your first term.",
-      "ios": { "title": "iPhone & iPad", "body": "From the App Store." },
-      "other": { "title": "Android, Windows & Mac", "body": "Install straight from this page — no store, no download queue." },
-      "browser": { "title": "Any browser", "body": "Nothing to install. Sign in and it works.", "cta": "Open SchoolID" }
+      "ios": {
+        "title": "iPhone & iPad",
+        "body": "From the App Store."
+      },
+      "other": {
+        "title": "Android, Windows & Mac",
+        "body": "Install straight from this page — no store, no download queue."
+      },
+      "browser": {
+        "title": "Any browser",
+        "body": "Nothing to install. Sign in and it works.",
+        "cta": "Open SchoolID"
+      }
     },
     "footer": {
       "tagline": "an Agodi Technologies product",
@@ -235,20 +341,38 @@
           "name": "Starter",
           "price": "Free",
           "period": "first term",
-          "features": ["Up to 200 students", "Attendance & academics", "Digital ID cards", "Parent portal", "Community support"],
+          "features": [
+            "Up to 200 students",
+            "Attendance & academics",
+            "Digital ID cards",
+            "Parent portal",
+            "Community support"
+          ],
           "cta": "Start free"
         },
         "growth": {
           "name": "Growth",
           "period": "per student / term",
-          "features": ["Unlimited students", "All modules incl. fees & payments", "AI features included", "WhatsApp & SMS add-ons", "Priority support"],
+          "features": [
+            "Unlimited students",
+            "All modules incl. fees & payments",
+            "AI features included",
+            "WhatsApp & SMS add-ons",
+            "Priority support"
+          ],
           "cta": "Choose Growth"
         },
         "enterprise": {
           "name": "Enterprise",
           "price": "Custom",
           "period": "universities & groups",
-          "features": ["Custom domain & branding", "Database isolation options", "SSO & advanced compliance", "Onboarding & SLA", "Dedicated manager"],
+          "features": [
+            "Custom domain & branding",
+            "Database isolation options",
+            "SSO & advanced compliance",
+            "Onboarding & SLA",
+            "Dedicated manager"
+          ],
           "cta": "Talk to us"
         }
       }
@@ -270,8 +394,22 @@
       "optional": "(optional)",
       "messagePlaceholder": "What would you most like to see?",
       "select": "Select…",
-      "roles": ["Proprietor / Owner", "Principal / Head", "Administrator", "ICT / Technology lead", "Bursar / Finance", "Teacher", "Other"],
-      "sizes": ["Under 100", "100–300", "300–600", "600–1,000", "Over 1,000"],
+      "roles": [
+        "Proprietor / Owner",
+        "Principal / Head",
+        "Administrator",
+        "ICT / Technology lead",
+        "Bursar / Finance",
+        "Teacher",
+        "Other"
+      ],
+      "sizes": [
+        "Under 100",
+        "100–300",
+        "300–600",
+        "600–1,000",
+        "Over 1,000"
+      ],
       "sending": "Sending…",
       "submit": "Request my demonstration",
       "privacyNote": "We use your details only to contact you about SchoolID.",
@@ -379,16 +517,46 @@
       },
       "s3": {
         "title": "3. Information we collect",
-        "identity": { "h": "Identity & contact information", "p": "Full name, date of birth, gender, nationality, photo, email address and phone number, as entered by the school." },
-        "govId": { "h": "Government ID & verified identity", "p": "Some schools choose to verify a person's government-issued ID (national ID, passport) or a biometric selfie match as part of enrolment or staff vetting. This is performed by our identity-verification partners, <b>AfriID</b> and <b>IDVero</b>, and only proceeds where the record carries an explicit, separately tracked consent flag. We do not run ID or biometric verification silently in the background." },
-        "schoolId": { "h": "School-issued digital ID", "p": "A unique SchoolID number and QR token used for attendance, library, transport and gate-access verification on campus." },
-        "academic": { "h": "Academic records", "p": "Attendance, assignments, exam results, timetable and class/enrolment history." },
-        "financial": { "h": "Financial records", "p": "Fee structures, invoices and payment records logged by the school's finance staff. Where a school enables online fee payment, card and payment details are handled directly by a licensed payment processor — SchoolID does not store full card numbers." },
-        "library": { "h": "Library & transport records", "p": "Book loans and returns; bus routes, stops and pickup manifests." },
-        "security": { "h": "Security & campus records", "p": "Visitor logs and gate entry/exit logs recorded by campus security staff." },
-        "incident": { "h": "Incident reports & wellbeing records", "p": "Disciplinary/incident reports, and — the most sensitive category on the Platform — wellbeing and counselling case notes. These carry the strictest access control of any record type: only a school's counsellor and principal accounts can read them, enforced at the database level, not just in the app's interface." },
-        "comms": { "h": "Communications & AI assistant use", "p": "In-app messages and announcements sent through the Platform. If a user chats with one of SchoolID's AI features (tutoring, lesson planning, report writing and similar), their message content, role and school name are sent to our AI provider, Anthropic, to generate a response. Under Anthropic's standard API terms, this data is not used to train their models." },
-        "technical": { "h": "Technical data", "p": "Standard server logs (IP address, device/browser type, timestamps) and an internal audit trail of account actions, kept for security and troubleshooting." }
+        "identity": {
+          "h": "Identity & contact information",
+          "p": "Full name, date of birth, gender, nationality, photo, email address and phone number, as entered by the school."
+        },
+        "govId": {
+          "h": "Government ID & verified identity",
+          "p": "Some schools choose to verify a person's government-issued ID (national ID, passport) or a biometric selfie match as part of enrolment or staff vetting. This is performed by our identity-verification partners, <b>AfriID</b> and <b>IDVero</b>, and only proceeds where the record carries an explicit, separately tracked consent flag. We do not run ID or biometric verification silently in the background."
+        },
+        "schoolId": {
+          "h": "School-issued digital ID",
+          "p": "A unique SchoolID number and QR token used for attendance, library, transport and gate-access verification on campus."
+        },
+        "academic": {
+          "h": "Academic records",
+          "p": "Attendance, assignments, exam results, timetable and class/enrolment history."
+        },
+        "financial": {
+          "h": "Financial records",
+          "p": "Fee structures, invoices and payment records logged by the school's finance staff. Where a school enables online fee payment, card and payment details are handled directly by a licensed payment processor — SchoolID does not store full card numbers."
+        },
+        "library": {
+          "h": "Library & transport records",
+          "p": "Book loans and returns; bus routes, stops and pickup manifests."
+        },
+        "security": {
+          "h": "Security & campus records",
+          "p": "Visitor logs and gate entry/exit logs recorded by campus security staff."
+        },
+        "incident": {
+          "h": "Incident reports & wellbeing records",
+          "p": "Disciplinary/incident reports, and — the most sensitive category on the Platform — wellbeing and counselling case notes. These carry the strictest access control of any record type: only a school's counsellor and principal accounts can read them, enforced at the database level, not just in the app's interface."
+        },
+        "comms": {
+          "h": "Communications & AI assistant use",
+          "p": "In-app messages and announcements sent through the Platform. If a user chats with one of SchoolID's AI features (tutoring, lesson planning, report writing and similar), their message content, role and school name are sent to our AI provider, Anthropic, to generate a response. Under Anthropic's standard API terms, this data is not used to train their models."
+        },
+        "technical": {
+          "h": "Technical data",
+          "p": "Standard server logs (IP address, device/browser type, timestamps) and an internal audit trail of account actions, kept for security and troubleshooting."
+        }
       },
       "s4": {
         "title": "4. How we use information",
@@ -403,10 +571,22 @@
         "title": "6. Who we share information with",
         "intro": "We use a small number of service providers to operate the Platform, each only for the purpose described:",
         "providers": [
-          { "name": "Supabase", "desc": "database hosting and authentication infrastructure." },
-          { "name": "Resend", "desc": "transactional email delivery (welcome emails, notifications)." },
-          { "name": "AfriID & IDVero", "desc": "government ID and biometric identity verification, only for records a school chooses to verify." },
-          { "name": "Anthropic", "desc": "generates responses for SchoolID's AI features, only when a user actively uses them." }
+          {
+            "name": "Supabase",
+            "desc": "database hosting and authentication infrastructure."
+          },
+          {
+            "name": "Resend",
+            "desc": "transactional email delivery (welcome emails, notifications)."
+          },
+          {
+            "name": "AfriID & IDVero",
+            "desc": "government ID and biometric identity verification, only for records a school chooses to verify."
+          },
+          {
+            "name": "Anthropic",
+            "desc": "generates responses for SchoolID's AI features, only when a user actively uses them."
+          }
         ],
         "outro": "We do not sell personal information, and we do not share it with advertisers or data brokers. We may disclose information if required by law, or to protect the safety of a student, staff member or the public."
       },
@@ -440,6 +620,911 @@
       }
     },
     "footerTagline": "an Agodi Technologies product"
+  },
+  "dashboard": {
+    "roles": {
+      "student": "Student",
+      "parent": "Parent",
+      "teacher": "Teacher",
+      "principal": "Principal",
+      "school_admin": "Administrator",
+      "finance": "Finance Officer",
+      "librarian": "Librarian",
+      "transport": "Transport",
+      "security": "Security Officer",
+      "counselor": "Counselor",
+      "registrar": "Registrar",
+      "super_admin": "Super Admin"
+    },
+    "shell": {
+      "signOut": "Sign out",
+      "nav": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "gradebook": "Gradebook",
+        "students": "Students",
+        "schoolSetup": "School setup",
+        "schoolFees": "School fees",
+        "messages": "Messages",
+        "announcements": "Announcements",
+        "mySchoolId": "My SchoolID",
+        "aiAssistant": "AI Assistant"
+      }
+    },
+    "aiPage": {
+      "title": "AI Assistant",
+      "subtitle": "AI built for your role — not a generic chatbot.",
+      "noToolsForRole": "No AI tools for this role yet"
+    },
+    "studentDashboard": {
+      "greeting": "Hello, {name}",
+      "subtitle": "{className} · here's your day at a glance.",
+      "attendance": "Attendance",
+      "daysOfTotal": "{present} of {total} days",
+      "homeworkDue": "Homework due",
+      "upcomingTasks": "upcoming tasks",
+      "averageScore": "Average score",
+      "lastExaminations": "last examinations",
+      "balanceDue": "Balance due",
+      "askParentToPay": "ask a parent to pay online",
+      "allPaidUp": "all paid up 🎉",
+      "todaysClasses": "Today's classes",
+      "noClassesToday": "No classes scheduled today",
+      "enjoyFreeDay": "Enjoy your free day!",
+      "homeworkAndAssignments": "Homework & assignments",
+      "nothingDue": "Nothing due",
+      "newHomeworkWillAppear": "New homework will appear here.",
+      "recentResults": "Recent results",
+      "average": "average",
+      "subject": "Subject",
+      "score": "Score",
+      "grade": "Grade",
+      "remark": "Remark",
+      "noResultsYet": "No results yet",
+      "resultsWillAppear": "Your exam results will appear here once published.",
+      "schoolNews": "School news",
+      "noAnnouncements": "No announcements",
+      "upcoming": "Upcoming",
+      "noUpcomingEvents": "No upcoming events"
+    },
+    "parentDashboard": {
+      "welcome": "Welcome, {name}",
+      "subtitle": "{count, plural, one {# child} other {# children}} on SchoolID · everything in one place.",
+      "children": "Children",
+      "totalFeesDue": "Total fees due",
+      "payOnlineBelow": "pay online below",
+      "allSettled": "all settled 🎉",
+      "unreadMessages": "Unread messages",
+      "fromTeachers": "from teachers",
+      "attendAbbrev": "attend.",
+      "averageScore": "Average score",
+      "feesOutstanding": "Fees outstanding",
+      "viewFullRecord": "View full record",
+      "noChildrenLinked": "No children linked yet",
+      "askAdminToLinkChildren": "Ask the school administrator to link your children to your account.",
+      "schoolAnnouncements": "School announcements",
+      "noAnnouncementsYet": "No announcements yet",
+      "upcomingSchoolEvents": "Upcoming school events",
+      "noUpcomingEvents": "No upcoming events",
+      "fallbackChildName": "Child"
+    },
+    "teacherDashboard": {
+      "goodDay": "Good day, {name}",
+      "teaching": "Teaching {classes}",
+      "teachingDayAtAGlance": "Your teaching day at a glance.",
+      "aiLessonPlanner": "AI Lesson Planner",
+      "myClasses": "My classes",
+      "subjectSlots": "{count, plural, one {# subject slot} other {# subject slots}}",
+      "myStudents": "My students",
+      "presentToday": "Present today",
+      "markedSoFar": "marked so far",
+      "noRegisterYetToday": "no register yet today",
+      "toGrade": "To grade",
+      "submissionsWaiting": "submissions waiting",
+      "todaysPeriods": "Today's periods",
+      "noPeriodsToday": "No periods today",
+      "goodDayForMarking": "A good day for marking and planning.",
+      "myAssignments": "My assignments",
+      "title": "Title",
+      "class": "Class",
+      "due": "Due",
+      "ungraded": "Ungraded",
+      "waiting": "{count} waiting",
+      "noAssignmentsYet": "No assignments yet",
+      "createAssignmentsHint": "Create assignments and they'll appear here with grading progress.",
+      "aiTeachingTools": "AI teaching tools",
+      "open": "Open",
+      "aiTools": [
+        {
+          "name": "AI Lesson Planner",
+          "desc": "A full lesson plan from one sentence"
+        },
+        {
+          "name": "AI Exam Generator",
+          "desc": "Question papers with marking schemes"
+        },
+        {
+          "name": "AI Report Writer",
+          "desc": "Notes and grades → polished comments"
+        }
+      ]
+    },
+    "principalDashboard": {
+      "schoolOverview": "School overview",
+      "subtitle": "{schoolName} · the whole school, at a glance.",
+      "studentsEnrolled": "Students enrolled",
+      "staff": "Staff",
+      "attendance30d": "Attendance (30d)",
+      "feesCollected": "Fees collected",
+      "collectedOfInvoiced": "{collected} of {invoiced}",
+      "attendanceTrend30d": "Attendance trend — last 30 days",
+      "noAttendanceRecordedYet": "No attendance recorded yet",
+      "openFlags": "Open flags",
+      "disciplineIncidents": "Discipline incidents",
+      "wellbeingCases": "Wellbeing cases",
+      "highRiskCases": "High-risk cases",
+      "studentsNeedingAttention": "Students needing attention — attendance below 75%",
+      "student": "Student",
+      "attendance": "Attendance",
+      "daysRecorded": "Days recorded",
+      "status": "Status",
+      "noAtRiskStudents": "No at-risk students",
+      "atRiskHint": "Students with attendance under 75% will surface here automatically.",
+      "fallbackStudentName": "Student"
+    },
+    "welcomeBanner": {
+      "dismiss": "Dismiss welcome message",
+      "welcomeToSchoolId": "Welcome to SchoolID",
+      "welcome": "Welcome, {firstName}",
+      "signedInAs": "You're signed in to <schoolName/> as <roleLabel/>.",
+      "yourSchoolId": "Your SchoolID is <schoolidNumber/> — it's yours for life.",
+      "gotIt": "Got it",
+      "greetings": {
+        "student": {
+          "line": "Everything about your school life lives here — your timetable, homework, results and your digital ID.",
+          "steps": [
+            "See your ID card",
+            "Ask the AI Tutor"
+          ]
+        },
+        "parent": {
+          "line": "Every child, in one place. Tap a child to see attendance, results and fees — and message their teacher any time.",
+          "steps": [
+            "Message a teacher",
+            "Read school news"
+          ]
+        },
+        "teacher": {
+          "line": "Your classes, your register and your marking — plus AI that writes lesson plans and report comments for you.",
+          "steps": [
+            "Take today's register",
+            "Plan a lesson with AI"
+          ]
+        },
+        "principal": {
+          "line": "The whole school at a glance — enrollment, attendance, fee collection, and the students who need attention first.",
+          "steps": [
+            "Publish an announcement",
+            "Ask AI about your school"
+          ]
+        },
+        "school_admin": {
+          "line": "You run the school's records. Start by building the year, then bring your people on board.",
+          "steps": [
+            "Set up the school year",
+            "Add students & staff"
+          ]
+        },
+        "finance": {
+          "line": "Fees, invoices and collection — see exactly what has come in and what is still outstanding.",
+          "steps": [
+            "Announce a fee reminder"
+          ]
+        },
+        "librarian": {
+          "line": "Your catalogue, loans and overdue books — with every borrower verified by their SchoolID.",
+          "steps": [
+            "See your SchoolID"
+          ]
+        },
+        "transport": {
+          "line": "Your routes, stops and pickup manifests — so every child is accounted for.",
+          "steps": [
+            "See your SchoolID"
+          ]
+        },
+        "security": {
+          "line": "The gate is yours. Scan any SchoolID QR to verify who a person is before they come in.",
+          "steps": [
+            "Verify a SchoolID"
+          ]
+        },
+        "counselor": {
+          "line": "Your wellbeing caseload — visible only to you and the principal, and to nobody else.",
+          "steps": [
+            "Get AI risk insights"
+          ]
+        },
+        "registrar": {
+          "line": "Admissions, certificates and alumni — the school's official record keeper.",
+          "steps": [
+            "Add students",
+            "Set up the year"
+          ]
+        },
+        "super_admin": {
+          "line": "Every school, subscription and audit trail on the SchoolID platform.",
+          "steps": [
+            "See the platform ID"
+          ]
+        }
+      }
+    },
+    "idCard": {
+      "identityCard": "{roleLabel} Identity Card",
+      "fullyVerified": "Fully verified",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "scanQrToVerify": "Scan QR to verify identity"
+    },
+    "idPage": {
+      "title": "My SchoolID",
+      "subtitle": "Your verified digital identity. Show it at the gate, the library, anywhere.",
+      "fallbackUserName": "User",
+      "upgradeToFullVerification": "Upgrade to full verification",
+      "verifyDocumentBlurb": "Verify a government-issued document to earn the highest trust level on your SchoolID — it shows on every scan of your card.",
+      "howItWorks": "How your SchoolID works",
+      "point1": "<bold>Anyone can verify, no one can impersonate.</bold> The QR opens a public page showing only your name, photo, role and verification status — never your records. Security officers scan it at the gate.",
+      "point2": "<bold>Your number is yours for life.</bold> {schoolidNumber} is never reissued. Move schools, graduate, come back as a teacher — your identity and history stay with you.",
+      "point3": "<bold>Built to become your Citizen ID.</bold> After graduation your SchoolID can migrate into a lifelong Citizen ID — and <bold>only with your explicit consent</bold>, controlling exactly which information carries over.",
+      "point4": "<bold>If your card leaks, rotate it.</bold> The QR token can be regenerated by your school administrator without changing your SchoolID number."
+    },
+    "adminDashboard": {
+      "title": "Administration",
+      "noYear": "No current academic year",
+      "noTerm": "no current term",
+      "students": "Students",
+      "parents": "Parents",
+      "staff": "Staff",
+      "classes": "Classes",
+      "subjects": "Subjects",
+      "enrollTitle": "Enroll students & staff",
+      "instantSchoolId": "SchoolID issued instantly",
+      "enrollBody": "Add students one at a time or in bulk, register parents and link families, and add teachers & staff — each person is issued a verified SchoolID automatically.",
+      "staffDirectory": "Staff directory",
+      "colName": "Name",
+      "colRole": "Role",
+      "colSchoolId": "SchoolID",
+      "colVerification": "Verification",
+      "noStaff": "No staff yet",
+      "noStaffHint": "Add teachers and staff to issue their SchoolIDs.",
+      "recentAdmissions": "Recent admissions",
+      "noApplications": "No applications",
+      "enabledModules": "Enabled modules",
+      "enabledModulesHint": "Modules can be switched on or off per school — features hide across every dashboard instantly."
+    },
+    "financeDashboard": {
+      "title": "Finance",
+      "subtitle": "Fee collection for {schoolName}.",
+      "invoiced": "Invoiced",
+      "invoicesSub": "{count} invoices",
+      "collected": "Collected",
+      "collectedSub": "{pct}% of invoiced",
+      "outstanding": "Outstanding",
+      "overdueInvoices": "Overdue invoices",
+      "collectionsChart": "Collections — last 6 weeks",
+      "collectionRate": "Collection rate",
+      "collectedOfInvoiced": "{collected} collected of {invoiced} invoiced this term.",
+      "outstandingBalances": "Outstanding balances",
+      "colInvoice": "Invoice",
+      "colStudent": "Student",
+      "colDueDate": "Due date",
+      "colBalance": "Balance",
+      "colStatus": "Status",
+      "noOutstanding": "Nothing outstanding",
+      "noOutstandingHint": "Every invoice is fully paid. Excellent.",
+      "scholarships": "Scholarships",
+      "noScholarships": "No scholarships"
+    },
+    "registrarDashboard": {
+      "title": "Registrar",
+      "subtitle": "Admissions, certificates and alumni for {schoolName}.",
+      "pipeline": {
+        "pending": "Pending",
+        "review": "In review",
+        "interview": "Interview",
+        "admitted": "Admitted",
+        "rejected": "Rejected"
+      },
+      "applications": "Applications",
+      "awaitingAction": "Awaiting action",
+      "admitted": "Admitted",
+      "alumni": "Alumni",
+      "admissionsPipeline": "Admissions pipeline",
+      "colApplicant": "Applicant",
+      "colLevel": "Level",
+      "colGuardian": "Guardian",
+      "colSubmitted": "Submitted",
+      "colStatus": "Status",
+      "noApplications": "No applications yet",
+      "certificatesIssued": "Certificates issued",
+      "noCertificates": "No certificates issued"
+    },
+    "superAdminDashboard": {
+      "title": "Platform control",
+      "subtitle": "Every school, subscription and audit trail on SchoolID.",
+      "schools": "Schools",
+      "activeIdentities": "Active identities",
+      "acrossAllSchools": "across all schools",
+      "payingSubscriptions": "Paying subscriptions",
+      "onTrial": "{count} on trial",
+      "pastDue": "Past due",
+      "colSchool": "School",
+      "colType": "Type",
+      "colLocation": "Location",
+      "colPlan": "Plan",
+      "colBilling": "Billing",
+      "colJoined": "Joined",
+      "noSchools": "No schools yet",
+      "noSchoolsHint": "Schools appear here the moment they register.",
+      "auditFeed": "Platform audit feed",
+      "platformFallback": "Platform",
+      "noAudit": "No audit events yet",
+      "noAuditHint": "Privileged actions across all tenants are recorded here, append-only."
+    },
+    "librarianDashboard": {
+      "title": "Library",
+      "subtitle": "Catalogue and lending for {schoolName}.",
+      "titles": "Titles",
+      "copiesSub": "{count} copies",
+      "booksOut": "Books out",
+      "overdue": "Overdue",
+      "finesOwed": "Fines owed",
+      "activeLoans": "Active loans",
+      "colBook": "Book",
+      "colBorrower": "Borrower",
+      "colDue": "Due",
+      "colFine": "Fine",
+      "colStatus": "Status",
+      "noBooksOut": "No books out",
+      "noBooksOutHint": "Loans will appear here when books are checked out.",
+      "catalogue": "Catalogue",
+      "colTitle": "Title",
+      "colAuthor": "Author",
+      "colCategory": "Category",
+      "colShelf": "Shelf",
+      "colAvailable": "Available",
+      "catalogueEmpty": "Catalogue is empty",
+      "catalogueEmptyHint": "Add your first books to start lending.",
+      "outOfStock": "Out of stock",
+      "allInStock": "All titles in stock"
+    },
+    "securityDashboard": {
+      "title": "Security desk",
+      "subtitle": "Gate activity and visitor management for {schoolName}.",
+      "visitorsOnSite": "Visitors on site",
+      "notYetCheckedOut": "not yet checked out",
+      "gateEntriesToday": "Gate entries today",
+      "qrScansToday": "QR scans today",
+      "verifyPanel": "Verify a SchoolID",
+      "visitorLog": "Visitor log",
+      "colVisitor": "Visitor",
+      "colPurpose": "Purpose",
+      "colBadge": "Badge",
+      "colStatus": "Status",
+      "host": "Host: {name}",
+      "checkedOut": "checked out",
+      "onSite": "on site",
+      "noVisitors": "No visitors logged",
+      "gateActivityToday": "Gate activity — today",
+      "colPerson": "Person",
+      "colSchoolId": "SchoolID",
+      "colGate": "Gate",
+      "colTime": "Time",
+      "noScansToday": "No scans today",
+      "noScansTodayHint": "QR gate scans will appear here in real time."
+    },
+    "transportDashboard": {
+      "title": "Transport",
+      "subtitle": "Routes, stops and pickup manifests for {schoolName}.",
+      "routes": "Routes",
+      "stops": "Stops",
+      "studentsOnTransport": "Students on transport",
+      "noVehicle": "no vehicle",
+      "driver": "Driver",
+      "unassigned": "Unassigned",
+      "studentsCount": "{count} students",
+      "pickup": "Pickup",
+      "dropoff": "Dropoff",
+      "pickupManifest": "Pickup manifest",
+      "studentFallback": "Student",
+      "noStudentsAssigned": "No students assigned",
+      "noRoutes": "No routes yet",
+      "noRoutesHint": "Create routes and stops to manage school transport."
+    },
+    "counselorDashboard": {
+      "title": "Wellbeing caseload",
+      "restricted": "Restricted — visible only to counselors and the principal.",
+      "openCases": "Open cases",
+      "highRisk": "High risk",
+      "resolved": "Resolved",
+      "cases": "Cases",
+      "studentFallback": "Student",
+      "opened": "Opened {date}",
+      "noCases": "No wellbeing cases",
+      "noCasesHint": "Cases you open are visible only to you and the principal."
+    },
+    "setupPage": {
+      "title": "School setup",
+      "subtitle": "Build your school year: academic years, terms, subjects, classes and who teaches what."
+    },
+    "schoolSetup": {
+      "tabs": {
+        "years": "Academic years",
+        "terms": "Terms",
+        "subjects": "Subjects",
+        "classes": "Classes",
+        "teaching": "Who teaches what"
+      },
+      "added": "{label} added.",
+      "updated": "Updated.",
+      "makeCurrent": "Make current",
+      "current": "current",
+      "add": "Add",
+      "startsLabel": "Starts",
+      "endsLabel": "Ends",
+      "teacherFallback": "Teacher",
+      "years": {
+        "title": "Academic years",
+        "hint": "The school year, e.g. 2026/2027. Mark one as current.",
+        "nameLabel": "Name",
+        "empty": "No academic years yet",
+        "entityLabel": "Academic year"
+      },
+      "terms": {
+        "title": "Terms",
+        "hint": "Terms sit inside an academic year — First, Second, Third.",
+        "createYearFirst": "Create an academic year first.",
+        "academicYearLabel": "Academic year",
+        "nameLabel": "Term name",
+        "empty": "No terms yet",
+        "entityLabel": "Term"
+      },
+      "subjects": {
+        "title": "Subjects",
+        "hint": "Everything taught at the school — Mathematics, English, Basic Science…",
+        "nameLabel": "Subject",
+        "codeLabel": "Code (optional)",
+        "empty": "No subjects yet",
+        "entityLabel": "Subject"
+      },
+      "classes": {
+        "title": "Classes",
+        "hint": "Each class belongs to an academic year and can have a homeroom teacher.",
+        "createYearFirst": "Create an academic year first.",
+        "nameLabel": "Class name",
+        "levelLabel": "Level (optional)",
+        "homeroomTeacherLabel": "Homeroom teacher",
+        "noneOption": "— none —",
+        "empty": "No classes yet",
+        "entityLabel": "Class"
+      },
+      "teaching": {
+        "title": "Who teaches what",
+        "hint": "Assign a subject and teacher to a class. This is what puts classes on a teacher's register.",
+        "createClassAndSubjectFirst": "Create at least one class and one subject first.",
+        "classLabel": "Class",
+        "subjectLabel": "Subject",
+        "teacherLabel": "Teacher",
+        "unassignedOption": "— unassigned —",
+        "unassignedFallback": "unassigned",
+        "empty": "Nothing assigned yet",
+        "entityLabel": "Teaching assignment"
+      }
+    },
+    "attendancePage": {
+      "title": "Take the register",
+      "subtitle": "Mark today's attendance — parents see it the moment you save."
+    },
+    "attendanceRegister": {
+      "status": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "excused": "Excused"
+      },
+      "defaultStudentName": "Student",
+      "alreadyTakenNotice": "Register already taken for this date — showing what was saved. Change anything and save again.",
+      "savedNotice": "Register saved — {count} students marked for {date}.",
+      "noClassesMessage": "No classes assigned to you",
+      "noClassesHint": "Ask your administrator to assign you to a class before taking a register.",
+      "classLabel": "Class",
+      "dateLabel": "Date",
+      "saveRegister": "Save register",
+      "markAll": "Mark all:",
+      "statusForStudent": "{status} — {name}",
+      "noStudentsMessage": "No students enrolled in this class",
+      "noStudentsHint": "Enroll students first, then their names will appear here."
+    },
+    "gradebookPage": {
+      "title": "Gradebook",
+      "subtitle": "Enter exam marks. Grades are worked out for you, and report cards update automatically."
+    },
+    "gradebook": {
+      "defaultStudentName": "Student",
+      "alreadyRecordedNotice": "Marks already recorded for this exam and subject — edit and save again to update them.",
+      "examCreatedNotice": "Exam \"{name}\" created — enter marks below.",
+      "errors": {
+        "chooseExamFirst": "Choose or create an exam first.",
+        "enterAtLeastOneMark": "Enter at least one mark before saving.",
+        "invalidMark": "\"{raw}\" is not a valid mark for {name} — must be between 0 and {max}.",
+        "examNoLongerExists": "That exam no longer exists."
+      },
+      "savedMarksNotice": "Saved {count, plural, one {# mark} other {# marks}}. Report cards will pick these up automatically.",
+      "noClassesOrSubjectsMessage": "No classes or subjects yet",
+      "noClassesOrSubjectsHint": "Set up classes and subjects under School setup before entering marks.",
+      "examLabel": "Exam",
+      "noneYet": "— none yet —",
+      "classLabel": "Class",
+      "subjectLabel": "Subject",
+      "totalMarksLabel": "Total marks",
+      "newExamNameLabel": "New exam name",
+      "newExamNamePlaceholder": "e.g. End of Term Examination",
+      "termLabel": "Term",
+      "create": "Create",
+      "newExam": "New exam",
+      "enteredCount": "<entered>{count}</entered> of {total} marks entered",
+      "saveMarks": "Save marks",
+      "markForStudent": "Mark for {name} out of {max}",
+      "noStudentsMessage": "No students enrolled in this class",
+      "noStudentsHint": "Enroll students first and they'll appear here."
+    },
+    "termSelect": {
+      "chooseTerm": "Choose term"
+    },
+    "printButton": {
+      "print": "Print"
+    },
+    "reportCardComments": {
+      "comments": "Comments",
+      "publishedToFamily": "Published to family",
+      "notYetPublished": "Not yet published",
+      "teacherCommentLabel": "Class teacher's comment",
+      "draftWithAi": "Draft with AI",
+      "teacherCommentPlaceholder": "How did this student do this term? Strengths, and one thing to work on.",
+      "principalCommentLabel": "Principal's comment",
+      "principalCommentPlaceholder": "Optional — a closing word from the principal.",
+      "publishedNotice": "Published — the student and their parents can now see this report card.",
+      "savedUnpublishedNotice": "Saved. Not visible to the family until you publish it.",
+      "aiDraftedNotice": "Draft written by AI — read it over and edit before saving.",
+      "errors": {
+        "couldNotDraft": "Could not draft a comment."
+      },
+      "saveDraft": "Save draft",
+      "unpublish": "Unpublish",
+      "publishToFamily": "Publish to family"
+    },
+    "reportCardPage": {
+      "noTermsMessage": "No terms set up yet",
+      "noTermsHint": "Create an academic year and terms under School setup first.",
+      "backToDashboard": "Back to dashboard",
+      "notPublishedMessage": "Report card not published yet",
+      "notPublishedHint": "{term} results will appear here once the school releases them.",
+      "defaultStudentName": "Student",
+      "backToStudent": "Back to student",
+      "reportCardHeading": "Report Card · {term} {year}",
+      "termAverage": "Term average",
+      "gradeSub": "Grade {letter} · {remark}",
+      "noResultsYet": "no results yet",
+      "classPosition": "Class position",
+      "outOf": "out of {count}",
+      "attendance": "Attendance",
+      "daysOf": "{present} of {total} days",
+      "nothingRecorded": "nothing recorded",
+      "subjects": "Subjects",
+      "satThisTerm": "sat this term",
+      "subjectResults": "Subject results",
+      "subject": "Subject",
+      "exam": "Exam",
+      "score": "Score",
+      "grade": "Grade",
+      "remark": "Remark",
+      "noResultsMessage": "No results recorded for this term",
+      "noResultsHint": "Marks entered in the gradebook appear here automatically.",
+      "classTeacher": "Class teacher",
+      "principal": "Principal",
+      "issuedBy": "Issued by {school} via SchoolID · {date}",
+      "theirQr": "their QR",
+      "verifyHint": "Verify this student at schools-id.com/verify/{qrPlaceholder}"
+    },
+    "childProfilePage": {
+      "defaultStudentName": "Student",
+      "notEnrolled": "Not enrolled",
+      "backToDashboard": "Back to dashboard",
+      "reportCard": "Report card",
+      "attendance": "attendance",
+      "daysRecorded": "{count} days recorded",
+      "daysAbsent": "Days absent",
+      "lateCount": "{count} late",
+      "averageScore": "Average score",
+      "resultsCount": "{count} results",
+      "feesOutstanding": "Fees outstanding",
+      "attendanceTrendByWeek": "Attendance trend — by week",
+      "noAttendanceYet": "No attendance recorded yet",
+      "recentDays": "Recent days",
+      "nothingRecorded": "Nothing recorded",
+      "results": "Results",
+      "subject": "Subject",
+      "score": "Score",
+      "grade": "Grade",
+      "remark": "Remark",
+      "noResultsPublished": "No results published yet",
+      "fees": "Fees",
+      "amountDue": "{amount} due",
+      "byDate": "by {date}",
+      "noInvoices": "No invoices",
+      "conduct": "Conduct",
+      "noIncidents": "No incidents — all good"
+    },
+    "feesPage": {
+      "title": "School fees",
+      "subtitle": "Statements, online payment and receipts.",
+      "backToDashboard": "Back to dashboard",
+      "noFeeAccount": "No fee account to show",
+      "noFeeAccountHint": "Fees appear here once your child is linked to your account. Ask the school office to link you.",
+      "demoSchoolNotice": "This is a demonstration school, so online payment is switched off and no card can be charged here. Everything else on this page works exactly as it does for a real school.",
+      "offlineNotice": "Online payment is not switched on for this school yet, so statements are read-only. Fees can still be paid at the bursary and recorded by the finance office.",
+      "defaultStudentName": "Student",
+      "invoiceCount": "{count, plural, one {# invoice} other {# invoices}} on this account",
+      "outstanding": "Outstanding",
+      "overdueCount": "{count, plural, one {# overdue} other {# overdue}}",
+      "statement": "Statement",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "statusLabels": {
+        "draft": "Draft",
+        "sent": "Sent",
+        "partial": "Partial",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "void": "Void"
+      },
+      "issuedDue": "Issued {issued} · due {due}",
+      "paidSoFar": "{amount} paid so far",
+      "pendingConfirmation": "A payment on this invoice is awaiting confirmation — the balance updates once it clears.",
+      "ofTotal": "of {total}",
+      "paymentHistory": "Payment history",
+      "colDate": "Date",
+      "colStudent": "Student",
+      "colAmount": "Amount",
+      "colMethod": "Method",
+      "colStatus": "Status",
+      "colReceipt": "Receipt",
+      "paymentMethods": {
+        "card": "Card",
+        "bank_transfer": "Bank transfer",
+        "cash": "Cash",
+        "paystack": "Paystack",
+        "pos": "POS",
+        "other": "Other"
+      },
+      "paymentStatusLabels": {
+        "confirmed": "Confirmed",
+        "pending": "Pending",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "noPayments": "No payments yet",
+      "noPaymentsHint": "Payments and their receipts appear here as soon as they clear."
+    },
+    "feesReturnPage": {
+      "noReferenceTitle": "No payment reference",
+      "noReferenceMessage": "We could not tell which payment you were making. Nothing has been charged twice — check Payment history before trying again.",
+      "couldNotConfirmTitle": "We could not confirm that payment",
+      "stillProcessingTitle": "Payment still processing",
+      "stillProcessingMessage": "Your bank has not finished confirming this payment. It will appear in Payment history as soon as it clears — you do not need to pay again.",
+      "failedTitle": "Payment did not go through",
+      "failedMessage": "Nothing was charged and the balance is unchanged. You can try again from the fees page.",
+      "paymentReceivedTitle": "Payment received",
+      "alreadyConfirmed": "This payment was already confirmed — you have not been charged twice.",
+      "thanksBalanceUpdated": "Thank you. The balance has been updated.",
+      "amount": "Amount",
+      "invoice": "Invoice",
+      "student": "Student",
+      "receiptNumber": "Receipt number",
+      "beingIssued": "being issued",
+      "downloadReceipt": "Download receipt",
+      "backToFees": "Back to fees"
+    },
+    "payButton": {
+      "payAmount": "Pay {currency} {amount}",
+      "payPart": "Pay part",
+      "amountInputLabel": "Amount to pay in {currency}",
+      "payThisAmount": "Pay this amount",
+      "minimumAndBalance": "Minimum {currency} {min} · balance {currency} {balance}",
+      "balance": "Balance {currency} {amount}",
+      "checkoutFailed": "Checkout failed ({status}).",
+      "unreachable": "Could not reach the payment service. Please try again."
+    },
+    "messagesPage": {
+      "title": "Messages",
+      "subtitle": "Private conversations between teachers, parents and staff."
+    },
+    "announcementsPage": {
+      "title": "Announcements",
+      "subtitle": "School-wide news, class notices and emergency alerts."
+    },
+    "messenger": {
+      "conversations": "Conversations",
+      "new": "New",
+      "messageSomeone": "Message someone",
+      "choosePerson": "— choose a person —",
+      "defaultMemberName": "Member",
+      "noConversations": "No conversations yet",
+      "noConversationsHint": "Tap New to message a teacher or parent.",
+      "back": "Back",
+      "writeMessage": "Write a message…",
+      "messageLabel": "Message",
+      "send": "Send",
+      "pickConversation": "Pick a conversation",
+      "pickConversationHint": "Or start a new one."
+    },
+    "announcements": {
+      "publishHeading": "Publish an announcement",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. PTA meeting — Saturday 9am",
+      "messageLabel": "Message",
+      "messagePlaceholder": "What do you want everyone to know?",
+      "audienceLabel": "Who should see this?",
+      "limitToClassLabel": "Limit to one class (optional)",
+      "wholeSchool": "Whole school",
+      "emergencyAlert": "Emergency alert",
+      "emergencyNote": "This will be emailed to everyone you addressed above, as well as appearing in the app.",
+      "ordinaryNote": "Ordinary announcements appear in the app only. Tick Emergency alert to also email the people you addressed.",
+      "sendEmergencyAlert": "Send emergency alert",
+      "publishAnnouncement": "Publish announcement",
+      "publishedOk": "Announcement published. It is now in the feed for everyone you addressed.",
+      "emergencyPublishedSending": "Emergency alert published. Sending emails…",
+      "emergencyPublishedVisible": "Emergency alert published and visible in the app.",
+      "notEmailedPrefix": "It was NOT emailed: {reason}",
+      "serverReturned": "server returned {status}",
+      "noEmailAddress": "Nobody addressed has an email address on file, so no email went out.",
+      "emailedTo": "{count, plural, one {Emergency alert published and emailed to # person.} other {Emergency alert published and emailed to # people.}}",
+      "someFailed": "{count, plural, one {# could not be delivered.} other {# could not be delivered.}}",
+      "notEmailedUnreachable": "It was NOT emailed — the alert service could not be reached.",
+      "noAnnouncements": "No announcements yet",
+      "noAnnouncementsHintPublisher": "Publish the first one above.",
+      "noAnnouncementsHintReader": "School news will appear here."
+    },
+    "verifyIdentity": {
+      "docTypes": {
+        "national_id": "National ID card",
+        "passport": "Passport",
+        "drivers_licence": "Driver's licence",
+        "identity": "Other identity document"
+      },
+      "countries": {
+        "NG": "Nigeria",
+        "ZA": "South Africa",
+        "GH": "Ghana",
+        "KE": "Kenya",
+        "EG": "Egypt",
+        "ET": "Ethiopia",
+        "TZ": "Tanzania",
+        "UG": "Uganda",
+        "RW": "Rwanda",
+        "SN": "Senegal",
+        "CI": "Côte d'Ivoire",
+        "CM": "Cameroon",
+        "ZM": "Zambia",
+        "ZW": "Zimbabwe",
+        "BW": "Botswana",
+        "NA": "Namibia",
+        "MA": "Morocco",
+        "DZ": "Algeria",
+        "TN": "Tunisia",
+        "US": "United States",
+        "GB": "United Kingdom"
+      },
+      "verificationFailed": "Verification failed.",
+      "couldNotCheckStatus": "Could not check status.",
+      "somethingWentWrong": "Something went wrong.",
+      "verifiedBanner": "Document verified — your SchoolID now carries the highest trust level.",
+      "manualReview": "Your documents are with a human reviewer.",
+      "inProgress": "Verification in progress — usually takes a few minutes.",
+      "checkStatus": "Check status",
+      "rejectedNotice": "The check didn't pass. Retake both photos in good light and try again.",
+      "documentTypeLabel": "Document type",
+      "issuingCountryLabel": "Issuing country",
+      "selfieAdded": "✓ Selfie added",
+      "takeSelfie": "Take a selfie",
+      "documentAdded": "✓ Document added",
+      "photoOfDocument": "Photo of your document",
+      "verifyMyIdentity": "Verify my identity",
+      "disclaimer": "Checked against official records by IDVero, Agodi's identity infrastructure. Photos are used only for this verification."
+    },
+    "studentsPage": {
+      "title": "Students & parents",
+      "subtitle": "Enroll students, add parents and link families. Every person added is issued a verified SchoolID."
+    },
+    "studentManager": {
+      "tabs": {
+        "list": "Students",
+        "add": "Add student",
+        "bulk": "Bulk add",
+        "parent": "Parents",
+        "staff": "Staff & teachers"
+      },
+      "enterNewClassName": "Enter a name for the new class",
+      "setupAcademicYearFirst": "Set up an academic year first, in School setup → Academic years",
+      "couldNotCreateClass": "Could not create class",
+      "couldNotCreatePerson": "Could not create person record",
+      "couldNotCreateProfile": "Could not create profile",
+      "studentCreatedNotEnrolled": "Student created but not enrolled: {reason}",
+      "defaultStudentName": "Student",
+      "defaultParentName": "Parent",
+      "defaultStaffName": "Staff",
+      "notEnrolled": "not enrolled",
+      "failed": "Failed",
+      "studentAddedOk": "{name} added and issued a SchoolID.",
+      "studentsAddedCount": "{count, plural, one {# student added} other {# students added}}",
+      "studentsFailedCount": "{count, plural, one {# failed} other {# failed}}",
+      "staffAddedOk": "{name} added as {role}. They sign in with {email} and their profile links automatically.",
+      "theirEmail": "their email",
+      "parentAddedOk": "{name} added as a parent.",
+      "parentLinkedOk": "Parent linked to child.",
+      "colStudent": "Student",
+      "colSchoolId": "SchoolID",
+      "colClass": "Class",
+      "colEmail": "Email",
+      "colStatus": "Status",
+      "noStudents": "No students yet",
+      "noStudentsHint": "Use 'Add student' for one, or 'Bulk add' to paste a whole class at once.",
+      "addStaffHeading": "Add a staff member",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholderStaff": "e.g. David Adekunle",
+      "emailLabel": "Email",
+      "emailPlaceholderStaff": "teacher@school.edu",
+      "roleLabel": "Role",
+      "jobTitleLabel": "Job title (optional)",
+      "jobTitlePlaceholder": "Mathematics Teacher",
+      "staffEmailHint": "Give the email they will sign in with — when they create an account with that address, this profile links to them automatically and opens their role's dashboard.",
+      "addStaffMember": "Add staff member",
+      "colName": "Name",
+      "colRole": "Role",
+      "noStaff": "No staff yet",
+      "noStaffHint": "Add teachers first — they're needed before you can assign who teaches what.",
+      "fullNamePlaceholderStudent": "e.g. Chidera Okafor",
+      "emailOptionalLabel": "Email (optional)",
+      "emailPlaceholderStudent": "student@school.edu",
+      "classLabel": "Class",
+      "createNewClass": "+ Create new class…",
+      "newClassNameLabel": "New class name",
+      "newClassNamePlaceholder": "e.g. Kindergarten, KG1, Reception",
+      "studentIssueHint": "The student is issued a SchoolID number and QR card automatically. If you give an email, they can sign in with it and their profile links itself.",
+      "addStudent": "Add student",
+      "enrollAllIntoClass": "Enroll all into class",
+      "pasteStudentsLabel": "Paste students — one per line",
+      "pasteFormatHint": "Format: <code1>Full Name</code1> or <code2>Full Name, email</code2>. Straight from a spreadsheet column works.",
+      "addNStudents": "{count, plural, =0 {Add students} one {Add # student} other {Add # students}}",
+      "addParentHeading": "Add a parent",
+      "fullNamePlaceholderParent": "e.g. Nnamdi Okafor",
+      "emailPlaceholderParent": "parent@example.com",
+      "addParent": "Add parent",
+      "linkParentHeading": "Link a parent to a child",
+      "linkIntro": "Once linked, the parent sees that child's attendance, results and fees — and nothing else.",
+      "parentLabel": "Parent",
+      "choose": "— choose —",
+      "childLabel": "Child",
+      "relationshipLabel": "Relationship",
+      "relationships": {
+        "parent": "Parent",
+        "mother": "Mother",
+        "father": "Father",
+        "guardian": "Guardian"
+      },
+      "link": "Link"
+    }
   },
   "verify": {
     "unavailableTitle": "Verification unavailable",

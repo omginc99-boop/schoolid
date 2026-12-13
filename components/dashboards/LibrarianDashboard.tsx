@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import type { SessionContext } from '@/lib/auth';
 import { StatCard, PanelCard, EmptyState, StatusBadge } from '@/components/ui/primitives';
@@ -5,6 +6,7 @@ import { formatDate, formatMoney } from '@/lib/format';
 import { Library, BookOpen, AlertTriangle, Wallet } from 'lucide-react';
 
 export default async function LibrarianDashboard({ ctx }: { ctx: SessionContext }) {
+  const t = await getTranslations('dashboard.librarianDashboard');
   const supabase = await createClient();
   const sid = ctx.profile.school_id!;
   const currency = ctx.school?.currency ?? 'NGN';
@@ -30,26 +32,26 @@ export default async function LibrarianDashboard({ ctx }: { ctx: SessionContext 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Library</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
-          Catalogue and lending for {ctx.school?.name}.
+          {t('subtitle', { schoolName: ctx.school?.name ?? '' })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Titles" value={books.length} sub={`${totalCopies} copies`} icon={Library} />
-        <StatCard label="Books out" value={loans.length} icon={BookOpen} />
-        <StatCard label="Overdue" value={overdue.length} icon={AlertTriangle}
+        <StatCard label={t('titles')} value={books.length} sub={t('copiesSub', { count: totalCopies })} icon={Library} />
+        <StatCard label={t('booksOut')} value={loans.length} icon={BookOpen} />
+        <StatCard label={t('overdue')} value={overdue.length} icon={AlertTriangle}
           tone={overdue.length > 0 ? 'bad' : 'ok'} />
-        <StatCard label="Fines owed" value={formatMoney(fines, currency)} icon={Wallet}
+        <StatCard label={t('finesOwed')} value={formatMoney(fines, currency)} icon={Wallet}
           tone={fines > 0 ? 'warn' : 'ok'} />
       </div>
 
-      <PanelCard title="Active loans">
+      <PanelCard title={t('activeLoans')}>
         {loans.length ? (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Book</th><th>Borrower</th><th>Due</th><th>Fine</th><th>Status</th></tr></thead>
+              <thead><tr><th>{t('colBook')}</th><th>{t('colBorrower')}</th><th>{t('colDue')}</th><th>{t('colFine')}</th><th>{t('colStatus')}</th></tr></thead>
               <tbody>
                 {loans.map(l => (
                   <tr key={l.id}>
@@ -69,16 +71,16 @@ export default async function LibrarianDashboard({ ctx }: { ctx: SessionContext 
             </table>
           </div>
         ) : (
-          <EmptyState icon={BookOpen} message="No books out" hint="Loans will appear here when books are checked out." />
+          <EmptyState icon={BookOpen} message={t('noBooksOut')} hint={t('noBooksOutHint')} />
         )}
       </PanelCard>
 
       <div className="grid lg:grid-cols-3 gap-5">
-        <PanelCard title="Catalogue" className="lg:col-span-2">
+        <PanelCard title={t('catalogue')} className="lg:col-span-2">
           {books.length ? (
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Shelf</th><th>Available</th></tr></thead>
+                <thead><tr><th>{t('colTitle')}</th><th>{t('colAuthor')}</th><th>{t('colCategory')}</th><th>{t('colShelf')}</th><th>{t('colAvailable')}</th></tr></thead>
                 <tbody>
                   {books.map(b => (
                     <tr key={b.id}>
@@ -97,11 +99,11 @@ export default async function LibrarianDashboard({ ctx }: { ctx: SessionContext 
               </table>
             </div>
           ) : (
-            <EmptyState icon={Library} message="Catalogue is empty" hint="Add your first books to start lending." />
+            <EmptyState icon={Library} message={t('catalogueEmpty')} hint={t('catalogueEmptyHint')} />
           )}
         </PanelCard>
 
-        <PanelCard title="Out of stock">
+        <PanelCard title={t('outOfStock')}>
           {outOfStock.length ? (
             <ul className="space-y-2.5">
               {outOfStock.map(b => (
@@ -111,7 +113,7 @@ export default async function LibrarianDashboard({ ctx }: { ctx: SessionContext 
               ))}
             </ul>
           ) : (
-            <EmptyState icon={Library} message="All titles in stock" />
+            <EmptyState icon={Library} message={t('allInStock')} />
           )}
         </PanelCard>
       </div>
