@@ -16,6 +16,32 @@ import { availableScenes } from '@/lib/splash-scenes';
 /** Seconds for one full pass through every scene. */
 const CYCLE = 21;
 
+/**
+ * Crossfade keyframes sized to the number of scenes. Each layer holds for its
+ * own slice of the cycle and overlaps the next by FADE, so there is always
+ * exactly one scene at full opacity and never a gap showing the backdrop.
+ *
+ * A single scene gets no cycling at all -- it just sits there, slowly pushing
+ * in, because there is nothing to cut to.
+ */
+function sceneKeyframes(count: number): string {
+  if (count <= 1) {
+    return `@keyframes sid-scene-cycle{0%{opacity:1;transform:scale(1.02)}
+      100%{opacity:1;transform:scale(1.12)}}`;
+  }
+  const seg = 100 / count;
+  const FADE = Math.min(5, seg / 4);
+  const inAt = FADE.toFixed(2);
+  const holdTo = (seg - FADE).toFixed(2);
+  const outAt = (seg + FADE).toFixed(2);
+  return `@keyframes sid-scene-cycle{
+    0%{opacity:0;transform:scale(1.02)}
+    ${inAt}%{opacity:1}
+    ${holdTo}%{opacity:1}
+    ${outAt}%{opacity:0;transform:scale(1.13)}
+    100%{opacity:0;transform:scale(1.02)}}`;
+}
+
 export default function SplashScreen({
   message = 'Preparing your school',
 }: { message?: string }) {
@@ -33,11 +59,19 @@ export default function SplashScreen({
   const lead = scenes.length ? Math.floor(Math.random() * scenes.length) : 0;
 
   return (
-    <div className="sid-splash" role="status" aria-live="polite">
+    <div
+      className={`sid-splash${scenes.length ? ' sid-splash--photo' : ''}`}
+      role="status"
+      aria-live="polite"
+    >
       <style>{CSS}</style>
 
       {scenes.length ? (
         <div className="sid-scenes" aria-hidden="true">
+          {/* The cycle has to be built from the scene COUNT, not hard-coded.
+              Fixed keyframes tuned for three scenes leave a dead gap showing
+              nothing when there are two. */}
+          <style>{sceneKeyframes(scenes.length)}</style>
           {scenes.map((src, i) => (
             <span
               key={src}
@@ -114,21 +148,39 @@ const CSS = `
   opacity:0;will-change:opacity,transform;
   animation-name:sid-scene-cycle;animation-timing-function:ease-in-out;
   animation-iteration-count:infinite}
-@keyframes sid-scene-cycle{
-  0%{opacity:0;transform:scale(1.02)}
-  4%{opacity:1}
-  29%{opacity:1}
-  33%{opacity:0;transform:scale(1.12)}
-  100%{opacity:0;transform:scale(1.02)}}
+/* The keyframes themselves are emitted per render by sceneKeyframes(), since
+   their timings depend on how many scenes are bundled. */
 
+/* Bottom-weighted grade: light enough over the faces to keep the photograph
+   doing its job, deep enough under the lockup that white type is readable on
+   any frame of the sequence. */
 .sid-scene-wash{position:absolute;inset:0;
   background:
-    linear-gradient(180deg,rgba(10,4,28,.78) 0%,rgba(10,4,28,.34) 34%,
-      rgba(6,3,18,.72) 72%,rgba(3,2,10,.95) 100%),
-    radial-gradient(ellipse 70% 48% at 50% 44%,rgba(124,58,237,.34),transparent 72%)}
+    linear-gradient(180deg,rgba(10,4,28,.62) 0%,rgba(10,4,28,.18) 22%,
+      rgba(8,3,22,.30) 48%,rgba(6,3,18,.82) 72%,rgba(3,2,10,.97) 100%),
+    radial-gradient(ellipse 80% 42% at 50% 86%,rgba(124,58,237,.42),transparent 70%)}
 
-/* With photography behind it the aurora becomes a tint, not the backdrop. */
-.sid-aurora-behind{opacity:.3;mix-blend-mode:screen}
+/* With photography behind it the aurora becomes a tint, not the backdrop,
+   and the starfield and grid come off entirely -- they read as decoration
+   over an illustration and as dirt over a photograph. */
+.sid-aurora-behind{opacity:.28;mix-blend-mode:screen}
+.sid-splash--photo .sid-stars,.sid-splash--photo .sid-grid,
+.sid-splash--photo .sid-vignette{display:none}
+
+/* Photo mode drops the lockup into the lower third. Both supplied scenes put
+   faces at the vertical centre, which is where a centred lockup would sit --
+   so the people would be covered by the wordmark. Weighting the type to the
+   bottom keeps the photograph legible and reads more like a film title. */
+.sid-splash--photo{justify-content:flex-end}
+.sid-splash--photo .sid-stage{padding-bottom:clamp(76px,14vh,132px)}
+.sid-splash--photo .sid-mark{width:76px;height:76px;margin-bottom:18px}
+.sid-splash--photo .sid-glyph{width:76px;height:76px;border-radius:20px}
+.sid-splash--photo .sid-ring-a{inset:-11px}
+.sid-splash--photo .sid-ring-b{inset:-20px}
+.sid-splash--photo .sid-wordmark{font-size:33px}
+.sid-splash--photo .sid-tagline{color:#e4e2ff;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.sid-splash--photo .sid-bar{margin-top:26px}
+.sid-splash--photo .sid-message{color:#b9bce4}
 
 .sid-aurora{position:absolute;inset:-22%;filter:blur(82px);opacity:.92}
 .sid-blob{position:absolute;width:50%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen}

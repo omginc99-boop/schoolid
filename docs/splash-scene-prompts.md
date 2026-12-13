@@ -3,14 +3,19 @@
 Three photographic backgrounds for the app startup screen. Generate each one,
 then drop the files into `public/images/splash/` using these exact names:
 
-| Scene | Filename |
-|---|---|
-| The Beginning | `scene-beginning.webp` (or .avif / .jpg / .png) |
-| The Journey | `scene-journey.webp` |
-| The Future | `scene-future.webp` |
+| Scene | Filename | Status |
+|---|---|---|
+| The Beginning | `scene-beginning` | **in** (1024x1536 source, upscaled 1.82x) |
+| The Journey | `scene-journey` | **in** (941x1672 source, upscaled 1.67x) |
+| The Future | `scene-future` | missing - graduates |
 
-The splash picks them up on the next build. Until all three exist it renders
-its aurora backdrop instead.
+Run them through the resizer rather than copying files in by hand:
+
+    node scripts/prepare-splash-scenes.mjs future="C:/path/graduates.png"
+
+It crops to 1290x2796 and writes AVIF + WebP. The splash picks up whatever
+exists and sizes its crossfade to that count, so two scenes cycle correctly
+and one simply holds. With none it renders its aurora backdrop instead.
 
 ## Requirements that are not negotiable
 
