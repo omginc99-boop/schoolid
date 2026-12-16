@@ -781,8 +781,8 @@
       "dismiss": "关闭欢迎消息",
       "welcomeToSchoolId": "欢迎使用 SchoolID",
       "welcome": "欢迎，{firstName}",
-      "signedInAs": "您已以 <roleLabel/> 身份登录 <schoolName/>。",
-      "yourSchoolId": "您的 SchoolID 是 <schoolidNumber/> — 它将伴随您一生。",
+      "signedInAs": "您已以 <roleLabel>您的角色</roleLabel> 身份登录 <schoolName>您的学校</schoolName>。",
+      "yourSchoolId": "您的 SchoolID 是 <schoolidNumber>您的 SchoolID 编号</schoolidNumber> — 它将伴随您一生。",
       "gotIt": "知道了",
       "greetings": {
         "student": {

@@ -781,8 +781,8 @@
       "dismiss": "Dismiss welcome message",
       "welcomeToSchoolId": "Welcome to SchoolID",
       "welcome": "Welcome, {firstName}",
-      "signedInAs": "You're signed in to <schoolName/> as <roleLabel/>.",
-      "yourSchoolId": "Your SchoolID is <schoolidNumber/> — it's yours for life.",
+      "signedInAs": "You're signed in to <schoolName>your school</schoolName> as <roleLabel>your role</roleLabel>.",
+      "yourSchoolId": "Your SchoolID is <schoolidNumber>your SchoolID number</schoolidNumber> — it's yours for life.",
       "gotIt": "Got it",
       "greetings": {
         "student": {

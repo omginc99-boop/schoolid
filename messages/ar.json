@@ -781,8 +781,8 @@
       "dismiss": "إغلاق رسالة الترحيب",
       "welcomeToSchoolId": "مرحبًا بك في سكول آي دي",
       "welcome": "مرحبًا، {firstName}",
-      "signedInAs": "أنت مسجَّل الدخول في <schoolName/> بصفة <roleLabel/>.",
-      "yourSchoolId": "رقم سكول آي دي الخاص بك هو <schoolidNumber/> — وهو ملكك مدى الحياة.",
+      "signedInAs": "أنت مسجَّل الدخول في <schoolName>مدرستك</schoolName> بصفة <roleLabel>دورك</roleLabel>.",
+      "yourSchoolId": "رقم سكول آي دي الخاص بك هو <schoolidNumber>رقمك</schoolidNumber> — وهو ملكك مدى الحياة.",
       "gotIt": "فهمت",
       "greetings": {
         "student": {
