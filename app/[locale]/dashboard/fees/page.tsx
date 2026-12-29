@@ -11,7 +11,7 @@ import { createClient } from '@/lib/supabase/server';
 import { PanelCard, EmptyState } from '@/components/ui/primitives';
 import PayButton from '@/components/fees/PayButton';
 import { isConfigured } from '@/lib/paystack';
-import { Wallet, Receipt, AlertCircle, Clock, Check } from 'lucide-react';
+import { Wallet, Receipt, AlertCircle, Clock, Check, FilePlus2 } from 'lucide-react';
 
 export const metadata = { title: 'School fees' };
 export const dynamic = 'force-dynamic';
@@ -111,8 +111,25 @@ export default async function FeesPage() {
   const schoolMayCharge = school?.payments_enabled !== false;
   const paymentsOnline = isConfigured() && schoolMayCharge;
 
+  const mayIssue = ['finance', 'school_admin'].includes(role);
+
   return (
     <Wrap t={t}>
+      {mayIssue ? (
+        <div className="flex justify-end">
+          <Link href="/dashboard/fees/new" className="btn btn-primary">
+            <FilePlus2 size={15} /> {t('issueInvoices')}
+          </Link>
+        </div>
+      ) : null}
+
+      {mayIssue && invoices.length === 0 ? (
+        <PanelCard title={t('title')}>
+          <EmptyState icon={FilePlus2} message={t('noInvoicesYet')}
+            hint={t('noInvoicesYetHint')} />
+        </PanelCard>
+      ) : null}
+
       {!paymentsOnline ? (
         <p className="text-[13px] rounded-xl p-3.5 flex gap-2.5"
           style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
