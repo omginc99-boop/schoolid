@@ -1342,7 +1342,8 @@
       "noPaymentsHint": "Les paiements et leurs reçus apparaîtront ici dès leur confirmation.",
       "issueInvoices": "Émettre des factures",
       "noInvoicesYet": "Aucune facture pour l'instant",
-      "noInvoicesYetHint": "Émettez vos premières factures pour commencer à encaisser."
+      "noInvoicesYetHint": "Émettez vos premières factures pour commencer à encaisser.",
+      "currencyOfflineNotice": "Cette école facture en {currency}, une devise pour laquelle le paiement en ligne n'est pas encore configuré. Les frais peuvent être réglés à l'intendance."
     },
     "invoiceBuilder": {
       "title": "Émettre des factures",

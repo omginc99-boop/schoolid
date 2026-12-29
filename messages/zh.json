@@ -1342,7 +1342,8 @@
       "noPaymentsHint": "付款及其收据将在确认后立即显示在此处。",
       "issueInvoices": "开具账单",
       "noInvoicesYet": "尚无账单",
-      "noInvoicesYetHint": "开具第一批账单，即可开始收费。"
+      "noInvoicesYetHint": "开具第一批账单，即可开始收费。",
+      "currencyOfflineNotice": "本校以 {currency} 结算，该币种尚未开通在线支付。费用仍可到财务处缴纳。"
     },
     "invoiceBuilder": {
       "title": "开具账单",

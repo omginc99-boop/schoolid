@@ -10,7 +10,7 @@ import { requireSession } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { PanelCard, EmptyState } from '@/components/ui/primitives';
 import PayButton from '@/components/fees/PayButton';
-import { isConfigured } from '@/lib/paystack';
+import { isConfigured, isPaystackCurrency, secretFor } from '@/lib/paystack';
 import { Wallet, Receipt, AlertCircle, Clock, Check, FilePlus2 } from 'lucide-react';
 
 export const metadata = { title: 'School fees' };
@@ -99,17 +99,26 @@ export default async function FeesPage() {
 
   const { data: school } = await supabase
     .from('schools')
-    .select('allow_partial_payments, min_partial_payment, pass_payment_fee_to_payer, payments_enabled')
+    .select('currency, allow_partial_payments, min_partial_payment, pass_payment_fee_to_payer, payments_enabled')
     .eq('id', ctx.profile.school_id!).maybeSingle();
 
   const confirmedFor = (invoiceId: string) => payments
     .filter(p => p.invoice_id === invoiceId && p.status === 'confirmed')
     .reduce((n, p) => n + Number(p.amount), 0);
 
-  // Both have to be true: the server must have provider keys, AND this
-  // particular school must be allowed to take money. The demo tenant is not.
+  // Three separate things have to be true, and they fail for different reasons
+  // worth telling apart:
+  //   1. the deployment has Paystack keys at all;
+  //   2. there is an account that can charge THIS currency — a Nigerian
+  //      account cannot settle ZAR, so a South African school must not be
+  //      shown a Pay button that only fails once the parent clicks it;
+  //   3. this particular school is allowed to take money. The demo tenant is not.
   const schoolMayCharge = school?.payments_enabled !== false;
-  const paymentsOnline = isConfigured() && schoolMayCharge;
+  const anyPaystack = isConfigured();
+  const canCharge = (c: string) => isPaystackCurrency(c) && secretFor(c) !== null;
+  const schoolCurrency = school?.currency ?? 'NGN';
+  const currencyChargeable = canCharge(schoolCurrency);
+  const paymentsOnline = anyPaystack && currencyChargeable && schoolMayCharge;
 
   const mayIssue = ['finance', 'school_admin'].includes(role);
 
@@ -136,8 +145,10 @@ export default async function FeesPage() {
           <AlertCircle size={16} className="shrink-0 mt-0.5" />
           {!schoolMayCharge ? (
             <span>{t('demoSchoolNotice')}</span>
-          ) : (
+          ) : !anyPaystack ? (
             <span>{t('offlineNotice')}</span>
+          ) : (
+            <span>{t('currencyOfflineNotice', { currency: schoolCurrency })}</span>
           )}
         </p>
       ) : null}
@@ -223,7 +234,10 @@ export default async function FeesPage() {
                         </div>
                       </div>
 
-                      {due > 0 && paymentsOnline && !financeView ? (
+                      {/* Checked per invoice, not per school: an invoice in a
+                          currency no account can settle must not offer a
+                          button that dies at the checkout call. */}
+                      {due > 0 && schoolMayCharge && canCharge(inv.currency) && !financeView ? (
                         <div className="mt-3">
                           <PayButton
                             invoiceId={inv.id}

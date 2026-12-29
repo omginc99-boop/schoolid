@@ -1342,7 +1342,8 @@
       "noPaymentsHint": "Payments and their receipts appear here as soon as they clear.",
       "issueInvoices": "Issue invoices",
       "noInvoicesYet": "No invoices yet",
-      "noInvoicesYetHint": "Issue your first invoices to start collecting fees."
+      "noInvoicesYetHint": "Issue your first invoices to start collecting fees.",
+      "currencyOfflineNotice": "This school bills in {currency}, which online payment is not set up for yet. Fees can still be paid at the bursary."
     },
     "invoiceBuilder": {
       "title": "Issue invoices",

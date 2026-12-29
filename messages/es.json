@@ -1342,7 +1342,8 @@
       "noPaymentsHint": "Los pagos y sus recibos aparecerán aquí en cuanto se confirmen.",
       "issueInvoices": "Emitir facturas",
       "noInvoicesYet": "Aún no hay facturas",
-      "noInvoicesYetHint": "Emite tus primeras facturas para empezar a cobrar."
+      "noInvoicesYetHint": "Emite tus primeras facturas para empezar a cobrar.",
+      "currencyOfflineNotice": "Este colegio factura en {currency}, moneda para la que aún no está configurado el pago en línea. Las cuotas pueden abonarse en administración."
     },
     "invoiceBuilder": {
       "title": "Emitir facturas",
