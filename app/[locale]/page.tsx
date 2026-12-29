@@ -15,6 +15,8 @@ import { Reveal, Parallax, CountUp } from '@/components/landing/Motion';
 import DemoRequestForm from '@/components/landing/DemoRequestForm';
 import AppStoreBadge, { APP_STORE_URL } from '@/components/landing/AppStoreBadge';
 import InstallApp from '@/components/landing/InstallApp';
+import AdaFrontDesk from '@/components/ada/AdaFrontDesk';
+import { isVoiceConfigured } from '@/lib/voice';
 import {
   AttendancePreview, AiTutorPreview, PrincipalPreview,
   IdentityPreview, ParentPreview,
@@ -125,6 +127,7 @@ const MODULE_BADGE_ICONS = [Globe2, ShieldCheck, Building2, Settings2];
 
 export default async function LandingPage() {
   const t = await getTranslations('landing');
+  const ada = await getTranslations('ada');
   const locale = await getLocale();
   const pricingTiersT = await getTranslations({ locale, namespace: 'landing.pricing.tiers' });
   const pricing = await buildTiers(pricingTiersT);
@@ -734,6 +737,25 @@ export default async function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* ───────── Ada — the AI front desk ───────── */}
+      <AdaFrontDesk
+        voiceEnabled={isVoiceConfigured()}
+        copy={{
+          open: ada('open'),
+          name: ada('name'),
+          role: ada('role'),
+          intro: ada('intro'),
+          disclosure: ada('disclosure'),
+          placeholder: ada('placeholder'),
+          send: ada('send'),
+          close: ada('close'),
+          soundOn: ada('soundOn'),
+          soundOff: ada('soundOff'),
+          prompts: ada.raw('prompts') as string[],
+          error: ada('error'),
+        }}
+      />
     </div>
   );
 }

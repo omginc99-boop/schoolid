@@ -9,6 +9,7 @@ export const metadata = { title: 'AI Assistant' };
 
 export default async function AiPage() {
   const t = await getTranslations('dashboard.aiPage');
+  const ada = await getTranslations('ada');
   const ctx = await requireSession();
   const modes = modesForRole(ctx.profile.role).map(m => ({
     key: m.key, label: m.label, tagline: m.tagline, placeholder: m.placeholder,
@@ -23,7 +24,7 @@ export default async function AiPage() {
         </p>
       </div>
       {modes.length ? (
-        <AiWorkspace modes={modes} />
+        <AiWorkspace modes={modes} ada={{ name: ada('name'), role: ada('role') }} />
       ) : (
         <div className="card">
           <EmptyState icon={Sparkles} message={t('noToolsForRole')} />

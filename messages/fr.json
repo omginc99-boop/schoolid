@@ -427,6 +427,25 @@
       "appStore": "l'App Store"
     }
   },
+  "ada": {
+    "open": "Demander à Ada",
+    "name": "Ada",
+    "role": "Réceptionniste IA",
+    "intro": "Bonjour, je suis Ada, l'accueil de SchoolID. Demandez-moi comment cela fonctionne, combien cela coûte ou si cela convient à votre école.",
+    "disclosure": "Ada est une assistante IA, pas un membre du personnel. Elle peut se tromper : confirmez avec nous tout élément important.",
+    "placeholder": "Posez une question à Ada…",
+    "send": "Envoyer",
+    "close": "Fermer",
+    "soundOn": "Activer la voix d'Ada",
+    "soundOff": "Couper la voix d'Ada",
+    "prompts": [
+      "Que fait concrètement SchoolID ?",
+      "Quel est le prix pour 400 élèves ?",
+      "Les parents peuvent-ils payer les frais ici ?",
+      "Cela fonctionne-t-il sur un téléphone simple ?"
+    ],
+    "error": "Une erreur est survenue. Réessayez ou écrivez à info@agoditechnologies.com."
+  },
   "auth": {
     "setupNotice": {
       "title": "Base de données pas encore connectée",

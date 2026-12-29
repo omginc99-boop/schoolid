@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { NextResponse } from 'next/server';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { AI_MODES } from '@/lib/ai';
+import { ADA_DASHBOARD_PREFIX } from '@/lib/ada';
 import type { UserRole } from '@/lib/types';
 
 export const maxDuration = 60;
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
     const response = await anthropic.messages.create({
       model: MODEL,
       max_tokens: 1500,
-      system: mode.system + context,
+      system: `${ADA_DASHBOARD_PREFIX}\n\n${mode.system}${context}`,
       messages,
     });
     const text = response.content

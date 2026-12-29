@@ -427,6 +427,25 @@
       "appStore": "App Store 下载"
     }
   },
+  "ada": {
+    "open": "咨询 Ada",
+    "name": "Ada",
+    "role": "AI 前台",
+    "intro": "您好，我是 Ada，SchoolID 的前台。欢迎询问它如何运作、费用多少，或是否适合您的学校。",
+    "disclosure": "Ada 是 AI 助理，并非学校职员。她可能出错——重要信息请向我们确认。",
+    "placeholder": "向 Ada 提问…",
+    "send": "发送",
+    "close": "关闭",
+    "soundOn": "开启 Ada 的语音",
+    "soundOff": "关闭 Ada 的语音",
+    "prompts": [
+      "SchoolID 具体能做什么？",
+      "400 名学生的费用是多少？",
+      "家长可以在这里缴纳学费吗？",
+      "在普通手机上能用吗？"
+    ],
+    "error": "出了点问题。请重试，或发邮件至 info@agoditechnologies.com。"
+  },
   "auth": {
     "setupNotice": {
       "title": "数据库尚未连接",
